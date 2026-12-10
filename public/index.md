@@ -28,4 +28,4 @@ Outside of that: chess, coffee, and writing. Thanks for stopping by :)
 - LeetCode: https://leetcode.com/u/21_dvynshx/
 - DailySQL: https://dailysql.in/u/divyanshutiwari281
 - StrataScratch: https://platform.stratascratch.com/user/papocun
-- Resume: https://drive.google.com/file/d/14YWbiCTzkLcnwULHuuDESMvNvYIEjLbn/view?usp=sharing
+- Resume: https://drive.google.com/file/d/1DmLd795LmpK34RXO1IUm_OWVecyyeI52/view?usp=sharing

@@ -69,7 +69,7 @@ function revealOrigin(): { x: number; y: number } {
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   // Start with the SSR default so hydration matches; the effect below syncs to the real DOM theme.
-  const [theme, setThemeState] = useState<Theme>('dark');
+  const [theme, setThemeState] = useState<Theme>('light');
   useEffect(() => {
     setThemeState(document.documentElement.classList.contains('dark') ? 'dark' : 'light');
   }, []);
@@ -82,7 +82,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     const handleStorage = (event: StorageEvent) => {
       if (event.key !== STORAGE_KEY && event.key !== LEGACY_STORAGE_KEY) return;
 
-      const nextTheme: Theme = event.newValue === 'light' ? 'light' : 'dark';
+      const nextTheme: Theme = event.newValue === 'dark' ? 'dark' : 'light';
       setThemeState(nextTheme);
       applyThemeToDOM(nextTheme);
     };

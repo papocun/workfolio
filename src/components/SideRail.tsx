@@ -117,7 +117,9 @@ export default function SideRail() {
   const { isSoundOn, toggleSound } = useSound();
   const { socials, name } = portfolioData;
   const scrollTop = useScrollTopOnHome();
-  const onWriting = (usePathname() ?? '').startsWith('/writing');
+  const pathname = usePathname() ?? '';
+  const onWriting = pathname.startsWith('/writing');
+  const onAbout = pathname.startsWith('/about');
 
   return (
     <nav
@@ -137,6 +139,15 @@ export default function SideRail() {
             className={`${linkCls} ${onWriting ? 'text-slate-900! dark:text-white!' : ''}`}
           >
             Writing
+          </Link>
+        </li>
+        <li>
+          <Link
+            href="/about/"
+            aria-current={onAbout ? 'page' : undefined}
+            className={`${linkCls} ${onAbout ? 'text-slate-900! dark:text-white!' : ''}`}
+          >
+            About
           </Link>
         </li>
         <li>

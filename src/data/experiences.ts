@@ -21,4 +21,19 @@ export const EXPERIENCES: TimelineExperienceItem[] = [
     ],
     technologies: ['Python', 'AWS S3', 'ELT', 'Apache Parquet', 'Medallion Architecture', 'Data Modelling', 'Data Quality'],
   },
+  {
+    id: 'thinking-academy',
+    company: 'The Thinking Academy',
+    role: 'Analytics Intern',
+    period: 'Feb 2026 – May 2026',
+    isCurrent: false,
+    summary:
+      'Built automated data workflows, analytics pipelines and reporting systems using Python, SQL and AWS.',
+    narrative: [
+      'Automated recurring data workflows, reducing manual reporting effort by over 40%.',
+      'Developed six or more Power BI dashboards using PostHog data.',
+      'Automated data cleaning, transformation and validation across business datasets.',
+    ],
+    technologies: ['Python', 'SQL', 'AWS', 'Power BI', 'PostHog'],
+  },
 ];

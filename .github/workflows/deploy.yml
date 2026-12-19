@@ -4,6 +4,10 @@ on:
   push:
     branches:
       - main
+  # Rebuild every 3 hours so the GitHub, LeetCode and DailySQL activity
+  # (fetched at build time) stays current without a push.
+  schedule:
+    - cron: '17 */3 * * *'
   workflow_dispatch:
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
@@ -40,6 +44,10 @@ jobs:
 
       - name: Build with Next.js
         run: npm run build
+        env:
+          # URL of the views Worker (workers/views); set it under
+          # Settings > Secrets and variables > Actions > Variables.
+          NEXT_PUBLIC_VIEWS_API_URL: ${{ vars.VIEWS_API_URL }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

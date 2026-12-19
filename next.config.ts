@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import createMDX from "@next/mdx";
 import fs from "fs";
 import path from "path";
 
@@ -17,6 +18,7 @@ const basePath =
     : undefined;
 
 const nextConfig: NextConfig = {
+  pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],
   output: process.env.NODE_ENV === "development" ? undefined : "export",
   basePath: basePath,
   assetPrefix: basePath,
@@ -31,5 +33,16 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
 };
 
-export default nextConfig;
+// Posts in src/content/writing are MDX. Plugins are named by string so Turbopack can load them.
+const withMDX = createMDX({
+  options: {
+    remarkPlugins: ["remark-gfm"],
+    rehypePlugins: [
+      "rehype-slug",
+      ["rehype-pretty-code", { theme: { light: "github-light", dark: "github-dark-dimmed" }, keepBackground: false }],
+    ],
+  },
+});
+
+export default withMDX(nextConfig);
 

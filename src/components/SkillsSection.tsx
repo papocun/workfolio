@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { SKILL_GROUPS } from '@/data/skills';
 
 interface SkillItem {
   name: string;
@@ -124,6 +125,37 @@ function RedshiftLogo() {
       />
       <path d="M12 21.5V12M12 12L3.5 7.4M12 12l8.5-4.6" stroke="#8C4FFF" strokeWidth="2" />
       <circle cx="12" cy="12" r="2" fill="#CC2264" />
+    </svg>
+  );
+}
+
+function FastApiLogo() {
+  return (
+    <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="10" fill="#009688" />
+      <path d="M13.2 4.8L7.4 13h4.1l-.9 6.2 5.9-8.4h-4.2l.9-6z" fill="#FFFFFF" />
+    </svg>
+  );
+}
+
+// Columnar file: Parquet stores data column by column.
+function ParquetLogo() {
+  return (
+    <svg className="w-3.5 h-3.5 shrink-0 text-[#1D9BF0]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <path d="M9 3v18M15 3v18" />
+      <path d="M3 9h6M9 15h6M15 9h6" strokeOpacity="0.5" />
+    </svg>
+  );
+}
+
+// Bronze, Silver and Gold layers.
+function MedallionIcon() {
+  return (
+    <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+      <path d="M5 18h14" stroke="#CD7F32" />
+      <path d="M7 12h10" stroke="#A8A9AD" />
+      <path d="M9 6h6" stroke="#D4AF37" />
     </svg>
   );
 }
@@ -289,49 +321,36 @@ function VectorDbIcon() {
    Exact 4 Categories for Data Engineering & AI
    ============================================================ */
 
-const DATA_ENGINEERING_SKILLS: SkillCategory[] = [
-  {
-    category: 'Languages',
-    skills: [
-      { name: 'Python', icon: <PythonLogo /> },
-      { name: 'SQL', icon: <SqlLogo /> },
-    ],
-  },
-  {
-    category: 'Data Engineering & AI',
-    skills: [
-      { name: 'PySpark', icon: <PySparkLogo /> },
-      { name: 'ETL / ELT', icon: <EtlWorkflowIcon /> },
-      { name: 'Data Pipelines', icon: <DataPipelinesIcon /> },
-      { name: 'Data Modelling', icon: <DataModellingIcon /> },
-      { name: 'Data Quality', icon: <DataQualityIcon /> },
-      { name: 'LLM / RAG', icon: <LlmRagIcon /> },
-      { name: 'Vector Databases', icon: <VectorDbIcon /> },
-    ],
-  },
-  {
-    category: 'Data Platform',
-    skills: [
-      { name: 'Snowflake', icon: <SnowflakeLogo /> },
-      { name: 'Amazon Redshift', icon: <RedshiftLogo /> },
-      { name: 'Amazon S3', icon: <S3Logo /> },
-      { name: 'AWS Glue', icon: <GlueLogo /> },
-    ],
-  },
-  {
-    category: 'Orchestration & Infrastructure',
-    skills: [
-      { name: 'Apache Airflow', icon: <AirflowLogo /> },
-      { name: 'Dagster', icon: <DagsterLogo /> },
-      { name: 'dbt', icon: <DbtLogo /> },
-      { name: 'AWS', icon: <AwsLogo /> },
-      { name: 'Docker', icon: <DockerLogo /> },
-      { name: 'Git', icon: <GitLogo /> },
-      { name: 'GitHub', icon: <GitHubLogo /> },
-      { name: 'Linux', icon: <LinuxLogo /> },
-    ],
-  },
-];
+// Icon for each skill name in src/data/skills.ts.
+const SKILL_ICONS: Record<string, React.ReactNode> = {
+  Python: <PythonLogo />,
+  SQL: <SqlLogo />,
+  PySpark: <PySparkLogo />,
+  'ETL / ELT': <EtlWorkflowIcon />,
+  'Data Pipelines': <DataPipelinesIcon />,
+  'Data Modelling': <DataModellingIcon />,
+  'Data Quality': <DataQualityIcon />,
+  'LLM / RAG': <LlmRagIcon />,
+  'Vector Databases': <VectorDbIcon />,
+  Snowflake: <SnowflakeLogo />,
+  'Amazon Redshift': <RedshiftLogo />,
+  'Amazon S3': <S3Logo />,
+  'AWS Glue': <GlueLogo />,
+  'Apache Airflow': <AirflowLogo />,
+  Dagster: <DagsterLogo />,
+  dbt: <DbtLogo />,
+  AWS: <AwsLogo />,
+  FastAPI: <FastApiLogo />,
+  Docker: <DockerLogo />,
+  Git: <GitLogo />,
+  GitHub: <GitHubLogo />,
+  Linux: <LinuxLogo />,
+};
+
+const DATA_ENGINEERING_SKILLS: SkillCategory[] = SKILL_GROUPS.map((group) => ({
+  category: group.category,
+  skills: group.skills.map((name) => ({ name, icon: SKILL_ICONS[name] })),
+}));
 
 interface SkillsSectionProps {
   className?: string;
@@ -346,14 +365,25 @@ export const SKILL_CHIP_CLASS =
 const SKILL_ALIASES: Record<string, string> = {
   airflow: 'apache airflow',
   s3: 'amazon s3',
+  'aws s3': 'amazon s3',
   redshift: 'amazon redshift',
   'data pipelines': 'data pipelines',
+  etl: 'etl / elt',
+  elt: 'etl / elt',
+};
+
+// Icons for chip names that are not in the Skills list.
+const CHIP_ONLY_ICONS: Record<string, React.ReactNode> = {
+  parquet: <ParquetLogo />,
+  'apache parquet': <ParquetLogo />,
+  'medallion architecture': <MedallionIcon />,
 };
 
 /** Chip with the matching skill icon when one exists, text only otherwise. */
 export function SkillChip({ name, as: Tag = 'li' }: { name: string; as?: 'li' | 'span' }) {
   const key = name.toLowerCase();
-  const icon = ALL_SKILLS.find((sk) => sk.name.toLowerCase() === (SKILL_ALIASES[key] ?? key))?.icon;
+  const icon =
+    ALL_SKILLS.find((sk) => sk.name.toLowerCase() === (SKILL_ALIASES[key] ?? key))?.icon ?? CHIP_ONLY_ICONS[key];
   return (
     <Tag className={SKILL_CHIP_CLASS}>
       {icon && (
@@ -371,7 +401,7 @@ export function SkillChip({ name, as: Tag = 'li' }: { name: string; as?: 'li' | 
 export default function SkillsSection({ className = '' }: SkillsSectionProps) {
   return (
     <section className={`w-full max-w-full min-w-0 ${className}`} aria-label="Skills & Technologies">
-      <h2 className="text-[19px] sm:text-[21px] font-bold text-slate-900 dark:text-slate-100 tracking-tight mb-3.5 sm:mb-4 text-balance">
+      <h2 className="text-[22px] sm:text-[24px] font-semibold leading-8 text-slate-900 dark:text-slate-100 tracking-[-0.04em] mb-3.5 sm:mb-4 text-balance">
         Skills
       </h2>
 

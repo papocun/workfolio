@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/base-ui/avatar';
 import { ScrollProgress } from '@/components/core/scroll-progress';
 import { getAssetPath } from '@/lib/assetPath';
@@ -19,6 +20,8 @@ const getInitials = (name: string) =>
     .join('');
 
 export default function Navbar() {
+  const onWriting = (usePathname() ?? '').startsWith('/writing');
+
   return (
     <header className="lg:hidden sticky top-0 z-50 w-full bg-[#FAF9F6]/85 dark:bg-[#000000]/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/60 will-change-transform">
       <div className="max-w-[680px] w-full min-w-0 mx-auto px-2.5 min-[360px]:px-4 sm:px-6 py-2.5 sm:py-3.5 flex items-center justify-between gap-1 min-[360px]:gap-2">
@@ -58,6 +61,19 @@ export default function Navbar() {
           Datafolio
         </Link>
         </div>
+
+        {/* Right: page links (the desktop side rail holds these on large screens) */}
+        <Link
+          href="/writing/"
+          aria-current={onWriting ? 'page' : undefined}
+          className={`py-1 -my-1 text-[13px] min-[360px]:text-[14px] sm:text-[15px] transition-colors duration-150 ${
+            onWriting
+              ? 'text-slate-900 dark:text-slate-100'
+              : 'text-slate-500 dark:text-[#9CA3AF] hover:text-slate-900 dark:hover:text-white'
+          }`}
+        >
+          Writing
+        </Link>
       </div>
 
       {/* Subtle Scroll Progress Indicator */}

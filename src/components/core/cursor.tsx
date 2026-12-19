@@ -27,19 +27,23 @@ export interface CursorProps {
 export function Cursor({
   children,
   className = '',
-  springConfig = { stiffness: 450, damping: 32, mass: 0.5 },
+  springConfig,
   transition = { duration: 0.15, ease: 'easeOut' },
   variants,
   onPositionChange,
 }: CursorProps) {
   const [isVisible, setIsVisible] = useState(false);
   const [isTouch, setIsTouch] = useState(false);
+  const visibleRef = useRef(false);
 
   const cursorX = useMotionValue(-100);
   const cursorY = useMotionValue(-100);
 
   const springX = useSpring(cursorX, springConfig);
   const springY = useSpring(cursorY, springConfig);
+  // No springConfig: follow the pointer directly, with no trailing.
+  const x = springConfig ? springX : cursorX;
+  const y = springConfig ? springY : cursorY;
 
   useEffect(() => {
     // Detect touch device
@@ -53,17 +57,22 @@ export function Cursor({
     }
 
     const handleMouseMove = (e: MouseEvent) => {
-      if (!isVisible) setIsVisible(true);
+      if (!visibleRef.current) {
+        visibleRef.current = true;
+        setIsVisible(true);
+      }
       cursorX.set(e.clientX);
       cursorY.set(e.clientY);
       onPositionChange?.(e.clientX, e.clientY);
     };
 
     const handleMouseLeave = () => {
+      visibleRef.current = false;
       setIsVisible(false);
     };
 
     const handleMouseEnter = () => {
+      visibleRef.current = true;
       setIsVisible(true);
     };
 
@@ -76,15 +85,15 @@ export function Cursor({
       document.documentElement.removeEventListener('mouseleave', handleMouseLeave);
       document.documentElement.removeEventListener('mouseenter', handleMouseEnter);
     };
-  }, [cursorX, cursorY, isVisible, onPositionChange]);
+  }, [cursorX, cursorY, onPositionChange]);
 
   if (isTouch) return null;
 
   return (
     <motion.div
       style={{
-        x: springX,
-        y: springY,
+        x,
+        y,
         translateX: '-50%',
         translateY: '-50%',
       }}

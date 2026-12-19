@@ -117,6 +117,7 @@ export default function SideRail() {
   const { isSoundOn, toggleSound } = useSound();
   const { socials, name } = portfolioData;
   const scrollTop = useScrollTopOnHome();
+  const onWriting = (usePathname() ?? '').startsWith('/writing');
 
   return (
     <nav
@@ -129,6 +130,15 @@ export default function SideRail() {
 
       <ul className="flex w-[96px] flex-col items-stretch">
         <li><Link href="/" onClick={scrollTop} className={linkCls}>Home</Link></li>
+        <li>
+          <Link
+            href="/writing/"
+            aria-current={onWriting ? 'page' : undefined}
+            className={`${linkCls} ${onWriting ? 'text-slate-900! dark:text-white!' : ''}`}
+          >
+            Writing
+          </Link>
+        </li>
         <li>
           <a
             href={socials.linkedin}

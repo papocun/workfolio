@@ -4,6 +4,7 @@ import { useState } from 'react';
 import GitHubContributions from '@/components/GitHubContributions';
 import DailySQLContributions from '@/components/DailySQLContributions';
 import LeetCodeContributions from '@/components/LeetCodeContributions';
+import type { ActivityData } from '@/lib/activity';
 
 const TABS = [
   { id: 'github', label: 'GitHub' },
@@ -14,9 +15,12 @@ const TABS = [
 export default function ActivityTabs({
   githubUsername,
   leetcodeUsername,
+  data,
 }: {
   githubUsername: string;
   leetcodeUsername: string;
+  /** Fetched at build time, so every tab renders at once with no request. */
+  data: ActivityData;
 }) {
   const [active, setActive] = useState<(typeof TABS)[number]['id']>('github');
 
@@ -46,11 +50,11 @@ export default function ActivityTabs({
       </div>
       <div role="tabpanel">
         {active === 'github' ? (
-          <GitHubContributions username={githubUsername} />
+          <GitHubContributions username={githubUsername} initial={data.github} fetchedOn={data.fetchedOn} />
         ) : active === 'leetcode' ? (
-          <LeetCodeContributions username={leetcodeUsername} />
+          <LeetCodeContributions username={leetcodeUsername} initial={data.leetcode} fetchedOn={data.fetchedOn} />
         ) : (
-          <DailySQLContributions />
+          <DailySQLContributions initial={data.dailysql} fetchedOn={data.fetchedOn} />
         )}
       </div>
     </div>

@@ -2,6 +2,9 @@
 
 # dependencies
 /node_modules
+/workers/*/node_modules
+# wrangler local state (local D1 database, build cache)
+/workers/*/.wrangler
 /.pnp
 .pnp.*
 .yarn/*

@@ -51,6 +51,22 @@ const applyThemeToDOM = (targetTheme: Theme) => {
   }
 };
 
+// Length of the circular reveal that spreads the new theme out from the toggle.
+const REVEAL_MS = 550;
+
+// Where the reveal starts: the last pointer press if it was just now (a click on
+// any toggle), else the focused control (keyboard), else the viewport centre.
+let lastPointer: { x: number; y: number; at: number } | null = null;
+function revealOrigin(): { x: number; y: number } {
+  if (lastPointer && performance.now() - lastPointer.at < 1_000) return lastPointer;
+  const active = document.activeElement;
+  if (active instanceof HTMLElement && active !== document.body) {
+    const r = active.getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  }
+  return { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+}
+
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   // Start with the SSR default so hydration matches; the effect below syncs to the real DOM theme.
   const [theme, setThemeState] = useState<Theme>('dark');
@@ -73,6 +89,11 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
     window.addEventListener('storage', handleStorage);
 
+    const handlePointerDown = (e: PointerEvent) => {
+      lastPointer = { x: e.clientX, y: e.clientY, at: performance.now() };
+    };
+    document.addEventListener('pointerdown', handlePointerDown, { capture: true, passive: true });
+
     // Safely remove initial load transition blocker after first paint
     const frameId = requestAnimationFrame(() => {
       document.documentElement.classList.remove('no-theme-transition');
@@ -80,6 +101,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
     return () => {
       window.removeEventListener('storage', handleStorage);
+      document.removeEventListener('pointerdown', handlePointerDown, { capture: true });
       cancelAnimationFrame(frameId);
     };
   }, []);
@@ -146,6 +168,13 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         // Temporarily disable component-level transitions so the new DOM snapshot renders cleanly
         document.documentElement.classList.add('theme-transitioning');
 
+        // Circle grows from the toggle until it covers the farthest corner.
+        const { x, y } = revealOrigin();
+        const radius = Math.hypot(
+          Math.max(x, window.innerWidth - x),
+          Math.max(y, window.innerHeight - y)
+        );
+
         const transition = document.startViewTransition(() => {
           applyThemeToDOM(targetTheme);
 
@@ -162,6 +191,26 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
           }
         });
 
+        transition.ready
+          .then(() => {
+            document.documentElement.animate(
+              {
+                clipPath: [
+                  `circle(0px at ${x}px ${y}px)`,
+                  `circle(${radius}px at ${x}px ${y}px)`,
+                ],
+              },
+              {
+                duration: REVEAL_MS,
+                easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+                pseudoElement: '::view-transition-new(root)',
+              }
+            );
+          })
+          .catch(() => {
+            // Transition skipped: the theme is already applied.
+          });
+
         const cleanup = () => {
           document.documentElement.classList.remove('theme-transitioning');
           isTransitioningRef.current = false;
@@ -170,7 +219,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
         // Browsers can leave `finished` unresolved when a tab is backgrounded.
         // Never leave the control disabled in that case.
-        const timeoutId = window.setTimeout(cleanup, 1_000);
+        const timeoutId = window.setTimeout(cleanup, REVEAL_MS + 1_000);
         transition.finished.then(
           () => {
             window.clearTimeout(timeoutId);

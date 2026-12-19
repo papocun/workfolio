@@ -1,0 +1,15 @@
+name = "workfolio-views"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://datafolio.me,https://www.datafolio.me,http://localhost:3000"
+# Views counted before this Worker existed. Set to the old counter value to
+# carry it over, or leave at 0 to count only from now on.
+BASE_COUNT = "128"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "workfolio-views"
+# Paste the id printed by `npx wrangler d1 create workfolio-views`.
+database_id = "REPLACE_WITH_DATABASE_ID"

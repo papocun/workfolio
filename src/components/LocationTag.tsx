@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import WavingFlag from '@/components/WavingFlag';
 import {
   MapPin,
   GithubLogo,
@@ -67,14 +68,14 @@ export default function LocationTag({
     >
       {/* Group 1: Location & View Counter */}
       <div className="flex items-center gap-2.5 sm:gap-3">
-        {/* Location with Phosphor MapPin */}
+        {/* Location: map pin, then a waving Indian flag in place of the name */}
         <div className="flex items-center gap-1.5">
-          <IconTooltip enabled={showTooltips} label="Delhi">
+          <IconTooltip enabled={showTooltips} label="Delhi, India">
             <span
               className="inline-flex items-center justify-center cursor-default focus:outline-none focus-visible:ring-1 focus-visible:ring-[#1D9BF0] rounded p-1 -m-1"
               tabIndex={0}
               role="img"
-              aria-label="Delhi"
+              aria-label="Delhi, India"
               data-tooltip-target="location"
             >
               <MapPin
@@ -85,7 +86,9 @@ export default function LocationTag({
               />
             </span>
           </IconTooltip>
-          <span className="text-slate-700 dark:text-[#E7E9EA] font-medium">{location}</span>
+          {/* The flag stands in for the place name; screen readers get the name. */}
+          <WavingFlag />
+          <span className="sr-only">{location}</span>
         </div>
 
         {/* Vertical Pipe Divider between Location and View Counter */}

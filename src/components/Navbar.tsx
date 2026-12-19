@@ -20,7 +20,9 @@ const getInitials = (name: string) =>
     .join('');
 
 export default function Navbar() {
-  const onWriting = (usePathname() ?? '').startsWith('/writing');
+  const pathname = usePathname() ?? '';
+  const onWriting = pathname.startsWith('/writing');
+  const onAbout = pathname.startsWith('/about');
 
   return (
     <header className="lg:hidden sticky top-0 z-50 w-full bg-[#FAF9F6]/85 dark:bg-[#000000]/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/60 will-change-transform">
@@ -63,17 +65,25 @@ export default function Navbar() {
         </div>
 
         {/* Right: page links (the desktop side rail holds these on large screens) */}
-        <Link
-          href="/writing/"
-          aria-current={onWriting ? 'page' : undefined}
-          className={`py-1 -my-1 text-[13px] min-[360px]:text-[14px] sm:text-[15px] transition-colors duration-150 ${
-            onWriting
-              ? 'text-slate-900 dark:text-slate-100'
-              : 'text-slate-500 dark:text-[#9CA3AF] hover:text-slate-900 dark:hover:text-white'
-          }`}
-        >
-          Writing
-        </Link>
+        <nav className="flex items-center gap-3 min-[360px]:gap-4 shrink-0">
+        {[
+          { href: '/writing/', label: 'Writing', active: onWriting },
+          { href: '/about/', label: 'About', active: onAbout },
+        ].map(({ href, label, active }) => (
+          <Link
+            key={href}
+            href={href}
+            aria-current={active ? 'page' : undefined}
+            className={`py-1 -my-1 text-[13px] min-[360px]:text-[14px] sm:text-[15px] transition-colors duration-150 ${
+              active
+                ? 'text-slate-900 dark:text-slate-100'
+                : 'text-slate-500 dark:text-[#9CA3AF] hover:text-slate-900 dark:hover:text-white'
+            }`}
+          >
+            {label}
+          </Link>
+        ))}
+        </nav>
       </div>
 
       {/* Subtle Scroll Progress Indicator */}

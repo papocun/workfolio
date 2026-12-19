@@ -26,7 +26,7 @@ const facts = [
 const projectLinks = FEATURED_REPOS.map((p) => `- [${p.name}](${p.url}): ${p.description}`).join('\n');
 
 const experienceLinks = EXPERIENCES.map(
-  (e) => `- ${e.role}, ${e.company} (${e.period}, ${e.location}): ${e.summary}`
+  (e) => `- ${e.role}, ${e.company} (${[e.period, e.location].filter(Boolean).join(', ')}): ${e.summary}`
 ).join('\n');
 
 const codingProfiles = Object.values(CODING_PROFILE_CONFIGS)
@@ -89,8 +89,7 @@ ${profileLinks}
 const experienceFull = EXPERIENCES.map(
   (e) => `### ${e.role} — ${e.company}
 
-- Period: ${e.period}
-- Location: ${e.location}
+- Period: ${e.period}${e.location ? `\n- Location: ${e.location}` : ''}
 - Technologies: ${e.technologies.join(', ')}
 
 ${e.summary}

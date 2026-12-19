@@ -456,6 +456,14 @@ html.theme-transitioning::view-transition-new(root) {
   mix-blend-mode: normal;
 }
 
+/* Waving flag beside the location: each vertical slice bobs a little out of step. */
+@keyframes flag-wave {
+  0%, 100% { transform: translateY(-0.7px); filter: brightness(1.04); }
+  50% { transform: translateY(0.7px); filter: brightness(0.9); }
+}
+.flag-slice {
+  animation: flag-wave 1.6s ease-in-out infinite;
+}
 
 @media (prefers-reduced-motion: reduce) {
   *,

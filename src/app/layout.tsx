@@ -18,10 +18,6 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FAF9F6" },
-    { media: "(prefers-color-scheme: dark)", color: "#000000" },
-  ],
 };
 
 const geistSans = localFont({
@@ -170,7 +166,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
-        <meta name="theme-color" content="#000000" id="meta-theme-color" />
+        <meta name="theme-color" content="#FAF9F6" id="meta-theme-color" />
         <link rel="icon" type="image/png" href="/favicon.png" />
         <link rel="apple-touch-icon" href="/favicon.png" />
         <link rel="alternate" type="text/markdown" href="https://datafolio.me/llms.txt" />
@@ -209,7 +205,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               (function() {
                 try {
                   var saved = localStorage.getItem('theme') || localStorage.getItem('workfolio-theme');
-                  var isLight = saved === 'light' || (!saved && window.matchMedia('(prefers-color-scheme: light)').matches);
+                  // Light by default; dark only when the visitor picked it.
+                  var isLight = saved !== 'dark';
                   var doc = document.documentElement;
                   doc.classList.add('no-theme-transition');
                   if (isLight) {
@@ -229,11 +226,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   }
                 } catch (e) {
                   var doc = document.documentElement;
-                  var isLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-                  doc.classList.toggle('dark', !isLight);
-                  doc.setAttribute('data-theme', isLight ? 'light' : 'dark');
-                  doc.style.colorScheme = isLight ? 'light' : 'dark';
-                  doc.style.backgroundColor = isLight ? '#FAF9F6' : '#000000';
+                  doc.classList.remove('dark');
+                  doc.setAttribute('data-theme', 'light');
+                  doc.style.colorScheme = 'light';
+                  doc.style.backgroundColor = '#FAF9F6';
                 }
               })();
             `,

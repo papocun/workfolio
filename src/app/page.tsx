@@ -66,7 +66,7 @@ export default async function HomePage() {
       {/* Introduction */}
       <div id="about" className="scroll-mt-24 space-y-6 text-[16px] sm:text-[18px] text-slate-600 dark:text-slate-300 leading-[1.65]">
         <p className="text-pretty max-w-[60ch]">
-          i&rsquo;m a data engineer based in india, interested in how data moves, how systems scale, and what
+          i&rsquo;m a data engineer based in delhi, india, interested in how data moves, how systems scale, and what
           happens when things break. this is my little corner of the internet, where i build things,
           experiment with ideas and document what i learn. away from the terminal, you&rsquo;ll probably find me playing{" "}
           <HoverPreviewLink

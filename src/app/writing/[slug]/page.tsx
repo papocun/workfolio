@@ -1,0 +1,137 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { ArrowLeft } from '@phosphor-icons/react/dist/ssr';
+import { formatPostDate, getPost, getPosts } from '@/data/writing';
+import { POST_LOADERS } from '@/content/writing';
+import { readingMinutes } from '@/lib/writingServer';
+import { portfolioData } from '@/data/portfolioData';
+import { SITE_URL } from '@/data/site';
+
+type Params = { params: Promise<{ slug: string }> };
+
+// Static export refuses an empty list, so with no published posts yet it
+// builds one placeholder path that renders the 404 page.
+const NO_POSTS_SLUG = '_none';
+
+export function generateStaticParams() {
+  const slugs = getPosts().map((p) => ({ slug: p.slug }));
+  return slugs.length > 0 ? slugs : [{ slug: NO_POSTS_SLUG }];
+}
+
+export const dynamicParams = false;
+
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const { slug } = await params;
+  const post = getPost(slug);
+  if (!post) return {};
+  const url = `${SITE_URL}/writing/${post.slug}/`;
+  return {
+    title: post.title,
+    description: post.description,
+    keywords: post.tags,
+    alternates: { canonical: url },
+    openGraph: {
+      title: post.title,
+      description: post.description,
+      url,
+      type: 'article',
+      publishedTime: post.date,
+      authors: [portfolioData.name],
+      tags: post.tags,
+    },
+    twitter: { title: post.title, description: post.description },
+    ...(post.draft ? { robots: { index: false, follow: false } } : {}),
+  };
+}
+
+const navLinkCls =
+  'group inline-flex items-center gap-1.5 text-[13.5px] text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors';
+
+export default async function PostPage({ params }: Params) {
+  const { slug } = await params;
+  const post = getPost(slug);
+  const load = POST_LOADERS[slug];
+  if (!post || !load) notFound();
+
+  const { default: Body } = await load();
+  const posts = getPosts();
+  const index = posts.findIndex((p) => p.slug === slug);
+  // The list is newest first: "newer" sits before this post, "older" after it.
+  const newer = index > 0 ? posts[index - 1] : undefined;
+  const older = index < posts.length - 1 ? posts[index + 1] : undefined;
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.description,
+    datePublished: post.date,
+    url: `${SITE_URL}/writing/${post.slug}/`,
+    keywords: post.tags.join(', '),
+    author: { '@id': `${SITE_URL}/#person` },
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+  };
+
+  return (
+    <main className="w-full max-w-[680px] mx-auto px-4 sm:px-6 pt-10 sm:pt-16 pb-16 sm:pb-20 min-w-0">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+
+      <Link href="/writing/" className={navLinkCls}>
+        <ArrowLeft size={14} aria-hidden="true" className="transition-transform duration-150 group-hover:-translate-x-0.5" />
+        writing
+      </Link>
+
+      <article className="mt-8 sm:mt-10">
+        <header>
+          <h1 className="text-[30px] sm:text-[42px] font-semibold text-slate-900 dark:text-slate-100 leading-[1.12] tracking-[-0.045em] text-balance">
+            {post.title}
+          </h1>
+          <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] font-mono text-slate-500 dark:text-[#71767B]">
+            <time dateTime={post.date}>{formatPostDate(post.date)}</time>
+            <span aria-hidden="true">·</span>
+            <span>{readingMinutes(post.slug)} min read</span>
+            {post.tags.length > 0 && <span aria-hidden="true">·</span>}
+            {post.tags.map((t) => (
+              <span key={t} className="lowercase">
+                #{t.replace(/\s+/g, '-')}
+              </span>
+            ))}
+          </p>
+        </header>
+
+        <hr className="border-t border-slate-200/80 dark:border-[#2F3336]/60 my-8 sm:my-10" />
+
+        <div className="writing-prose">
+          <Body />
+        </div>
+      </article>
+
+      {(newer || older) && (
+        <nav
+          aria-label="More writing"
+          className="mt-14 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 gap-3 border-t border-slate-200/80 dark:border-[#2F3336]/60 pt-6"
+        >
+          {older ? (
+            <Link href={`/writing/${older.slug}/`} className="group block">
+              <span className="block text-[12px] font-mono text-slate-400 dark:text-[#71767B]">previous</span>
+              <span className="mt-1 block text-[15px] font-semibold tracking-[-0.02em] text-slate-900 dark:text-slate-100 group-hover:text-sky-500 dark:group-hover:text-[#1D9BF0] transition-colors">
+                {older.title}
+              </span>
+            </Link>
+          ) : (
+            <span />
+          )}
+          {newer && (
+            <Link href={`/writing/${newer.slug}/`} className="group block sm:text-right">
+              <span className="block text-[12px] font-mono text-slate-400 dark:text-[#71767B]">next</span>
+              <span className="mt-1 block text-[15px] font-semibold tracking-[-0.02em] text-slate-900 dark:text-slate-100 group-hover:text-sky-500 dark:group-hover:text-[#1D9BF0] transition-colors">
+                {newer.title}
+              </span>
+            </Link>
+          )}
+        </nav>
+      )}
+    </main>
+  );
+}

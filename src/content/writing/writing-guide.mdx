@@ -1,0 +1,65 @@
+{/* Reference only: every formatting option a post can use. It stays a draft. */}
+
+A post is plain Markdown. Write paragraphs as normal text, and leave a blank line between them.
+
+## Headings
+
+Use `##` for sections and `###` for sub-sections. Each heading gets a link, so you can share a URL to one section.
+
+### A sub-section
+
+Text can be **bold**, *italic*, `inline code` or a [link](https://datafolio.me).
+
+## Lists
+
+- An unordered list item
+- Another item
+
+1. A numbered step
+2. The next step
+
+## Code
+
+Put the language after the opening backticks to colour it:
+
+```sql
+SELECT customer_id,
+       order_date,
+       SUM(amount) OVER (PARTITION BY customer_id ORDER BY order_date ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_total
+FROM orders;
+```
+
+```python
+from functools import lru_cache
+
+@lru_cache(maxsize=None)
+def fib(n: int) -> int:
+    return n if n < 2 else fib(n - 1) + fib(n - 2)
+```
+
+## Tables
+
+| Pattern | When to use it | Example |
+| --- | --- | --- |
+| Window function | Running totals, ranks | `ROW_NUMBER() OVER (...)` |
+| Self join | Compare rows in one table | `a JOIN a AS b ON ...` |
+
+## Quotes
+
+> A quote from the book goes here.
+
+## Callouts
+
+<Callout>
+  Use a callout for a key takeaway or a warning.
+</Callout>
+
+## Images
+
+Put images in `public/images/writing/<slug>/`. The text in quotes becomes the caption:
+
+![A grey placeholder image](/images/writing/writing-guide/example.svg "The caption shows under the image.")
+
+---
+
+A line of three dashes draws a divider.

@@ -2,24 +2,13 @@
 
 import React, { useEffect, useState } from 'react';
 import { Eye } from '@phosphor-icons/react';
-import { fetchGlobalViews } from '@/lib/viewsClient';
+import { subscribeToViews } from '@/lib/viewsClient';
 
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from '@/components/animate-ui/components/animate/tooltip';
-
-// Module-level state: persists across Next.js client-side route transitions,
-// but resets on actual browser document loads and page refreshes.
-let hasCountedThisDocument = false;
-
-function isDocumentRootLoad(): boolean {
-  if (typeof window === 'undefined') return false;
-  const path = window.location.pathname.replace(/\/$/, '');
-  const basePath = (process.env.NEXT_PUBLIC_BASE_PATH || '').replace(/\/$/, '');
-  return path === '' || path === '/' || path === basePath;
-}
 
 interface ViewCounterProps {
   showTooltip?: boolean;
@@ -28,34 +17,9 @@ interface ViewCounterProps {
 export default function ViewCounter({ showTooltip = false }: ViewCounterProps) {
   const [views, setViews] = useState<number | null>(null);
 
-  useEffect(() => {
-    let isMounted = true;
-
-    // A visit is counted (+1) ONLY when:
-    // 1. The document load was a direct homepage visit or page refresh (isDocumentRootLoad())
-    // 2. It has not already been counted within this browser document lifecycle (!hasCountedThisDocument)
-    //
-    // For internal Next.js client-side navigation (Home -> Projects -> Home),
-    // hasCountedThisDocument remains true, so it only retrieves the current count without incrementing.
-    if (!hasCountedThisDocument && isDocumentRootLoad()) {
-      hasCountedThisDocument = true;
-      fetchGlobalViews(true).then((count) => {
-        if (isMounted && count !== null) {
-          setViews(count);
-        }
-      });
-    } else {
-      fetchGlobalViews(false).then((count) => {
-        if (isMounted && count !== null) {
-          setViews(count);
-        }
-      });
-    }
-
-    return () => {
-      isMounted = false;
-    };
-  }, []);
+  // Counting rules (real people only, once per browser session, once per new
+  // session per IP) live in viewsClient and the views Worker.
+  useEffect(() => subscribeToViews(setViews), []);
 
   const formattedViews = views !== null ? views.toLocaleString() : null;
 

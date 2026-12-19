@@ -31,11 +31,6 @@ export default function CustomCursor() {
 
   return (
     <Cursor
-      springConfig={{
-        stiffness: 550,
-        damping: 36,
-        mass: 0.35,
-      }}
       variants={{
         initial: { scale: 0.7, opacity: 0 },
         animate: { scale: 1, opacity: 1 },

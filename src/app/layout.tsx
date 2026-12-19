@@ -10,6 +10,8 @@ import CustomCursor from "@/components/CustomCursor";
 import { PostHogProvider } from "@/components/PostHogProvider";
 import PageTransition from "@/components/PageTransition";
 import { portfolioData } from "@/data/portfolioData";
+import { SKILL_GROUPS } from "@/data/skills";
+import { JOB_TITLE, SITE_DESCRIPTION, SITE_URL } from "@/data/site";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -62,18 +64,18 @@ export const metadata: Metadata = {
     default: "Divyanshu Tiwari",
     template: "%s | Divyanshu Tiwari",
   },
-  description:
-    "Portfolio of Divyanshu Tiwari, a Data Scientist building ML systems, data pipelines, and AI applications.",
+  description: SITE_DESCRIPTION,
   keywords: [
     "Divyanshu Tiwari",
-    "Data Scientist",
-    "Machine Learning Systems",
-    "Applied ML Engineer",
-    "FastAPI",
-    "Docker",
-    "CatBoost",
-    "Time Series Forecasting",
-    "Customer Segmentation",
+    "Data Engineer",
+    "Data Pipelines",
+    "ELT",
+    "Data Modelling",
+    "Data Quality",
+    "Apache Airflow",
+    "Snowflake",
+    "dbt",
+    "AWS",
     "Python",
     "SQL",
   ],
@@ -103,8 +105,7 @@ export const metadata: Metadata = {
     url: "https://datafolio.me/",
     siteName: "Divyanshu Tiwari",
     title: "Divyanshu Tiwari",
-    description:
-      "Portfolio of Divyanshu Tiwari, a Data Scientist building ML systems, data pipelines, and AI applications.",
+    description: SITE_DESCRIPTION,
     images: [
       {
         url: "/favicon.png",
@@ -117,8 +118,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary",
     title: "Divyanshu Tiwari",
-    description:
-      "Portfolio of Divyanshu Tiwari, a Data Scientist building ML systems, data pipelines, and AI applications.",
+    description: SITE_DESCRIPTION,
     creator: "@21dvy_t",
     images: ["/favicon.png"],
   },
@@ -132,11 +132,12 @@ export const metadata: Metadata = {
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": `${SITE_URL}/#person`,
   name: portfolioData.name,
-  url: "https://datafolio.me/",
-  jobTitle: "Data Scientist & ML Systems Builder",
-  description:
-    "Portfolio of Divyanshu Tiwari, a Data Scientist and ML Systems Builder working across machine learning, data, and AI applications.",
+  url: `${SITE_URL}/`,
+  jobTitle: JOB_TITLE,
+  description: SITE_DESCRIPTION,
+  address: { "@type": "PostalAddress", addressCountry: "IN" },
   sameAs: [
     portfolioData.socials.github,
     portfolioData.socials.linkedin,
@@ -145,20 +146,20 @@ const personJsonLd = {
     portfolioData.socials.dailysql,
     portfolioData.socials.stratascratch,
   ].filter(Boolean),
-  knowsAbout: [
-    "Machine Learning",
-    "Data Science",
-    "Applied ML Systems",
-    "Python",
-    "SQL",
-    "FastAPI",
-    "Docker",
-    "Time Series Forecasting",
-    "Customer Segmentation",
-    "Fraud Scoring",
-    "A/B Testing",
-    "ETL Pipelines",
-  ],
+  // The skills listed in the Skills section.
+  knowsAbout: SKILL_GROUPS.flatMap((g) => g.skills),
+};
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
+  name: portfolioData.name,
+  url: `${SITE_URL}/`,
+  description: SITE_DESCRIPTION,
+  inLanguage: "en",
+  author: { "@id": `${SITE_URL}/#person` },
+  publisher: { "@id": `${SITE_URL}/#person` },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -241,6 +242,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
       </head>
       <body className="min-h-full flex flex-col font-sans bg-[#FAF9F6] dark:bg-[#000000] text-slate-800 dark:text-slate-100 selection:bg-sky-100 dark:selection:bg-[#1E2732] selection:text-sky-900 dark:selection:text-[#E7E9EA]">

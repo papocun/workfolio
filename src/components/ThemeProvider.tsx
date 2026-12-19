@@ -22,8 +22,9 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-const STORAGE_KEY = 'theme';
-const LEGACY_STORAGE_KEY = 'workfolio-theme';
+// Renamed when light became the default, so a dark choice saved under the old
+// keys ('theme', 'workfolio-theme') no longer applies.
+const STORAGE_KEY = 'datafolio-theme';
 
 // Theme neutral surface colors
 const DARK_SURFACE = '#000000';
@@ -80,7 +81,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   // Keep separate tabs in sync when a user changes their saved preference.
   useEffect(() => {
     const handleStorage = (event: StorageEvent) => {
-      if (event.key !== STORAGE_KEY && event.key !== LEGACY_STORAGE_KEY) return;
+      if (event.key !== STORAGE_KEY) return;
 
       const nextTheme: Theme = event.newValue === 'dark' ? 'dark' : 'light';
       setThemeState(nextTheme);
@@ -114,7 +115,6 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     setThemeState(nextTheme);
     try {
       localStorage.setItem(STORAGE_KEY, nextTheme);
-      localStorage.setItem(LEGACY_STORAGE_KEY, nextTheme);
     } catch {
       // Ignore storage errors
     }
@@ -150,17 +150,6 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         return;
       }
 
-      // Skip View Transition entirely on mobile — the snapshot capture cycle
-      // briefly replaces the real DOM with pseudo-elements, which causes the
-      // sticky navbar to blink/move even when animation: none is set in CSS.
-      // On mobile we always do an instant class-swap with no snapshot at all.
-      const isMobile =
-        typeof window !== 'undefined' && window.innerWidth < 640;
-      if (isMobile) {
-        executeImmediateThemeChange(targetTheme);
-        return;
-      }
-
       isTransitioningRef.current = true;
       setIsTransitioning(true);
 
@@ -185,7 +174,6 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
           try {
             localStorage.setItem(STORAGE_KEY, targetTheme);
-            localStorage.setItem(LEGACY_STORAGE_KEY, targetTheme);
           } catch {
             // Ignore storage errors
           }

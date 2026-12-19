@@ -6,6 +6,9 @@ import {
   X,
   LinkedinLogo,
   House,
+  Moon,
+  SpeakerHigh,
+  ArrowUpRight,
 } from '@phosphor-icons/react';
 import { usePopover } from '@/components/animate-ui/components/headless/popover';
 import { useTheme } from '@/components/ThemeProvider';
@@ -63,15 +66,81 @@ function ToggleSwitch({ checked, onChange, label, disabled = false }: ToggleSwit
   );
 }
 
+function SectionLabel({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="px-2 pb-1 text-[10.5px] font-medium uppercase tracking-[0.08em] text-slate-400 dark:text-slate-500">
+      {children}
+    </p>
+  );
+}
+
+// One preference: icon, label and switch on a single row. Tapping the label also toggles.
+function PreferenceRow({
+  icon,
+  label,
+  checked,
+  onToggle,
+  switchLabel,
+  disabled = false,
+}: {
+  icon: React.ReactNode;
+  label: string;
+  checked: boolean;
+  onToggle: () => void;
+  switchLabel: string;
+  disabled?: boolean;
+}) {
+  return (
+    <div className="flex items-center justify-between gap-2 px-2 py-1.5 select-none">
+      <span
+        onClick={disabled ? undefined : onToggle}
+        className={`flex items-center gap-2.5 text-[13px] font-medium text-slate-700 dark:text-slate-300 ${
+          disabled ? 'cursor-not-allowed opacity-75' : 'cursor-pointer'
+        }`}
+      >
+        <span className="text-slate-500 dark:text-slate-400" aria-hidden="true">
+          {icon}
+        </span>
+        {label}
+      </span>
+      <ToggleSwitch checked={checked} onChange={onToggle} label={switchLabel} disabled={disabled} />
+    </div>
+  );
+}
+
+// Shared look of every row in the Links list.
+const LINK_ROW_CLASS =
+  'group flex items-center gap-2.5 w-full px-2 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100/90 dark:hover:bg-[#1E2732] hover:text-slate-950 dark:hover:text-white active:scale-[0.98] transition-[background-color,color,transform] duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1D9BF0] select-none';
+
+const LINK_ICON_CLASS =
+  'flex h-4 w-4 items-center justify-center shrink-0 text-slate-500 dark:text-slate-400 transition-colors';
+
 export function SettingsContent() {
   const { close } = usePopover();
   const { isDark, toggleTheme, isTransitioning } = useTheme();
   const { isSoundOn, toggleSound } = useSound();
 
+  const socials = [
+    {
+      channel: 'twitter',
+      label: 'Twitter/X',
+      href: portfolioData.socials.twitter,
+      icon: <XLogoIcon className="w-3.5 h-3.5" />,
+      hover: 'group-hover:text-[#1D9BF0]',
+    },
+    {
+      channel: 'linkedin',
+      label: 'LinkedIn',
+      href: portfolioData.socials.linkedin,
+      icon: <LinkedinLogo size={15} weight="regular" />,
+      hover: 'group-hover:text-[#0A66C2]',
+    },
+  ] as const;
+
   return (
-    <div className="flex flex-col space-y-3.5 w-full">
-      {/* Popover Header */}
-      <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-[#2F3336]/80">
+    <div className="flex flex-col w-full">
+      {/* Header */}
+      <div className="flex items-center justify-between px-2 pb-2.5 mb-2.5 border-b border-slate-100 dark:border-[#2F3336]/80">
         <h2 className="text-[13.5px] font-bold text-slate-900 dark:text-slate-100 tracking-tight">
           Settings
         </h2>
@@ -85,109 +154,74 @@ export function SettingsContent() {
         </button>
       </div>
 
-      {/* Preferences Toggles (Dark Mode & Sound) */}
-      <div className="space-y-1">
-        <div className="flex items-center justify-between gap-2 py-1 select-none">
-          <span
-            onClick={isTransitioning ? undefined : toggleTheme}
-            className={`text-[13px] font-medium text-slate-700 dark:text-slate-300 ${
-              isTransitioning ? 'cursor-not-allowed opacity-75' : 'cursor-pointer'
-            }`}
-          >
-            Dark Mode
-          </span>
-          <ToggleSwitch
-            checked={isDark}
-            onChange={toggleTheme}
-            label="Toggle dark mode"
-            disabled={isTransitioning}
-          />
-        </div>
+      {/* Preferences */}
+      <section aria-label="Preferences">
+        <SectionLabel>Preferences</SectionLabel>
+        <PreferenceRow
+          icon={<Moon size={15} weight="regular" />}
+          label="Dark mode"
+          checked={isDark}
+          onToggle={toggleTheme}
+          switchLabel="Toggle dark mode"
+          disabled={isTransitioning}
+        />
+        <PreferenceRow
+          icon={<SpeakerHigh size={15} weight="regular" />}
+          label="Sound"
+          checked={isSoundOn}
+          onToggle={toggleSound}
+          switchLabel="Toggle sound effects"
+        />
+      </section>
 
-        <div className="flex items-center justify-between gap-2 py-1 select-none">
-          <span
-            onClick={toggleSound}
-            className="text-[13px] font-medium text-slate-700 dark:text-slate-300 cursor-pointer"
-          >
-            Sound
-          </span>
-          <ToggleSwitch
-            checked={isSoundOn}
-            onChange={toggleSound}
-            label="Toggle sound effects"
-          />
-        </div>
-      </div>
+      <hr className="my-2.5 border-t border-slate-100 dark:border-[#2F3336]/80" />
 
-      {/* Divider */}
-      <hr className="border-t border-slate-100 dark:border-[#2F3336]/80 -mt-1.5" />
-
-      {/* Social Media & Navigation Links */}
-      <div className="space-y-2 pt-1.5">
-        <div className="grid grid-cols-2 gap-2">
-          {/* Twitter/X Profile */}
-          <a
-            href={portfolioData.socials.twitter}
-            target="_blank"
-            rel="noopener noreferrer"
-            draggable={false}
-            onDragStart={(e) => e.preventDefault()}
-            onClick={() =>
-              trackContactClicked({
-                channel: 'twitter',
-                location: 'settings_popover',
-                url: portfolioData.socials.twitter,
-              })
-            }
-            className="group flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200/80 dark:border-[#2F3336]/70 bg-slate-50/60 dark:bg-[#121417]/60 hover:bg-slate-100/90 dark:hover:bg-[#1E2732] hover:border-slate-300 dark:hover:border-slate-600 active:scale-[0.96] transition-[border-color,background-color,color,transform] duration-150 text-slate-700 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1D9BF0] select-none"
-          >
-            <XLogoIcon className="w-3.5 h-3.5 text-slate-600 dark:text-slate-300 group-hover:text-[#1D9BF0] transition-colors shrink-0" />
-            <span className="text-[12px] font-medium truncate">Twitter/X</span>
-          </a>
-
-          {/* LinkedIn Profile */}
-          <a
-            href={portfolioData.socials.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            draggable={false}
-            onDragStart={(e) => e.preventDefault()}
-            onClick={() =>
-              trackContactClicked({
-                channel: 'linkedin',
-                location: 'settings_popover',
-                url: portfolioData.socials.linkedin,
-              })
-            }
-            className="group flex items-center justify-center gap-2 px-2.5 py-1.5 rounded-lg border border-slate-200/80 dark:border-[#2F3336]/70 bg-slate-50/60 dark:bg-[#121417]/60 hover:bg-slate-100/90 dark:hover:bg-[#1E2732] hover:border-slate-300 dark:hover:border-slate-600 active:scale-[0.96] transition-[border-color,background-color,color,transform] duration-150 text-slate-700 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1D9BF0] select-none"
-          >
-            <LinkedinLogo
-              size={14}
-              weight="regular"
-              className="text-slate-600 dark:text-slate-300 group-hover:text-[#0A66C2] dark:group-hover:text-[#0A66C2] transition-colors shrink-0"
-              aria-hidden="true"
-            />
-            <span className="text-[12px] font-medium truncate">LinkedIn</span>
-          </a>
-        </div>
-
-        {/* Homepage Link Box */}
-        <Link
-          href="/"
-          onClick={close}
-          draggable={false}
-          onDragStart={(e) => e.preventDefault()}
-          className="group flex items-center justify-center gap-2 w-full px-2.5 py-1.5 rounded-lg border border-slate-200/80 dark:border-[#2F3336]/70 bg-slate-50/60 dark:bg-[#121417]/60 hover:bg-slate-100/90 dark:hover:bg-[#1E2732] hover:border-slate-300 dark:hover:border-slate-600 active:scale-[0.96] transition-[border-color,background-color,color,transform] duration-150 text-slate-700 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1D9BF0] select-none"
-        >
-          <House
-            size={14}
-            weight="regular"
-            className="text-slate-600 dark:text-slate-300 group-hover:text-[#1D9BF0] transition-colors shrink-0"
-            aria-hidden="true"
-          />
-          <span className="text-[12px] font-medium truncate">Homepage</span>
-        </Link>
-      </div>
+      {/* Links: homepage first, then socials (open in a new tab) */}
+      <nav aria-label="Links">
+        <SectionLabel>Links</SectionLabel>
+        <ul className="flex flex-col">
+          <li>
+            <Link
+              href="/"
+              onClick={close}
+              draggable={false}
+              onDragStart={(e) => e.preventDefault()}
+              className={LINK_ROW_CLASS}
+            >
+              <span className={`${LINK_ICON_CLASS} group-hover:text-[#1D9BF0]`} aria-hidden="true">
+                <House size={15} weight="regular" />
+              </span>
+              <span className="flex-1 text-[13px] font-medium truncate">Homepage</span>
+            </Link>
+          </li>
+          {socials.map(({ channel, label, href, icon, hover }) => (
+            <li key={channel}>
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                draggable={false}
+                onDragStart={(e) => e.preventDefault()}
+                onClick={() =>
+                  trackContactClicked({ channel, location: 'settings_popover', url: href })
+                }
+                className={LINK_ROW_CLASS}
+              >
+                <span className={`${LINK_ICON_CLASS} ${hover}`} aria-hidden="true">
+                  {icon}
+                </span>
+                <span className="flex-1 text-[13px] font-medium truncate">{label}</span>
+                <ArrowUpRight
+                  size={12}
+                  weight="bold"
+                  aria-hidden="true"
+                  className="shrink-0 text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300 transition-colors"
+                />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </div>
   );
 }

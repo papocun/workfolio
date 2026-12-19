@@ -167,6 +167,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <head>
         <meta name="theme-color" content="#FAF9F6" id="meta-theme-color" />
+        {/* Stops mobile browsers (Samsung Internet, Chrome auto-dark) from force-darkening
+            the light theme. The site's own dark theme sets color-scheme: dark on <html>. */}
+        <meta name="color-scheme" content="only light" />
         <link rel="icon" type="image/png" href="/favicon.png" />
         <link rel="apple-touch-icon" href="/favicon.png" />
         <link rel="alternate" type="text/markdown" href="https://datafolio.me/llms.txt" />
@@ -204,7 +207,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             __html: `
               (function() {
                 try {
-                  var saved = localStorage.getItem('theme') || localStorage.getItem('workfolio-theme');
+                  var saved = localStorage.getItem('datafolio-theme');
                   // Light by default; dark only when the visitor picked it.
                   var isLight = saved !== 'dark';
                   var doc = document.documentElement;

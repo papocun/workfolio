@@ -491,21 +491,6 @@ html.theme-transitioning *::after {
   transition: none !important;
 }
 
-/* ─── Mobile: disable view transitions to prevent navbar movement ───
-   On mobile the sticky header's viewport coordinates shift between
-   old/new snapshots during a scrolled theme-change, making any
-   animated view-transition layer "push" the navbar out of place.
-   The simplest, most reliable fix: skip the animation entirely on
-   small screens so the theme switches instantly — no snapshot, no
-   animated layer, no movement, no blink. Desktop keeps the crossfade. */
-@media (max-width: 639px) {
-  html.theme-transitioning::view-transition-group(root),
-  html.theme-transitioning::view-transition-old(root),
-  html.theme-transitioning::view-transition-new(root) {
-    animation: none !important;
-  }
-}
-
 
 /* ============================================================
    Writing posts (src/content/writing). Same type scale and colours

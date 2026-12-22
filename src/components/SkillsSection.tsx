@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { SKILL_GROUPS } from '@/data/skills';
+import { sectionHeading } from '@/components/layout';
 
 interface SkillItem {
   name: string;
@@ -401,11 +402,11 @@ export function SkillChip({ name, as: Tag = 'li' }: { name: string; as?: 'li' | 
 export default function SkillsSection({ className = '' }: SkillsSectionProps) {
   return (
     <section className={`w-full max-w-full min-w-0 ${className}`} aria-label="Skills & Technologies">
-      <h2 className="text-[22px] sm:text-[24px] font-semibold leading-8 text-slate-900 dark:text-slate-100 tracking-[-0.04em] mb-3.5 sm:mb-4 text-balance">
+      <h2 className={sectionHeading}>
         Skills
       </h2>
 
-      <ul className="flex flex-wrap items-center gap-2 sm:gap-2.5">
+      <ul className="flex flex-wrap items-center gap-2.5 sm:gap-3">
         {ALL_SKILLS.map((skill) => (
           <li
             key={skill.name}

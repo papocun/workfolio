@@ -2,6 +2,7 @@
 
 import { SkillChip } from '@/components/SkillsSection';
 import React, { useState } from 'react';
+import { listRow } from '@/components/layout';
 import { CaretDown, ArrowRight } from '@phosphor-icons/react';
 
 export interface TimelineExperienceItem {
@@ -41,7 +42,7 @@ export default function ExperienceTimeline({
           const contentId = `exp-details-${exp.id}`;
 
           return (
-            <article key={exp.id} className="py-3.5 sm:py-4">
+            <article key={exp.id} className={listRow}>
               <button
                 type="button"
                 onClick={() => toggleExpand(exp.id)}
@@ -68,8 +69,8 @@ export default function ExperienceTimeline({
                   </span>
                 </div>
                 <p
-                  className={`mt-1.5 text-[14px] sm:text-[15px] leading-[1.65] text-slate-600 dark:text-slate-300 text-pretty ${
-                    isExpanded ? '' : 'line-clamp-1'
+                  className={`mt-2.5 text-[14px] sm:text-[15px] leading-[1.65] text-slate-600 dark:text-slate-300 text-pretty ${
+                    isExpanded ? '' : 'line-clamp-1 lg:line-clamp-none'
                   }`}
                 >
                   {exp.summary}
@@ -83,7 +84,7 @@ export default function ExperienceTimeline({
                 }`}
               >
                 <div className="overflow-hidden">
-                  <div className="pt-3 space-y-2">
+                  <div className="max-w-[90ch] pt-4 space-y-2">
                     {exp.narrative.map((bullet, bIdx) => (
                       <div
                         key={bIdx}

@@ -26,7 +26,7 @@ export default function Navbar() {
 
   return (
     <header className="lg:hidden sticky top-0 z-50 w-full bg-[#FAF9F6]/85 dark:bg-[#000000]/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/60 will-change-transform">
-      <div className="max-w-[680px] w-full min-w-0 mx-auto px-2.5 min-[360px]:px-4 sm:px-6 py-2.5 sm:py-3.5 flex items-center justify-between gap-1 min-[360px]:gap-2">
+      <div className="w-full min-w-0 px-2.5 min-[360px]:px-(--gutter) py-2.5 sm:py-3.5 flex items-center justify-between gap-1 min-[360px]:gap-2">
         {/* Left: Avatar (settings) + Branding */}
         <div className="flex items-center gap-2 min-[360px]:gap-2.5 min-w-0">
           {/* Settings Trigger using existing circular header icon */}

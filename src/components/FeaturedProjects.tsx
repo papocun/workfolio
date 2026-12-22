@@ -4,6 +4,7 @@ import { SkillChip } from '@/components/SkillsSection';
 import { useState } from 'react';
 import { ArrowSquareOut, CaretDown, GithubLogo } from '@phosphor-icons/react';
 
+import { listRow, sectionHeading } from '@/components/layout';
 import { FEATURED_REPOS } from '@/data/featuredProjects';
 
 const linkCls =
@@ -16,7 +17,7 @@ export default function FeaturedProjects() {
 
   return (
     <section className="w-full max-w-full min-w-0" aria-label="Projects">
-      <h2 className="text-[22px] sm:text-[24px] font-semibold leading-8 text-slate-900 dark:text-slate-100 tracking-[-0.04em] mb-2 sm:mb-3">
+      <h2 className={sectionHeading}>
         Projects
       </h2>
 
@@ -25,7 +26,7 @@ export default function FeaturedProjects() {
           const isOpen = open[repo.name];
           const panelId = `proj-${repo.name}`;
           return (
-            <div key={repo.name} className="py-3.5 sm:py-4">
+            <div key={repo.name} className={listRow}>
               <button
                 type="button"
                 aria-expanded={isOpen}
@@ -47,8 +48,8 @@ export default function FeaturedProjects() {
                 </span>
               </div>
               <p
-                className={`mt-1.5 text-[14px] sm:text-[15px] leading-[1.65] text-slate-600 dark:text-slate-300 text-pretty ${
-                  isOpen ? '' : 'line-clamp-1'
+                className={`mt-2.5 text-[14px] sm:text-[15px] leading-[1.65] text-slate-600 dark:text-slate-300 text-pretty ${
+                  isOpen ? '' : 'line-clamp-1 lg:line-clamp-none'
                 }`}
               >
                 {repo.description}

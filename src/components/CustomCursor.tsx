@@ -6,6 +6,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 
 export default function CustomCursor() {
   const [isHovering, setIsHovering] = useState(false);
+  const [isHidden, setIsHidden] = useState(false);
   const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
@@ -19,6 +20,8 @@ export default function CustomCursor() {
       if (!target) return;
       const isInteractive = Boolean(target.closest(interactiveSelector));
       setIsHovering(isInteractive);
+      // Colour pickers opt out, so the dot never covers what is being picked.
+      setIsHidden(Boolean(target.closest('[data-cursor-off]')));
     };
 
     document.addEventListener('pointerover', handlePointerOver, { passive: true });
@@ -44,7 +47,7 @@ export default function CustomCursor() {
       <motion.div
         animate={{
           scale: isHovering ? 2 : 1,
-          opacity: isHovering ? 0.75 : 0.6,
+          opacity: isHidden ? 0 : isHovering ? 0.75 : 0.6,
         }}
         transition={{
           type: 'spring',

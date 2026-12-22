@@ -23,8 +23,9 @@ function scrollToTop() {
 
 export default function Footer() {
   return (
-    <footer className="w-full border-t border-slate-200/80 dark:border-slate-800/80 bg-[#FAF9F6] dark:bg-[#000000] mt-4 sm:mt-6">
-      <div className="max-w-[680px] w-full mx-auto px-4 sm:px-6 py-6 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 text-[12.5px] sm:text-[13px]">
+    <footer className="w-full border-t border-slate-200/80 dark:border-slate-800/80 bg-[#FAF9F6] dark:bg-[#000000] ">
+      <div className="site-shell">
+      <div className="py-6 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 text-[12.5px] sm:text-[13px]">
         <p className="whitespace-nowrap text-slate-500 dark:text-slate-400">
           &copy; {YEAR} {portfolioData.name}
         </p>
@@ -52,6 +53,7 @@ export default function Footer() {
             back to top
           </button>
         </div>
+      </div>
       </div>
     </footer>
   );

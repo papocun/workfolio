@@ -10,7 +10,7 @@ export default function PostList({ posts }: { posts: WritingPost[] }) {
         <li key={post.slug}>
           <Link
             href={`/writing/${post.slug}/`}
-            className="group grid grid-cols-1 sm:grid-cols-[112px_1fr] gap-x-6 gap-y-1 py-4 sm:py-5 focus-visible:outline-none"
+            className="group grid grid-cols-1 sm:grid-cols-[112px_1fr] gap-x-8 gap-y-1.5 py-5 sm:py-6 [li:first-child>&]:pt-0 [li:last-child>&]:pb-0 focus-visible:outline-none"
           >
             <time
               dateTime={post.date}
@@ -29,10 +29,10 @@ export default function PostList({ posts }: { posts: WritingPost[] }) {
                   </span>
                 )}
               </span>
-              <span className="mt-1 block text-[14px] sm:text-[15px] leading-[1.6] text-slate-600 dark:text-slate-400 text-pretty">
+              <span className="mt-2 block text-[14px] sm:text-[15px] leading-[1.6] text-slate-600 dark:text-slate-400 text-pretty">
                 {post.description}
               </span>
-              <span className="mt-1.5 block text-[12.5px] font-mono text-slate-400 dark:text-[#71767B]">
+              <span className="mt-2 block text-[12.5px] font-mono text-slate-400 dark:text-[#71767B]">
                 {readingMinutes(post.slug)} min read
               </span>
             </span>

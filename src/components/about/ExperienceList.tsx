@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { listRow } from '@/components/layout';
 import { CaretDown, ArrowRight } from '@phosphor-icons/react';
 import type { AboutExperience } from '@/data/about';
 
@@ -15,7 +16,7 @@ export default function ExperienceList({ experiences }: { experiences: AboutExpe
         const panelId = `about-exp-${exp.id}`;
 
         return (
-          <li key={exp.id} className="py-4 sm:py-5 min-w-0">
+          <li key={exp.id} className={`${listRow} min-w-0`}>
             <button
               type="button"
               aria-expanded={isOpen}
@@ -41,7 +42,7 @@ export default function ExperienceList({ experiences }: { experiences: AboutExpe
                 </span>
               </div>
 
-              <p className="mt-2 max-w-[60ch] text-[14px] sm:text-[15px] leading-[1.65] text-slate-600 dark:text-slate-300 text-pretty">
+              <p className="mt-2.5 text-[14px] sm:text-[15px] leading-[1.65] text-slate-600 dark:text-slate-300 text-pretty">
                 {exp.summary}
               </p>
             </button>
@@ -54,7 +55,7 @@ export default function ExperienceList({ experiences }: { experiences: AboutExpe
               }`}
             >
               <div className="overflow-hidden min-w-0">
-                <ul className="pt-3 space-y-2">
+                <ul className="max-w-[90ch] pt-4 space-y-2">
                   {exp.details.map((d) => (
                     <li
                       key={d}

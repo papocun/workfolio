@@ -4,6 +4,7 @@ import ChessPreviewThumb from '@/components/ChessPreviewThumb';
 import ExperienceList from '@/components/about/ExperienceList';
 import { ABOUT_EXPERIENCES } from '@/data/about';
 import { SITE_URL } from '@/data/site';
+import { sectionHeading, sectionRule } from '@/components/layout';
 
 const DESCRIPTION =
   'About Divyanshu Tiwari: a data engineer building reliable data pipelines, cloud infrastructure and AI-powered systems.';
@@ -21,13 +22,10 @@ export const metadata: Metadata = {
   twitter: { title: 'About · Divyanshu Tiwari', description: DESCRIPTION },
 };
 
-const hr = 'border-t border-slate-200/80 dark:border-[#2F3336]/60 my-10 sm:my-12';
-const h2 =
-  'text-[22px] sm:text-[24px] font-semibold leading-8 text-slate-900 dark:text-slate-100 tracking-[-0.04em] mb-2 sm:mb-3';
 
 export default function AboutPage() {
   return (
-    <main className="w-full max-w-[680px] mx-auto px-4 sm:px-6 pt-10 sm:pt-16 pb-16 sm:pb-20 min-w-0">
+    <main className="site-shell pt-10 sm:pt-16 pb-12 sm:pb-16">
       <h1 className="text-[32px] min-[360px]:text-[38px] sm:text-[56px] font-semibold text-slate-900 dark:text-slate-100 leading-[1.08] tracking-[-0.06em] mb-6 sm:mb-8">
         <span className="text-slate-400 dark:text-slate-500">$</span>whoami?
       </h1>
@@ -59,10 +57,10 @@ export default function AboutPage() {
         </p>
       </div>
 
-      <hr className={hr} />
+      <hr className={sectionRule} />
 
       <section aria-labelledby="about-experience">
-        <h2 id="about-experience" className={h2}>
+        <h2 id="about-experience" className={sectionHeading}>
           Work Experience
         </h2>
         <ExperienceList experiences={ABOUT_EXPERIENCES} />

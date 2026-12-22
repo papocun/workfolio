@@ -18,6 +18,8 @@ import {
 const linkCls =
   'block w-full px-2.5 py-2 text-center text-[13.5px] text-slate-500 dark:text-[#9CA3AF] hover:text-slate-900 dark:hover:text-white transition-colors duration-150 focus-visible:outline-none focus-visible:text-slate-900 dark:focus-visible:text-white';
 
+const activeCls = 'text-(--c-accent)!';
+
 const iconBtnBase =
   'inline-flex h-8 w-8 items-center justify-center rounded-full active:scale-[0.96] transition-[color,transform] duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D9BF0]';
 const iconBtnIdle =
@@ -124,19 +126,28 @@ export default function SideRail() {
   return (
     <nav
       aria-label="Primary"
-      className="hidden lg:flex fixed left-0 top-1/2 -translate-y-1/2 z-40 w-[calc((100vw-680px)/2)] flex-col items-center select-none"
+      className="hidden lg:flex fixed left-(--rail-left) top-1/2 -translate-y-1/2 z-40 w-(--rail-width) flex-col items-center select-none"
     >
       <ProgressAvatar />
 
       <Divider />
 
-      <ul className="flex w-[96px] flex-col items-stretch">
-        <li><Link href="/" onClick={scrollTop} className={linkCls}>Home</Link></li>
+      <ul className="flex w-full flex-col items-stretch">
+        <li>
+          <Link
+            href="/"
+            onClick={scrollTop}
+            aria-current={pathname === '/' ? 'page' : undefined}
+            className={`${linkCls} ${pathname === '/' ? activeCls : ''}`}
+          >
+            Home
+          </Link>
+        </li>
         <li>
           <Link
             href="/writing/"
             aria-current={onWriting ? 'page' : undefined}
-            className={`${linkCls} ${onWriting ? 'text-slate-900! dark:text-white!' : ''}`}
+            className={`${linkCls} ${onWriting ? activeCls : ''}`}
           >
             Writing
           </Link>
@@ -145,7 +156,7 @@ export default function SideRail() {
           <Link
             href="/about/"
             aria-current={onAbout ? 'page' : undefined}
-            className={`${linkCls} ${onAbout ? 'text-slate-900! dark:text-white!' : ''}`}
+            className={`${linkCls} ${onAbout ? activeCls : ''}`}
           >
             About
           </Link>

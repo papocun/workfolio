@@ -1,0 +1,15 @@
+{
+  "name": "workfolio-ricochet",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:init": "wrangler d1 execute workfolio-ricochet --remote --file=schema.sql",
+    "db:init:local": "wrangler d1 execute workfolio-ricochet --local --file=schema.sql",
+    "test": "node --test test/worker.test.ts"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}

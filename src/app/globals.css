@@ -638,3 +638,67 @@ html.theme-transitioning *::after {
   padding: 0.9em 1.1em;
 }
 .writing-callout > * + * { margin-top: 0.6em; }
+
+/* ============================================================
+   RICOCHET: the preview, a landed shot and the results.
+   ============================================================ */
+@keyframes ricochet-pop {
+  40% { transform: scale(1.25); }
+}
+/* In and out inside the preview window, so it is over when the window is. */
+@keyframes ricochet-flash {
+  0% { opacity: 0; }
+  14%, 82% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes ricochet-rise {
+  from { opacity: 0; transform: translateY(8px); }
+}
+.ricochet-pop { animation: ricochet-pop 180ms ease-out; }
+.ricochet-flash { animation: ricochet-flash linear both; }
+.ricochet-rise { animation: ricochet-rise 220ms ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .ricochet-pop, .ricochet-flash, .ricochet-rise { animation: none; }
+}
+
+/* ============================================================
+   Page geometry. The rail has its own zone; what is left has the
+   same gutter on both sides, on every page.
+   ============================================================ */
+:root {
+  --gutter: clamp(16px, 3vw, 48px);
+  --content-max: clamp(1080px, 75.5vw, 1450px);
+  --game-width: clamp(288px, 18.75vw, 360px);
+  --rail-width: 80px;
+  /* What the rail shows: its labels, inset this far inside its box. */
+  --rail-visible: 52px;
+  --rail-inset: 14px;
+  --rail-gap: clamp(32px, 3vw, 56px);
+  /* The same space left of the rail labels as right of the content. */
+  --page-margin: max(var(--gutter), calc((100% - var(--rail-visible) - var(--rail-gap) - var(--content-max)) / 2));
+  --rail-left: calc(var(--page-margin) - var(--rail-inset));
+}
+
+.site-shell {
+  width: 100%;
+  min-width: 0;
+  padding-inline: max(var(--gutter), calc((100% - var(--content-max)) / 2));
+}
+@media (min-width: 1024px) {
+  .site-shell {
+    padding-inline: calc(var(--page-margin) + var(--rail-visible) + var(--rail-gap)) var(--page-margin);
+  }
+}
+
+/* Only the homepage hero has two columns, and only where the game is shown
+   (RicochetSlot uses the same query). The height is held while it loads. */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .home-hero {
+    /* The game's height: its width plus the header, stats, button and record. */
+    min-height: calc(var(--game-width) + 176px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--game-width);
+    column-gap: clamp(40px, 4vw, 80px);
+    align-items: center;
+  }
+}

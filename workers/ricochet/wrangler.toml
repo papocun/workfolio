@@ -1,0 +1,12 @@
+name = "workfolio-ricochet"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://datafolio.me,https://www.datafolio.me,http://localhost:3000"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "workfolio-ricochet"
+# Paste the id printed by `npx wrangler d1 create workfolio-ricochet`.
+database_id = "00000000-0000-0000-0000-000000000000"

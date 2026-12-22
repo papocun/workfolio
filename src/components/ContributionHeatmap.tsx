@@ -8,9 +8,13 @@ import { cn } from "@/lib/utils";
 // bucketed, like GitHub's own graph.
 export type ContributionDay = { date: string; count: number; level?: number };
 
-// GitHub's own proportions: 10px squares on a 13px pitch.
-const CELL = 10;
-const PITCH = 13;
+// GitHub's own proportions, 10px squares on a 13px pitch, growing with the
+// space available up to a 28px pitch.
+const PITCH = 'var(--pitch)';
+const CELL = 'calc(var(--pitch) * 10 / 13)';
+const GAP = 'calc(var(--pitch) * 3 / 13)';
+/** The legend keeps the smallest size. */
+const LEGEND_CELL = 10;
 // Per column, so the whole year sweeps in under half a second (53 x 8ms)
 // and reads as one left-to-right gesture rather than 53 separate ones.
 const STAGGER_MS = 8;
@@ -147,6 +151,10 @@ export function ContributionHeatmap({
 
   return (
     <div
+      className="@container w-full min-w-0"
+      style={{ '--pitch': `clamp(13px, calc((100cqw - 36px) / (${weeks} - 3 / 13)), 28px)` } as React.CSSProperties}
+    >
+    <div
       ref={wrapRef}
       // Sized to its content rather than a fixed width, so it only scrolls
       // when the screen is genuinely too narrow for the year.
@@ -155,7 +163,7 @@ export function ContributionHeatmap({
       {/* Stays put while the weeks scroll, so rows keep their names. */}
       <div aria-hidden className="mt-[23px] mr-[5px] flex shrink-0 flex-col">
         {["", "Mon", "", "Wed", "", "Fri", ""].map((day, i) => (
-          <span key={i} style={{ height: PITCH, lineHeight: `${CELL}px` }}>
+          <span key={i} style={{ height: PITCH, lineHeight: CELL }}>
             {day}
           </span>
         ))}
@@ -168,13 +176,13 @@ export function ContributionHeatmap({
         className="min-w-0 flex-1 overflow-x-auto overscroll-x-contain p-[3px]"
         onScroll={hide}
       >
-        <div style={{ width: weeks * PITCH - (PITCH - CELL) }}>
+        <div style={{ width: `calc(${weeks} * ${PITCH} - ${GAP})` }}>
           <div aria-hidden className="relative h-5">
             {months.map((m) => (
               <span
                 key={m.col}
                 className="absolute top-0 leading-none"
-                style={{ left: m.col * PITCH }}
+                style={{ left: `calc(${m.col} * ${PITCH})` }}
               >
                 {m.name}
               </span>
@@ -188,7 +196,7 @@ export function ContributionHeatmap({
             aria-readonly
             data-shown={inView}
             className="group flex flex-col"
-            style={{ gap: PITCH - CELL }}
+            style={{ gap: GAP }}
             onPointerOver={(e) => {
               if (e.pointerType === "touch") return;
               const el = cellFrom(e.target);
@@ -231,7 +239,7 @@ export function ContributionHeatmap({
             }}
           >
             {Array.from({ length: 7 }, (_, day) => (
-              <div key={day} role="row" className="flex" style={{ gap: PITCH - CELL }}>
+              <div key={day} role="row" className="flex" style={{ gap: GAP }}>
                 {Array.from({ length: weeks }, (_, week) => {
                   const i = week * 7 + day;
                   const cell = cells[i];
@@ -265,6 +273,7 @@ export function ContributionHeatmap({
           className="block rounded-md bg-slate-900 dark:bg-slate-100 px-2 py-1 text-[12px] font-medium whitespace-nowrap text-white dark:text-slate-900"
         />
       </div>
+    </div>
     </div>
   );
 }
@@ -317,7 +326,7 @@ export function HeatmapLegend({ className }: { className?: string }) {
           key={l}
           aria-hidden
           className={cn("rounded-[2px]", l)}
-          style={{ width: CELL, height: CELL }}
+          style={{ width: LEGEND_CELL, height: LEGEND_CELL }}
         />
       ))}
       <span className="ml-1">More</span>

@@ -29,7 +29,7 @@ export default function ActivityTabs({
       <div
         role="tablist"
         aria-label="Activity source"
-        className="mb-3.5 inline-flex rounded-full border border-slate-200/80 dark:border-[#2F3336]/60 bg-slate-100/70 dark:bg-[#16181C]/60 p-0.5"
+        className="mb-6 inline-flex rounded-full border border-slate-200/80 dark:border-[#2F3336]/60 bg-slate-100/70 dark:bg-[#16181C]/60 p-0.5"
       >
         {TABS.map((t) => (
           <button

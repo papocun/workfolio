@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "test": "node scripts/test-agent-readiness.mjs",
-    "test:agent": "node scripts/test-agent-readiness.mjs"
+    "test:agent": "node scripts/test-agent-readiness.mjs",
+    "test:ricochet": "node --test src/lib/ricochet/ricochet.test.ts workers/ricochet/test/worker.test.ts"
   },
   "dependencies": {
     "@floating-ui/react": "^0.27.20",

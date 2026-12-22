@@ -48,6 +48,8 @@ jobs:
           # URL of the views Worker (workers/views); set it under
           # Settings > Secrets and variables > Actions > Variables.
           NEXT_PUBLIC_VIEWS_API_URL: ${{ vars.VIEWS_API_URL }}
+          # URL of the leaderboard Worker (workers/ricochet). Unset: practice only.
+          NEXT_PUBLIC_RICOCHET_API_URL: ${{ vars.RICOCHET_API_URL }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

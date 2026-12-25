@@ -13,6 +13,13 @@ export interface FeaturedRepo {
 
 export const FEATURED_REPOS: FeaturedRepo[] = [
   {
+    name: 'PolarOps',
+    description:
+      'AI cold-chain intelligence. Ingests and validates shipment telemetry in SQL Server, detects temperature breaches and delivery risks, and uses a LangGraph agent with Gemini and Pinecone RAG to generate evidence-backed recommendations through a Next.js operations dashboard.',
+    tags: ['Python', 'SQL Server', 'LangGraph', 'Gemini', 'Pinecone', 'RAG', 'FastAPI', 'Next.js', 'Docker'],
+    url: 'https://github.com/papocun/PolarOps',
+  },
+  {
     name: 'Self_healing_data_pipeline',
     description:
       'Self-healing ETL for large-scale review sentiment. Streams Yelp reviews in batches, classifies them with a local LLM, checkpoints every batch, retries with backoff and quarantines bad records.',

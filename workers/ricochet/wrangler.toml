@@ -9,4 +9,4 @@ ALLOWED_ORIGINS = "https://datafolio.me,https://www.datafolio.me,http://localhos
 binding = "DB"
 database_name = "workfolio-ricochet"
 # Paste the id printed by `npx wrangler d1 create workfolio-ricochet`.
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "e42599b0-b22b-4850-b436-98d087a1cc24"

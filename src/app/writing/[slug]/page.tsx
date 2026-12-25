@@ -75,7 +75,7 @@ export default async function PostPage({ params }: Params) {
 
   return (
     <main className="site-shell pt-10 sm:pt-16 pb-12 sm:pb-16">
-      <div className="max-w-[720px]">
+      <div className="max-w-[720px] mx-auto">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
         <Link href="/writing/" className={navLinkCls}>

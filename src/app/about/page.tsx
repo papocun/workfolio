@@ -4,7 +4,7 @@ import ChessPreviewThumb from '@/components/ChessPreviewThumb';
 import ExperienceList from '@/components/about/ExperienceList';
 import { ABOUT_EXPERIENCES } from '@/data/about';
 import { SITE_URL } from '@/data/site';
-import { sectionHeading, sectionRule } from '@/components/layout';
+import { proseColumns, proseMeasure, sectionHeading, sectionRule } from '@/components/layout';
 
 const DESCRIPTION =
   'About Divyanshu Tiwari: a data engineer building reliable data pipelines, cloud infrastructure and AI-powered systems.';
@@ -30,8 +30,8 @@ export default function AboutPage() {
         <span className="text-slate-400 dark:text-slate-500">$</span>whoami?
       </h1>
 
-      <div className="space-y-5 sm:space-y-6 max-w-[60ch] text-[16px] sm:text-[18px] leading-[1.7] text-slate-600 dark:text-slate-300 text-pretty">
-        <p>
+      <div className={`${proseColumns} text-[16px] sm:text-[18px] leading-[1.7] text-slate-600 dark:text-slate-300 text-pretty`}>
+        <p className={`${proseMeasure} xl:col-span-2`}>
           I&rsquo;m a Data Engineer based in Delhi, India, with 7 months of hands-on industry experience, building reliable data
           pipelines, cloud infrastructure and AI-powered systems. I&rsquo;m particularly interested in how data moves,
           how systems scale, and how they recover when things go wrong.

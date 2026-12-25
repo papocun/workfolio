@@ -26,35 +26,36 @@ function subscribe(onChange: () => void) {
   };
 }
 
-/** India Gate, with the Qutub Minar and a domed block either side. */
+/** The Red Fort in front of a faded skyline, with the sun. */
 function Skyline() {
   return (
     <svg
-      viewBox="0 0 112 36"
-      width="112"
-      height="36"
+      viewBox="0 0 132 44"
+      width="132"
+      height="44"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.1"
+      strokeWidth="1.25"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
       className="shrink-0 text-sky-500 dark:text-[#1D9BF0]"
     >
-      <path d="M3 34.5h106" />
-      {/* India Gate: bowl, stepped attic, cornice, piers and the arch */}
-      <path d="M52 4q4 2.4 8 0" />
-      <path d="M49 9V6.5h14V9M45.5 14V9h21v5" />
-      <path d="M42 14h28M43.5 16.5h25" />
-      <path d="M45 16.5v18M67 16.5v18" />
-      <path d="M50.5 34.5V24.5a5.5 5.5 0 0 1 11 0v10" />
-      <path d="M45 24.500h5.500M61.500 24.500H67" />
-      {/* Qutub Minar */}
-      <path d="M14 34.5 16 9h3l2 25.5M15.6 14h3.8M15 20h5M14.6 27h5.8M16.5 9V6h2v3" />
-      {/* Arched pavilion */}
-      <path d="M27 34.500V29a4 4 0 0 1 8 0v5.500M31 25v-2.5" />
-      {/* Domed block */}
-      <path d="M78 34.500V27h24v7.500M84 27c0-4.500 2.700-7.500 6-7.500s6 3 6 7.500M90 19.500V16M82 34.500V31M98 34.500V31" />
+      {/* The city behind, faded so the fort stands in front of it */}
+      <g opacity="0.45">
+        <path d="M2 42.5h5V35h8v7.5h2V29h7v13.5h2V33h2c0-3.5 2-5.5 4.5-6.5 2.5 1 4.5 3 4.5 6.5h2V30h4" />
+        <path d="M90 32h1c0-3.5 2-5.5 4-7 2 1.5 4 3.5 4 7h1v10.5h2V35h7v7.5h2V21h7v21.5h2V31h7v11.5h2" />
+        <path d="M20.5 29v-4.5M31.5 26.5v-3M95 25v-3M113.5 21v-5.5M27 33h9M91 32h8" />
+      </g>
+      <path d="M2 42.5h128" />
+      {/* Red Fort: two domed towers, the wall with its little domes, the pointed gate and the flag */}
+      <path d="M42 42.5V17h9v25.5M81 42.5V17h9v25.5M41 17h11M80 17h11M42 26h9M81 26h9" />
+      <path d="M42.5 17c0-4 1.5-6 4-7.5 2.5 1.5 4 3.500 4 7.500M46.500 9.500v-3M81.500 17c0-4 1.500-6 4-7.500 2.500 1.500 4 3.500 4 7.500M85.500 9.500v-3" />
+      <path d="M51 23h30M53.500 23c0-3 1.500-4 3-5 1.500 1 3 2 3 5M63 23c0-3 1.500-4 3-5 1.500 1 3 2 3 5M72.500 23c0-3 1.500-4 3-5 1.500 1 3 2 3 5M66 18v-9l6 2-6 2" />
+      <path d="M58 42.5V33c0-3.500 3-5.500 8-7.500 5 2 8 4 8 7.500v9.500M53 42.5v-7a1.800 1.800 0 0 1 3.500 0M75.500 35.500a1.800 1.800 0 0 1 3.500 0v7" />
+      {/* Sun */}
+      <circle cx="104" cy="11" r="3.5" />
+      <path d="M104 3.5V5M104 17v1.5M96.5 11H98M110 11h1.5M98.7 5.7l1 1M108.3 15.3l1 1M98.7 16.3l1-1M108.3 6.7l1-1" />
     </svg>
   );
 }

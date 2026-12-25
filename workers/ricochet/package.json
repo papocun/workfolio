@@ -6,6 +6,8 @@
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
     "db:init": "wrangler d1 execute workfolio-ricochet --remote --file=schema.sql",
+    "db:migrate": "wrangler d1 execute workfolio-ricochet --remote --file=migrations/001_player_names.sql",
+    "db:migrate:local": "wrangler d1 execute workfolio-ricochet --local --file=migrations/001_player_names.sql",
     "db:init:local": "wrangler d1 execute workfolio-ricochet --local --file=schema.sql",
     "test": "node --test test/worker.test.ts"
   },

@@ -7,8 +7,12 @@ CREATE TABLE IF NOT EXISTS players (
   id          TEXT PRIMARY KEY,
   secret_hash TEXT NOT NULL,
   ip_hash     TEXT NOT NULL,
-  created_at  INTEGER NOT NULL
+  created_at  INTEGER NOT NULL,
+  -- Optional, chosen by the guest. Without one they show as anon-xxxx.
+  name        TEXT CHECK (name IS NULL OR length(name) BETWEEN 1 AND 24),
+  name_at     INTEGER
 );
+CREATE UNIQUE INDEX IF NOT EXISTS players_name ON players (name COLLATE NOCASE);
 CREATE INDEX IF NOT EXISTS players_ip ON players (ip_hash, created_at);
 
 CREATE TABLE IF NOT EXISTS sessions (
@@ -52,6 +56,7 @@ CREATE TABLE IF NOT EXISTS personal_bests (
   achieved_at INTEGER NOT NULL,
   PRIMARY KEY (player_id, version)
 );
+CREATE INDEX IF NOT EXISTS personal_bests_rank ON personal_bests (version, correct DESC, achieved_at);
 
 -- The one global record of each ruleset. A tie keeps the earlier holder.
 CREATE TABLE IF NOT EXISTS records (

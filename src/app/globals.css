@@ -694,8 +694,8 @@ html.theme-transitioning *::after {
    (RicochetSlot uses the same query). The height is held while it loads. */
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
   .home-hero {
-    /* The game's height: its width plus the header, stats, button and record. */
-    min-height: calc(var(--game-width) + 176px);
+    /* The game's height: its width plus the header, stats, button, record and player count. */
+    min-height: calc(var(--game-width) + 200px);
     display: grid;
     grid-template-columns: minmax(0, 1fr) var(--game-width);
     column-gap: clamp(40px, 4vw, 80px);

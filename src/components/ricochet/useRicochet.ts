@@ -128,5 +128,8 @@ export function useRicochet() {
   const personal = Math.max(data.best, data.server?.personal ?? 0) || null;
   const global = data.server?.global ?? null;
 
-  return { state, running, result, outcome, personal, global, start, answer, clock };
+  const players = data.server?.players ?? null;
+  const name = data.server?.name ?? null;
+
+  return { state, running, result, outcome, personal, global, players, name, start, answer, clock };
 }

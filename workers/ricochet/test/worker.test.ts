@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { test } from 'node:test';
-import { feedbackMs, PREVIEW_MS, RULESET_VERSION, TIERS, tierFor } from '../../../src/lib/ricochet/config.ts';
+import { feedbackMs, GAME_MS, PREVIEW_MS, RULESET_VERSION, TIERS, tierFor } from '../../../src/lib/ricochet/config.ts';
 import { puzzle } from '../../../src/lib/ricochet/generator.ts';
 import { cleanName, handle, type Env } from '../src/index.ts';
 
@@ -96,14 +96,15 @@ const total = (db: DatabaseSync, table: string) => (db.prepare(`SELECT COUNT(*) 
 
 test('a first run creates the guest, and the server computes the score', async () => {
   const { env, db } = database();
-  assert.deepEqual(await bestOf(env), { personal: null, global: null });
+  assert.deepEqual(await bestOf(env), { personal: null, global: null, players: 0, name: null });
   assert.equal(total(db, 'players'), 0, 'reading creates nobody');
 
   const ada = await guest(env);
   const { status, body } = await run(env, ada, [true, true, false, true]);
   assert.equal(status, 200);
-  assert.deepEqual(body, { status: 'ranked', personal: 3, global: { score: 3, name: null }, newPersonal: true, newGlobal: true });
-  assert.deepEqual(await bestOf(env, ada), { personal: 3, global: { score: 3, name: null } });
+  const anon = `anon-${ada.playerId.slice(0, 4)}`;
+  assert.deepEqual(body, { status: 'ranked', personal: 3, global: { score: 3, name: anon }, players: 1, name: null, newPersonal: true, newGlobal: true });
+  assert.deepEqual(await bestOf(env, ada), { personal: 3, global: { score: 3, name: anon }, players: 1, name: null });
   assert.ok(!JSON.stringify(body).includes(ada.playerId), 'player ids are not published');
   assert.equal((await open(env, ada)).player, undefined, 'a known guest keeps their identity');
 });
@@ -111,7 +112,7 @@ test('a first run creates the guest, and the server computes the score', async (
 test('forged totals are ignored and forged answers are refused', async () => {
   const { env } = database();
   const ada = await guest(env);
-  const submit = async (session: Json, list: unknown, extra: Json = {}, now = T0 + 14_000) =>
+  const submit = async (session: Json, list: unknown, extra: Json = {}, now = T0 + GAME_MS - 1000) =>
     call(env, '/submit', { ...ada, sessionId: session.sessionId, answers: list, ...extra }, now);
 
   const honest = await open(env, ada);
@@ -124,7 +125,7 @@ test('forged totals are ignored and forged answers are refused', async () => {
   assert.equal((await submit(s, [null])).status, 422);
   const good = answers(s.seed, [true, true]);
   assert.equal((await submit(s, [{ ...good[0], at: PREVIEW_MS - 100 }])).body.error, 'too early');
-  assert.equal((await submit(s, [{ ...good[0], at: 15_001 }])).body.error, 'too late');
+  assert.equal((await submit(s, [{ ...good[0], at: GAME_MS + 1 }], {}, T0 + GAME_MS + 500)).body.error, 'too late');
   assert.equal((await submit(s, good, {}, T0 + 100)).body.error, 'faster than real time');
   assert.equal((await submit(s, good)).status, 200, 'refusals do not burn the session');
 });
@@ -138,7 +139,7 @@ test('invalid, foreign and expired sessions, and old rules', async () => {
   assert.equal((await send(eve, s.sessionId)).status, 404);
   assert.equal((await send(ada, 'nope')).status, 404);
   assert.equal((await send({ ...ada, secret: eve.secret }, s.sessionId)).status, 401);
-  assert.equal((await send(ada, s.sessionId, T0 + 25_001)).status, 410);
+  assert.equal((await send(ada, s.sessionId, T0 + GAME_MS + 10_001)).status, 410);
   assert.equal((await call(env, '/sessions', { ...ada, version: 'r2' })).status, 409);
   db.prepare("UPDATE sessions SET version = 'r2' WHERE id = ?").run(s.sessionId);
   assert.equal((await send(ada, s.sessionId)).status, 409);
@@ -157,7 +158,7 @@ test('duplicate and concurrent submissions store one score', async () => {
   assert.deepEqual(both[0].body, both[1].body);
   const again = await call(env, '/submit', { ...body, answers: [] }, T0 + 99_000);
   assert.deepEqual(again.body, both[0].body, 'a replay returns the stored result');
-  assert.deepEqual([total(db, 'scores'), total(db, 'attempts')], [1, 2]);
+  assert.deepEqual([total(db, 'scores'), total(db, 'attempts')], [1, 0], 'per-answer rows are not written');
 });
 
 test('records only move upwards, and a tie keeps the first holder', async () => {
@@ -174,27 +175,53 @@ test('records only move upwards, and a tie keeps the first holder', async () => 
   assert.equal((await bestOf(env)).global.score, 5);
 });
 
-test('only the current holder names the record; a new holder starts anonymous', async () => {
+const nameAs = (env: Env, who: Who, value: string, now = T0) => call(env, '/name', { ...who, name: value }, now);
+const boardOf = async (env: Env, who: Who = {}) => (await call(env, '/leaderboard', { ...who, version })).body;
+
+test('one name per guest, shown with the record; taken and reserved names are refused', async () => {
   const { env } = database();
   const [ada, bob] = [await guest(env), await guest(env)];
-  const first = await run(env, ada, yes(2));
-  const name = (who: Who, sessionId: string, value: string) => call(env, '/record-name', { ...who, sessionId, name: value });
-  assert.equal((await name(bob, first.sent.sessionId, 'bob')).status, 403);
-  assert.deepEqual((await name(ada, first.sent.sessionId, ' <Ada> ')).body.global, { score: 2, name: 'Ada' });
+  await run(env, ada, yes(2));
+  assert.equal((await nameAs(env, ada, ' <Ada> ')).body.global.name, 'Ada');
+  assert.equal((await nameAs(env, bob, 'ADA')).status, 409);
+  assert.equal((await nameAs(env, bob, 'anon-1234')).status, 409);
+  assert.equal((await nameAs(env, { playerId: ada.playerId, secret: bob.secret }, 'x')).status, 401);
+  assert.equal((await nameAs(env, ada, 'Ada2', T0 + 1000)).status, 429, 'cooldown');
+  assert.equal((await nameAs(env, ada, 'Ada', T0 + 1000)).status, 200, 'unchanged is not a change');
+  assert.equal((await nameAs(env, ada, '', T0 + 20_000)).body.name, null);
+});
 
-  const own = await run(env, ada, yes(3));
-  assert.deepEqual(own.body.global, { score: 3, name: 'Ada' });
-  const taken = await run(env, bob, yes(4));
-  assert.deepEqual(taken.body.global, { score: 4, name: null });
-  assert.equal((await name(ada, own.sent.sessionId, 'Ada')).status, 403, 'superseded');
-  assert.equal((await name(bob, taken.sent.sessionId, '')).body.global.name, null);
+test('the board has one row per guest, highest first, and a tie goes to the earlier one', async () => {
+  const { env, db } = database();
+  const [ada, bob, cyd] = [await guest(env), await guest(env), await guest(env)];
+  await run(env, ada, yes(3));
+  await run(env, bob, yes(3), { start: T0 + 60_000 });
+  await run(env, cyd, yes(4));
+  await run(env, ada, yes(2), { start: T0 + 120_000 });
+  const board = await boardOf(env, bob);
+  assert.deepEqual(board.entries.map((e: Json) => [e.rank, e.score, e.you]), [[1, 4, false], [2, 3, false], [3, 3, true]]);
+  assert.deepEqual(board.you, { rank: 3, score: 3 });
+  assert.equal(board.entries[1].name, `anon-${ada.playerId.slice(0, 4)}`);
+  assert.ok(![ada, bob, cyd].some((w) => JSON.stringify(board).includes(w.playerId)), 'player ids are not published');
+  assert.equal(total(db, 'personal_bests'), 3);
+  assert.equal((await bestOf(env)).players, 1, 'addresses, not games or guests');
+  assert.equal((await boardOf(env)).you, null);
+});
+
+test('players are counted by network address', async () => {
+  const { env, db } = database();
+  await guest(env);
+  await guest(env);
+  assert.equal((await bestOf(env)).players, 1, 'two guests, one address');
+  db.prepare("UPDATE players SET ip_hash = 'other' WHERE rowid = 1").run();
+  assert.equal((await bestOf(env)).players, 2);
 });
 
 test('unverified runs set no record', async () => {
   const { env } = database();
   const bot = await guest(env);
   const { body } = await run(env, bot, yes(6), { think: 0 });
-  assert.deepEqual(body, { status: 'unverified', personal: null, global: null, newPersonal: false, newGlobal: false });
+  assert.deepEqual(body, { status: 'unverified', personal: null, global: null, players: 1, name: null, newPersonal: false, newGlobal: false });
 });
 
 test('access control, name cleaning and rate limits', async () => {
@@ -202,7 +229,7 @@ test('access control, name cleaning and rate limits', async () => {
   assert.equal((await call(env, '/best', {}, T0, 'https://evil.example')).status, 403);
   assert.equal((await call(env, '/best', '{')).status, 400);
   assert.equal((await call(env, '/best', 'x'.repeat(20_000))).status, 413);
-  assert.equal((await call(env, '/leaderboard', {})).status, 404);
+  assert.equal((await call(env, '/record-name', {})).status, 404);
   assert.equal(cleanName('  <img src=x>   Ada\u0000 Lovelace the Countess '), 'img srcx Ada Lovelace th');
   assert.equal(cleanName('<>'), null);
 
@@ -210,4 +237,12 @@ test('access control, name cleaning and rate limits', async () => {
   const statuses = [];
   for (let i = 0; i < 31; i++) statuses.push((await call(env, '/sessions', { ...ada, version })).status);
   assert.deepEqual([statuses[29], statuses[30]], [200, 429]);
+});
+
+test('the migration upgrades an older database', () => {
+  const read = (name: string) => readFileSync(new URL(`../${name}`, import.meta.url), 'utf8');
+  const db = new DatabaseSync(':memory:');
+  db.exec(read('schema.sql').replace(/,\r?\n  -- Optional, chosen[\s\S]*?name_at     INTEGER/, '').replace(/CREATE (UNIQUE )?INDEX IF NOT EXISTS (players_name|personal_bests_rank)[^\n]*/g, ''));
+  db.exec(read('migrations/001_player_names.sql'));
+  db.prepare('SELECT name, name_at FROM players').all();
 });

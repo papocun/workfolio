@@ -4,7 +4,7 @@
  * are kept per version: an old one never carries into new rules.
  */
 
-export const RULESET_VERSION = 'r5';
+export const RULESET_VERSION = 'r6';
 
 export interface Tier {
   /** Solved puzzles needed to reach this tier. */
@@ -26,7 +26,7 @@ export const TIERS: readonly Tier[] = [
 export const tierFor = (solved: number) => TIERS.reduce((best, tier, i) => (solved >= tier.from ? i : best), 0);
 
 /** The whole run, previews and feedback included. */
-export const GAME_MS = 15_000;
+export const GAME_MS = 20_000;
 /** The mirrors show this long, then vanish. Answers open when they have. */
 export const PREVIEW_MS = 800;
 

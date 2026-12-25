@@ -5,7 +5,7 @@
 
 import { RULESET_VERSION } from './config.ts';
 import type { Answer } from './score.ts';
-import { getPlayer, setPlayer, update, type Record, type Scores } from './storage.ts';
+import { getPlayer, setPlayer, update, type Scores } from './storage.ts';
 
 const URL_BASE = (process.env.NEXT_PUBLIC_RICOCHET_API_URL || '').replace(/\/$/, '');
 
@@ -41,7 +41,7 @@ const credentials = () => {
   return player ? { playerId: player.id, secret: player.secret } : {};
 };
 
-const remember = ({ personal, global }: Scores) => update((d) => ({ ...d, server: { personal, global } }));
+const remember = ({ personal, global, players, name }: Scores) => update((d) => ({ ...d, server: { personal, global, players, name } }));
 
 /** Reading never creates a player. */
 export async function loadBest(): Promise<Scores> {
@@ -73,9 +73,17 @@ export async function submitRun(sessionId: string, answers: Answer[]): Promise<V
   return verdict;
 }
 
-/** Only the holder of the record set in `sessionId` may name it. */
-export async function saveRecordName(sessionId: string, name: string): Promise<Record> {
-  const { global } = await call<{ global: Record }>('/record-name', { ...credentials(), sessionId, name });
-  update((d) => ({ ...d, server: { personal: d.server?.personal ?? null, global } }));
-  return global;
+export async function saveName(name: string): Promise<'saved' | 'taken' | 'wait' | 'failed'> {
+  try {
+    remember(await call<Scores>('/name', { ...credentials(), name }));
+    return 'saved';
+  } catch (error) {
+    const status = error instanceof ApiError ? error.status : 0;
+    return status === 409 ? 'taken' : status === 429 ? 'wait' : 'failed';
+  }
 }
+
+export interface Entry { rank: number; name: string; score: number; you: boolean }
+export interface Board { entries: Entry[]; you: { rank: number; score: number } | null }
+
+export const loadLeaderboard = () => call<Board>('/leaderboard', { version: RULESET_VERSION, ...credentials() });

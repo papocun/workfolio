@@ -9,10 +9,11 @@
  * that solves the puzzles: the browser has to know the board to draw it.
  *
  * Routes, all POST:
- *   /best         this guest's best and the global record
+ *   /best         this guest's best and name, the global record, the player count
  *   /sessions     start a ranked run, creating the guest if there is none
  *   /submit       hand in its answers
- *   /record-name  the record holder names the record
+ *   /name         the guest names themselves
+ *   /leaderboard  each guest's best, highest first
  */
 
 import { GAME_MS, RULESET_VERSION } from '../../../src/lib/ricochet/config.ts';
@@ -47,6 +48,10 @@ const CLOCK_SLACK_MS = 250;
 const MAX_BODY = 16_000;
 const MAX_NAME = 24;
 const LIMITS = { playersPerHour: 20, sessionsPerMinute: 30 };
+const NAME_COOLDOWN_MS = 10_000;
+const BOARD_SIZE = 100;
+/** What others see: the chosen name, or a stable anonymous one. Expects `players p`. */
+const SHOWN_NAME = "COALESCE(p.name, 'anon-' || substr(p.id, 1, 4))";
 
 class Refusal extends Error {
   status: number;
@@ -110,9 +115,9 @@ async function createPlayer(env: Env, ip: string, now: number) {
 
 /** The record holder is named, never identified. */
 async function globalBest(env: Env) {
-  const row = await env.DB.prepare('SELECT correct, name FROM records WHERE version = ?')
+  const row = await env.DB.prepare(`SELECT r.correct, ${SHOWN_NAME} AS name FROM records r JOIN players p ON p.id = r.player_id WHERE r.version = ?`)
     .bind(RULESET_VERSION)
-    .first<{ correct: number; name: string | null }>();
+    .first<{ correct: number; name: string }>();
   return row ? { score: row.correct, name: row.name } : null;
 }
 
@@ -121,11 +126,73 @@ const personalRow = (env: Env, playerId: string) =>
     .bind(playerId, RULESET_VERSION)
     .first<{ correct: number; session_id: string }>();
 
+const ownName = async (env: Env, playerId: string) =>
+  (await env.DB.prepare('SELECT name FROM players WHERE id = ?').bind(playerId).first<{ name: string | null }>())?.name ?? null;
+
+/** What every reply about a guest carries. */
+async function standing(env: Env, playerId: string | null) {
+  const own = playerId ? await personalRow(env, playerId) : null;
+  return {
+    personal: own?.correct ?? null,
+    global: await globalBest(env),
+    // One per network address, so a cleared cookie is not a new player.
+    players: await count(env, 'SELECT COUNT(DISTINCT ip_hash) AS n FROM players'),
+    name: playerId ? await ownName(env, playerId) : null,
+  };
+}
+
 /** Reads only: a visitor who never plays gets no identity. */
 async function best(env: Env, body: Record<string, unknown>) {
+  return standing(env, await identify(env, body));
+}
+
+/** Stores a cleaned name, unless someone else has it. */
+async function setName(env: Env, playerId: string, name: string | null, now: number) {
+  // The anonymous names are the server's to give out.
+  if (name && /^anon-/i.test(name)) throw new Refusal(409, 'name taken');
+  try {
+    await env.DB.prepare('UPDATE players SET name = ?, name_at = ? WHERE id = ?').bind(name, now, playerId).run();
+  } catch (error) {
+    if (String(error).includes('UNIQUE')) throw new Refusal(409, 'name taken');
+    throw error;
+  }
+}
+
+async function changeName(env: Env, body: Record<string, unknown>, now: number) {
+  const playerId = await authenticate(env, body);
+  const name = cleanName(body.name);
+  const row = await env.DB.prepare('SELECT name, name_at FROM players WHERE id = ?')
+    .bind(playerId)
+    .first<{ name: string | null; name_at: number | null }>();
+  if (name !== row?.name) {
+    if (row?.name_at && now - row.name_at < NAME_COOLDOWN_MS) throw new Refusal(429, 'too soon');
+    await setName(env, playerId, name, now);
+  }
+  return standing(env, playerId);
+}
+
+async function leaderboard(env: Env, body: Record<string, unknown>) {
   const playerId = await identify(env, body);
-  const own = playerId ? await personalRow(env, playerId) : null;
-  return { personal: own?.correct ?? null, global: await globalBest(env) };
+  const { results } = await env.DB.prepare(
+    `SELECT b.player_id AS id, ${SHOWN_NAME} AS name, b.correct AS score
+     FROM personal_bests b JOIN players p ON p.id = b.player_id
+     WHERE b.version = ? ORDER BY b.correct DESC, b.achieved_at, b.player_id LIMIT ${BOARD_SIZE}`,
+  ).bind(RULESET_VERSION).all<{ id: string; name: string; score: number }>();
+  // The guest's own place, which may be below the rows sent.
+  const own = playerId
+    ? await env.DB.prepare('SELECT correct, achieved_at FROM personal_bests WHERE player_id = ? AND version = ?')
+        .bind(playerId, RULESET_VERSION)
+        .first<{ correct: number; achieved_at: number }>()
+    : null;
+  const above = own
+    ? await count(env,
+        'SELECT COUNT(*) AS n FROM personal_bests WHERE version = ? AND (correct > ? OR (correct = ? AND (achieved_at < ? OR (achieved_at = ? AND player_id < ?))))',
+        RULESET_VERSION, own.correct, own.correct, own.achieved_at, own.achieved_at, playerId)
+    : 0;
+  return {
+    entries: results.map(({ id, name, score }, i) => ({ rank: i + 1, name, score, you: id === playerId })),
+    you: own ? { rank: above + 1, score: own.correct } : null,
+  };
 }
 
 async function startSession(env: Env, body: Record<string, unknown>, ip: string, now: number) {
@@ -160,8 +227,7 @@ async function verdict(env: Env, playerId: string, sessionId: string, status: st
     .first<{ session_id: string }>();
   return {
     status,
-    personal: own?.correct ?? null,
-    global: await globalBest(env),
+    ...(await standing(env, playerId)),
     newPersonal: own?.session_id === sessionId,
     newGlobal: record?.session_id === sessionId,
   };
@@ -199,12 +265,11 @@ async function submit(env: Env, body: Record<string, unknown>, now: number) {
              SET correct = excluded.correct, session_id = excluded.session_id, achieved_at = excluded.achieved_at
              WHERE excluded.correct > personal_bests.correct`,
           ).bind(playerId, RULESET_VERSION, correct, sessionId, now),
-          // A new holder starts anonymous; one beating their own record keeps the name.
+          // The holder's name is read from their player row.
           env.DB.prepare(
-            `INSERT INTO records (version, player_id, correct, name, session_id, achieved_at) VALUES (?, ?, ?, NULL, ?, ?)
+            `INSERT INTO records (version, player_id, correct, session_id, achieved_at) VALUES (?, ?, ?, ?, ?)
              ON CONFLICT (version) DO UPDATE
-             SET name = CASE WHEN records.player_id = excluded.player_id THEN records.name END,
-                 player_id = excluded.player_id, correct = excluded.correct,
+             SET player_id = excluded.player_id, correct = excluded.correct,
                  session_id = excluded.session_id, achieved_at = excluded.achieved_at
              WHERE excluded.correct > records.correct`,
           ).bind(RULESET_VERSION, playerId, correct, sessionId, now),
@@ -215,10 +280,6 @@ async function submit(env: Env, body: Record<string, unknown>, now: number) {
     await env.DB.batch([
       env.DB.prepare('INSERT INTO scores (session_id, player_id, version, correct, completed_at, status) VALUES (?, ?, ?, ?, ?, ?)')
         .bind(sessionId, playerId, RULESET_VERSION, correct, now, status),
-      ...run.attempts.map((a, i) =>
-        env.DB.prepare('INSERT INTO attempts (session_id, puzzle_index, port, at_ms, response_ms, correct) VALUES (?, ?, ?, ?, ?, ?)')
-          .bind(sessionId, i, a.port, Math.round(a.at), a.response, a.correct ? 1 : 0),
-      ),
       ...records,
     ]);
   } catch (error) {
@@ -227,19 +288,6 @@ async function submit(env: Env, body: Record<string, unknown>, now: number) {
     throw error;
   }
   return verdict(env, playerId, sessionId, status);
-}
-
-/** Only while this guest still holds the record, and for the run that set it. */
-async function nameRecord(env: Env, body: Record<string, unknown>) {
-  const playerId = await authenticate(env, body);
-  const holds = () =>
-    count(env, 'SELECT COUNT(*) AS n FROM records WHERE version = ? AND player_id = ? AND session_id = ?',
-      RULESET_VERSION, playerId, String(body.sessionId));
-  if (!(await holds())) throw new Refusal(403, 'not the record holder');
-  await env.DB.prepare('UPDATE records SET name = ? WHERE version = ? AND player_id = ? AND session_id = ?')
-    .bind(cleanName(body.name), RULESET_VERSION, playerId, String(body.sessionId))
-    .run();
-  return { global: await globalBest(env) };
 }
 
 export async function handle(request: Request, env: Env, now = Date.now()): Promise<Response> {
@@ -277,7 +325,8 @@ export async function handle(request: Request, env: Env, now = Date.now()): Prom
     if (pathname === '/best') return json(await best(env, body));
     if (pathname === '/sessions') return json(await startSession(env, body, ip, now));
     if (pathname === '/submit') return json(await submit(env, body, now));
-    if (pathname === '/record-name') return json(await nameRecord(env, body));
+    if (pathname === '/name') return json(await changeName(env, body, now));
+    if (pathname === '/leaderboard') return json(await leaderboard(env, body));
     throw new Refusal(404, 'not found');
   } catch (error) {
     if (error instanceof Refusal) return json({ error: error.message }, error.status);

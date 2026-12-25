@@ -3,7 +3,7 @@ Portfolio --
 
 ## RICOCHET scores
 
-The game is a homepage widget for computers: windows 1024px and wider with a mouse or trackpad. Without a backend it keeps each browser's own best and shows no global best. Verified scores and the global record need the Cloudflare Worker in `workers/ricochet` (D1 database). One-time setup:
+The game is a homepage widget for computers: windows 1024px and wider with a mouse or trackpad. Without a backend it keeps each browser's own best and shows no global best or leaderboard. Verified scores, the leaderboard and the global record need the Cloudflare Worker in `workers/ricochet` (D1 database). One-time setup:
 
 ```sh
 cd workers/ricochet
@@ -14,6 +14,8 @@ npm run db:init                             # applies schema.sql
 npx wrangler secret put IP_SALT             # any long random string
 npm run deploy
 ```
+
+A database created before player names needs `npm run db:migrate` once, before deploying the Worker.
 
 Then add the Worker URL as the repository variable `RICOCHET_API_URL` (Settings > Secrets and variables > Actions > Variables) and re-run the deploy workflow.
 

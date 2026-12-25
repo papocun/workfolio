@@ -3,19 +3,18 @@
 import { useEffect, useRef, useState } from 'react';
 import { Info } from '@phosphor-icons/react';
 import { Popover, PopoverButton, PopoverPanel } from '@/components/animate-ui/components/headless/popover';
-import { rankedEnabled, saveRecordName } from '@/lib/ricochet/api';
+import { rankedEnabled } from '@/lib/ricochet/api';
 import { GAME_MS, PREVIEW_MS, TIERS } from '@/lib/ricochet/config';
 import { DEMO_SEED, puzzle as generate } from '@/lib/ricochet/generator';
-import type { Record } from '@/lib/ricochet/storage';
 import Board from './Board';
+import Leaderboard from './Leaderboard';
+import NameAsk from './NameAsk';
 import { focusRing, muted, primaryButton, strong, textButton } from './ui';
 import { useRicochet, type Outcome } from './useRicochet';
 
 /** The demo board at rest. A run never opens with it. */
 const DEMO = generate(DEMO_SEED, 0, TIERS[0]);
 const noop = () => {};
-
-const holder = (record: Record) => record.name ?? 'Anonymous';
 
 /** Redraws on its own, so the board is not re-rendered every frame. */
 function Clock({ running, finished, clock }: { running: boolean; finished: boolean; clock: () => number }) {
@@ -52,49 +51,9 @@ function Clock({ running, finished, clock }: { running: boolean; finished: boole
   );
 }
 
-/** Offered to a new record holder. Skipping leaves the record as it is. */
-function NameForm({ sessionId, record }: { sessionId: string; record: Record }) {
-  const [draft, setDraft] = useState(record.name ?? '');
-  const [status, setStatus] = useState<'open' | 'saving' | 'failed' | 'done'>('open');
-  if (status === 'done') return null;
-  return (
-    <form
-      className="mt-3 w-full"
-      onSubmit={async (e) => {
-        e.preventDefault();
-        setStatus('saving');
-        try {
-          await saveRecordName(sessionId, draft);
-          setStatus('done');
-        } catch {
-          setStatus('failed');
-        }
-      }}
-    >
-      <label htmlFor="ricochet-name" className={`block text-[12px] leading-4 ${muted}`}>
-        {status === 'failed' ? 'could not save, try again' : 'Want to leave your name?'}
-      </label>
-      <div className="mt-1.5 flex items-center gap-2">
-        <input
-          id="ricochet-name"
-          value={draft}
-          maxLength={24}
-          autoComplete="off"
-          onChange={(e) => setDraft(e.target.value)}
-          className={`h-8 min-w-0 flex-1 rounded-[8px] border border-slate-200 bg-transparent px-2.5 text-[13px] dark:border-[#2F3336] ${strong} ${focusRing}`}
-        />
-        <button type="submit" disabled={status === 'saving'} className={textButton}>
-          Save
-        </button>
-        <button type="button" onClick={() => setStatus('done')} className={textButton}>
-          Skip
-        </button>
-      </div>
-    </form>
-  );
-}
-
-function Results({ solved, outcome }: { solved: number; outcome: Outcome }) {
+function Results({ solved, outcome, name }: { solved: number; outcome: Outcome; name: string | null }) {
+  // Decided once, so saving does not remove the form before it says so.
+  const [unnamed] = useState(!name);
   const server = outcome.kind === 'server' ? outcome : null;
   const newGlobal = !!server?.newGlobal;
   const newPersonal = outcome.kind === 'local' ? outcome.newPersonal : !!server?.newPersonal;
@@ -120,13 +79,14 @@ function Results({ solved, outcome }: { solved: number; outcome: Outcome }) {
         {note && <p className={`mt-2 ${muted}`}>{note}</p>}
       </div>
 
-      {server?.newGlobal && server.global && <NameForm sessionId={server.sessionId} record={server.global} />}
+      {/* A scored run means the server knows this guest. */}
+      {server && unnamed && <NameAsk />}
     </div>
   );
 }
 
 export default function RicochetGame() {
-  const { state, running, result, outcome, personal, global, start, answer, clock } = useRicochet();
+  const { state, running, result, outcome, personal, global, players, name, start, answer, clock } = useRicochet();
   const { phase, puzzle, index, solved, last, sessionId } = state;
   const root = useRef<HTMLDivElement>(null);
   const action = useRef<HTMLButtonElement>(null);
@@ -137,6 +97,11 @@ export default function RicochetGame() {
   const score = solved - (last?.correct && !landed ? 1 : 0);
 
   const over = phase === 'completed';
+
+  // Rankings only between runs, so a run never plays out underneath them.
+  const [wantsBoard, setWantsBoard] = useState(false);
+  const canRank = phase === 'idle' || over;
+  const ranking = wantsBoard && canRank;
 
   // Take a keyboard player to the board when a run starts, and to Restart when
   // it ends. Not on every board, so Tab can leave the board mid-run.
@@ -174,6 +139,16 @@ export default function RicochetGame() {
             vanish. tap the port where the shot leaves. solve as many as you can in {GAME_MS / 1000} seconds.
           </PopoverPanel>
         </Popover>
+        {rankedEnabled && (
+          <button
+            type="button"
+            disabled={!canRank}
+            onClick={() => setWantsBoard(!ranking)}
+            className={`ml-auto ${textButton} disabled:cursor-default disabled:opacity-40`}
+          >
+            {ranking ? '← Back to game' : 'Leaderboard'}
+          </button>
+        )}
       </div>
 
       <div className="relative mt-3 grid h-10 grid-cols-3">
@@ -202,7 +177,7 @@ export default function RicochetGame() {
 
       {/* The play area. The results lie over it, so it keeps its size. */}
       <div data-testid="area" className="relative mt-3 aspect-square rounded-[16px] border border-slate-200 p-3 dark:border-[#2F3336]">
-        <div className={`size-full ${over ? 'invisible' : ''}`} inert={idle}>
+        <div className={`size-full ${over || ranking ? 'invisible' : ''}`} inert={idle || ranking}>
           <Board
             puzzle={idle ? DEMO : puzzle}
             mirrors={idle ? 'still' : phase === 'previewing' ? 'flash' : 'none'}
@@ -214,7 +189,9 @@ export default function RicochetGame() {
             onPick={answer}
           />
         </div>
-        {over && result !== null && <Results solved={result} outcome={outcome} />}
+        {!ranking && over && result !== null && <Results solved={result} outcome={outcome} name={name} />}
+        {/* Remounts when a late verdict lands, so the list includes it. */}
+        {ranking && <Leaderboard key={outcome.kind} />}
       </div>
 
       {/* One button for both, always in the same place. */}
@@ -223,7 +200,10 @@ export default function RicochetGame() {
           ref={action}
           type="button"
           onKeyDown={(e) => e.repeat && e.preventDefault()}
-          onClick={start}
+          onClick={() => {
+            setWantsBoard(false);
+            void start();
+          }}
           className={primaryButton}
         >
           {phase === 'idle' ? 'start' : 'restart'}
@@ -232,8 +212,14 @@ export default function RicochetGame() {
 
       <p data-testid="global" className={`mt-3 truncate text-center text-[13px] leading-5 ${muted}`}>
         global best <span className={`font-mono tabular-nums ${strong}`}>{global?.score ?? '–'}</span>
-        {global && ` · ${holder(global)}`}
+        {global && ` · ${global.name}`}
       </p>
+
+      {rankedEnabled && (
+        <p data-testid="players" className={`mt-2 h-4 text-right text-[12px] leading-4 tabular-nums ${muted}`}>
+          {players !== null && `${players.toLocaleString('en')} ${players === 1 ? 'player' : 'players'}`}
+        </p>
+      )}
 
       <p role="status" className="sr-only">
         {landed && (last.correct ? 'Correct.' : 'Wrong.')}

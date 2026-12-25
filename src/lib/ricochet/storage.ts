@@ -12,8 +12,8 @@ const COOKIE = 'ricochet_player';
 const COOKIE_SECONDS = 400 * 24 * 60 * 60;
 
 export interface Player { id: string; secret: string }
-export interface Record { score: number; name: string | null }
-export interface Scores { personal: number | null; global: Record | null }
+export interface Record { score: number; name: string }
+export interface Scores { personal: number | null; global: Record | null; players: number | null; name: string | null }
 
 export interface Data {
   /** Best score played here, used while the server cannot be reached. */
@@ -37,7 +37,9 @@ export function parse(raw: string | null): Data {
       server: d.server
         ? {
             personal: score(d.server.personal) ? d.server.personal : null,
-            global: score(global?.score) ? { score: global.score, name: typeof global.name === 'string' ? global.name : null } : null,
+            global: score(global?.score) && typeof global.name === 'string' ? { score: global.score, name: global.name } : null,
+            players: score(d.server.players) ? d.server.players : null,
+            name: typeof d.server.name === 'string' ? d.server.name : null,
           }
         : null,
       player: typeof d.player?.id === 'string' && typeof d.player?.secret === 'string' ? d.player : null,

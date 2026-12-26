@@ -10,7 +10,7 @@ import { FEATURED_REPOS } from '@/data/featuredProjects';
 import { SKILL_GROUPS } from '@/data/skills';
 import { CODING_PROFILE_CONFIGS } from '@/data/codingProfiles';
 import { getPublishedPosts } from '@/data/writing';
-import { INTRO_TEXT, JOB_TITLE, SITE_DESCRIPTION, SITE_URL } from '@/data/site';
+import { INTRO_TEXT, JOB_TITLE, RESUME_LOCKED, SITE_DESCRIPTION, SITE_URL } from '@/data/site';
 
 const { name, location, email, socials, achievements, education } = portfolioData;
 
@@ -43,7 +43,7 @@ const profileLinks = [
   `- [GitHub](${socials.github})`,
   `- [LinkedIn](${socials.linkedin})`,
   `- [X](${socials.twitter})`,
-  `- [Resume](${socials.resumeUrl})`,
+  ...(RESUME_LOCKED ? [] : [`- [Resume](${socials.resumeUrl})`]),
 ].join('\n');
 
 export const LLMS_TXT_CONTENT = `# ${name}

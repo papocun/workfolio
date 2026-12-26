@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Resume Redirect',
-  description: 'Redirecting to Divyanshu Tiwari\'s verified resume.',
+  title: 'Resume',
+  description: 'Divyanshu Tiwari\'s resume.',
   robots: {
     index: false,
     follow: true,

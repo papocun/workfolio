@@ -29,6 +29,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Checkout writing posts
+        uses: actions/checkout@v4
+        with:
+          repository: papocun/workfolio-content
+          ssh-key: ${{ secrets.CONTENT_DEPLOY_KEY }}
+          path: src/content/private
+          persist-credentials: false
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:

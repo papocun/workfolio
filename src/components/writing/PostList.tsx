@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { formatPostDate, type WritingPost } from '@/data/writing';
 import { readingMinutes } from '@/lib/writingServer';
-
 /** Rows of posts: date on the left, title and description on the right. */
 export default function PostList({ posts }: { posts: WritingPost[] }) {
   return (
@@ -10,7 +9,7 @@ export default function PostList({ posts }: { posts: WritingPost[] }) {
         <li key={post.slug}>
           <Link
             href={`/writing/${post.slug}/`}
-            className="group grid grid-cols-1 sm:grid-cols-[112px_1fr_auto] gap-x-8gap-y-1.5 py-5 sm:py-6 [li:first-child>&]:pt-0 [li:last-child>&]:pb-0 focus-visible:outline-none"
+            className="group grid grid-cols-1 sm:grid-cols-[112px_1fr_auto] gap-x-8 gap-y-1.5 py-5 sm:py-6 [li:first-child>&]:pt-0 [li:last-child>&]:pb-0 focus-visible:outline-none"
           >
             <time
               dateTime={post.date}

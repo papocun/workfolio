@@ -4,10 +4,14 @@
    llms files all read it. Each post's body lives in
    src/content/writing/<slug>.mdx, and its images in
    public/images/writing/<slug>/.
+   Posts whose source is not in this repo come from src/content/private
+   (see scripts/sync-private-content.mjs).
 
    To publish a post: write the .mdx file, then set draft: false.
    Drafts show in `npm run dev` only and are left out of the build.
    ============================================================ */
+
+import { PRIVATE_POSTS } from '@/content/private';
 
 export interface WritingPost {
   /** URL and file name: /writing/<slug>/ and src/content/writing/<slug>.mdx */
@@ -19,9 +23,12 @@ export interface WritingPost {
   date: string;
   tags: string[];
   draft: boolean;
+  /** Banner at the top of the post, also used for link previews. */
+  cover?: { src: string; alt: string; width: number; height: number };
 }
 
 export const WRITING_POSTS: WritingPost[] = [
+  ...PRIVATE_POSTS,
   {
     slug: 'fundamentals-of-data-engineering',
     title: 'What I learned from Fundamentals of Data Engineering',

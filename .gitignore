@@ -62,3 +62,7 @@ public/window.svg
 
 # local Worker secrets
 .dev.vars
+
+# writing posts kept in a private repo
+/src/content/private/
+/public/images/private/

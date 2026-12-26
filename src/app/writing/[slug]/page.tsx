@@ -7,6 +7,7 @@ import { POST_LOADERS } from '@/content/writing';
 import { readingMinutes } from '@/lib/writingServer';
 import { portfolioData } from '@/data/portfolioData';
 import { SITE_URL } from '@/data/site';
+import { getAssetPath } from '@/lib/assetPath';
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -26,6 +27,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const post = getPost(slug);
   if (!post) return {};
   const url = `${SITE_URL}/writing/${post.slug}/`;
+  const images = post.cover ? [{ ...post.cover, url: `${SITE_URL}${post.cover.src}` }] : undefined;
   return {
     title: post.title,
     description: post.description,
@@ -39,8 +41,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       publishedTime: post.date,
       authors: [portfolioData.name],
       tags: post.tags,
+      images,
     },
-    twitter: { title: post.title, description: post.description },
+    twitter: { card: images ? 'summary_large_image' : 'summary', title: post.title, description: post.description, images },
     ...(post.draft ? { robots: { index: false, follow: false } } : {}),
   };
 }
@@ -68,6 +71,7 @@ export default async function PostPage({ params }: Params) {
     description: post.description,
     datePublished: post.date,
     url: `${SITE_URL}/writing/${post.slug}/`,
+    ...(post.cover ? { image: `${SITE_URL}${post.cover.src}` } : {}),
     keywords: post.tags.join(', '),
     author: { '@id': `${SITE_URL}/#person` },
     isPartOf: { '@id': `${SITE_URL}/#website` },
@@ -102,6 +106,20 @@ export default async function PostPage({ params }: Params) {
           </header>
 
           <hr className="border-t border-slate-200/80 dark:border-[#2F3336]/60 my-8 sm:my-10" />
+
+          {post.cover && (
+            <span className="writing-figure mb-8 sm:mb-10">
+              {/* Static export: next/image would ship unoptimised anyway. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={getAssetPath(post.cover.src)}
+                alt={post.cover.alt}
+                width={post.cover.width}
+                height={post.cover.height}
+                fetchPriority="high"
+              />
+            </span>
+          )}
 
           <div className="writing-prose">
             <Body />

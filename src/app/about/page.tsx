@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { HoverPreviewLink } from '@/components/ui/hover-preview-link';
 import ChessPreviewThumb from '@/components/ChessPreviewThumb';
 import ExperienceList from '@/components/about/ExperienceList';
-import { ABOUT_EXPERIENCES } from '@/data/about';
+import { EXPERIENCES } from '@/data/experiences';
 import { SITE_URL } from '@/data/site';
 import PageHeading from '@/components/PageHeading';
 import { proseColumns, proseMeasure, sectionHeading, sectionRule } from '@/components/layout';
@@ -33,18 +33,23 @@ export default function AboutPage() {
 
       <div className={`${proseColumns} text-[16px] sm:text-[18px] leading-[1.7] text-slate-600 dark:text-slate-300 text-pretty`}>
         <p className={`${proseMeasure} xl:col-span-2`}>
-          I&rsquo;m a Data Engineer based in Delhi, India, with 7 months of hands-on industry experience, building reliable data
-          pipelines, cloud infrastructure and AI-powered systems. I&rsquo;m particularly interested in how data moves,
-          how systems scale, and how they recover when things go wrong.
+          hi, i&rsquo;m divyanshu. i study electronics, but i spend most of my time with data.{' '}
+          at work, i pull data from different places and get it to where people can use it. some of it comes in one
+          big load. some of it arrives live, one event at a time.
         </p>
         <p>
-          My work spans batch and streaming data pipelines, distributed data processing, AWS infrastructure and
-          AI-integrated workflows. I primarily work with Python, SQL, AWS, Kafka, Airflow, Snowflake and dbt, with a
-          growing interest in agentic AI systems, intelligent automation and fault-tolerant architectures.
+          when it works, nobody notices. when it breaks, a number somewhere is wrong, and someone may be making a
+          decision with it.{' '}
+          so i also built the monitoring and logging that tell us when something goes wrong. that&rsquo;s the part i
+          enjoy most: finding where it broke, why it broke, and how to stop it from happening again.
         </p>
         <p>
-          I enjoy understanding systems from first principles, questioning engineering decisions and building software
-          that&rsquo;s reliable, observable and easy to maintain. Outside engineering, I play competitive{' '}
+          i like to understand things from the very beginning. if i can&rsquo;t explain something in simple words, i
+          probably haven&rsquo;t understood it yet. this site is where i practise that. i build things, try out ideas,
+          and write down what i learn.
+        </p>
+        <p className={`${proseMeasure} xl:col-span-2`}>
+          outside work, i play a lot of{' '}
           <HoverPreviewLink
             href="https://www.chess.com/member/papocun"
             title="papocun on Chess.com"
@@ -53,8 +58,10 @@ export default function AboutPage() {
             className="text-slate-900 dark:text-slate-100 underline decoration-slate-300 dark:decoration-slate-600 underline-offset-4 hover:text-sky-500 dark:hover:text-[#1D9BF0] transition-colors"
           >
             chess
-          </HoverPreviewLink>{' '}
-          (2000+ rated), explore new technologies and enjoy spending time in the mountains.
+          </HoverPreviewLink>.{' '}
+          i&rsquo;m rated 2000+, and i still lose games to one careless move. i also read, watch anime, and head for
+          the mountains when i can.{' '}
+          if you like talking about data, chess or anime, say hi.
         </p>
       </div>
 
@@ -64,7 +71,7 @@ export default function AboutPage() {
         <h2 id="about-experience" className={sectionHeading}>
           Work Experience
         </h2>
-        <ExperienceList experiences={ABOUT_EXPERIENCES} />
+        <ExperienceList experiences={EXPERIENCES} />
       </section>
 
     </main>

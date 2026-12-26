@@ -73,9 +73,9 @@ export default async function HomePage() {
       {/* Introduction */}
       <div id="about" className="scroll-mt-24 space-y-6 text-[16px] sm:text-[18px] text-slate-600 dark:text-slate-300 leading-[1.65]">
         <p className={`text-pretty ${proseMeasure}`}>
-          i&rsquo;m a data engineer based in delhi, india, interested in how data moves, how systems scale, and what
-          happens when things break. this is my little corner of the internet, where i build things,
-          experiment with ideas and document what i learn. away from the terminal, you&rsquo;ll probably find me playing{" "}
+          i&rsquo;m a data engineer in delhi. i build pipelines that move data in batches and in real time, plus the
+          monitoring that tells me when one breaks. this is my little corner of the internet, where i build things,
+          debug them, and write down what i learn. away from the terminal, i&rsquo;m probably playing{" "}
           <HoverPreviewLink
             href="https://www.chess.com/member/papocun"
             title="papocun on Chess.com"
@@ -85,7 +85,7 @@ export default async function HomePage() {
           >
             chess
           </HoverPreviewLink>
-          , reading books or dreaming about the mountains.
+          , reading, watching anime or dreaming about the mountains.
         </p>
 
         {/* Location Row */}

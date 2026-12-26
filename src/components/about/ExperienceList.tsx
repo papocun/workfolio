@@ -3,10 +3,11 @@
 import { useState } from 'react';
 import { listRow } from '@/components/layout';
 import { CaretDown, ArrowRight } from '@phosphor-icons/react';
-import type { AboutExperience } from '@/data/about';
+import type { TimelineExperienceItem } from '@/components/ExperienceTimeline';
+import { SkillChip } from '@/components/SkillsSection';
 
 /** Expandable work history for the about page. Every entry starts collapsed. */
-export default function ExperienceList({ experiences }: { experiences: AboutExperience[] }) {
+export default function ExperienceList({ experiences }: { experiences: TimelineExperienceItem[] }) {
   const [open, setOpen] = useState<Record<string, boolean>>({});
 
   return (
@@ -56,7 +57,7 @@ export default function ExperienceList({ experiences }: { experiences: AboutExpe
             >
               <div className="overflow-hidden min-w-0">
                 <ul className="max-w-[90ch] pt-4 space-y-2">
-                  {exp.details.map((d) => (
+                  {exp.narrative.map((d) => (
                     <li
                       key={d}
                       className="flex items-start gap-2.5 text-[14px] sm:text-[15px] leading-[1.65] text-slate-600 dark:text-slate-300"
@@ -64,6 +65,11 @@ export default function ExperienceList({ experiences }: { experiences: AboutExpe
                       <ArrowRight size={14} weight="regular" aria-hidden="true" className="text-[#1D9BF0] shrink-0 mt-1" />
                       <span className="text-pretty">{d}</span>
                     </li>
+                  ))}
+                </ul>
+                <ul className="flex flex-wrap gap-2 pt-3" aria-label="Tech">
+                  {exp.technologies.map((tech) => (
+                    <SkillChip key={tech} name={tech} />
                   ))}
                 </ul>
               </div>

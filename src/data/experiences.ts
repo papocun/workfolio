@@ -1,6 +1,6 @@
 import type { TimelineExperienceItem } from '@/components/ExperienceTimeline';
 
-/** Work experience shown on the home and experience pages. */
+/** Work experience shown on the home and about pages. */
 export const EXPERIENCES: TimelineExperienceItem[] = [
   {
     id: 'zeitster',
@@ -10,16 +10,16 @@ export const EXPERIENCES: TimelineExperienceItem[] = [
     location: 'Remote',
     isCurrent: false,
     summary:
-      'Worked on the data infrastructure of an e-commerce intelligence platform, building scalable ELT pipelines that transform raw Shopify merchant data into reliable business insights.',
+      'Worked on a platform that helps Shopify store owners understand how their business is doing.',
     narrative: [
-      'Scalable data pipelines: Built a Shopify ELT pipeline on AWS S3 using Medallion architecture, processing 50,000+ orders in approximately 14 seconds and supporting 23 business KPIs.',
-      'Performance optimisation: Implemented an in-memory Shared Silver architecture across 27 typed tables, eliminating repeated Parquet reads during KPI computation and reducing unnecessary I/O operations.',
-      'Data modelling and transformation: Developed reusable transformations, typed schemas and data contracts to maintain consistency across merchant datasets and downstream scoring workflows.',
-      'Pipeline reliability and recovery: Implemented atomic Parquet publishing, version integrity checks and crash recovery mechanisms to prevent incomplete outputs and maintain data integrity.',
-      'Data quality and testing: Validated pipeline behaviour through regression tests, data quality checks and KPI dependency tests across local and AWS S3 environments.',
-      'Business and engineering collaboration: Worked with business and engineering teams to translate merchant requirements into scoring methodologies, decision thresholds and fallback mechanisms.',
+      'Turning raw orders into useful numbers: Built a system that takes a store\'s raw data, cleans it and calculates 23 business metrics. It handles 50,000+ orders in about 14 seconds.',
+      'Making it faster: Each metric used to load the same files again. Now the data is loaded once, kept in memory as 27 clean tables, and shared by every metric.',
+      'Keeping data consistent: Set clear rules for what each table should look like, so every store\'s data follows the same format.',
+      'Handling crashes safely: If the system stops halfway, it can recover, and half-finished results never get published.',
+      'Checking the numbers: Wrote tests that catch wrong data and make sure a new change doesn\'t break a metric that already worked. They run both on my machine and in the cloud.',
+      'Working with the business team: Helped turn what store owners need into clear scoring rules, including what to do when some data is missing.',
     ],
-    technologies: ['Python', 'AWS S3', 'ELT', 'Apache Parquet', 'Medallion Architecture', 'Data Modelling', 'Data Quality'],
+    technologies: ['AWS S3', 'Parquet', 'Medallion Architecture', 'ELT'],
   },
   {
     id: 'thinking-academy',
@@ -28,12 +28,12 @@ export const EXPERIENCES: TimelineExperienceItem[] = [
     period: 'Feb 2026 – May 2026',
     isCurrent: false,
     summary:
-      'Built automated data workflows, analytics pipelines and reporting systems using Python, SQL and AWS.',
+      'Took reporting work that people did by hand and made it run on its own.',
     narrative: [
-      'Automated recurring data workflows, reducing manual reporting effort by over 40%.',
-      'Developed six or more Power BI dashboards using PostHog data.',
-      'Automated data cleaning, transformation and validation across business datasets.',
+      'Less manual work: Automated reports that had to be made again and again, which cut the manual effort by over 40%.',
+      'Dashboards people can read: Built 6+ Power BI dashboards, so the team could see the numbers in one place.',
+      'Cleaner data: Set up automatic steps that clean the data, put it in the right format and check it for mistakes before it reaches a report.',
     ],
-    technologies: ['Python', 'SQL', 'AWS', 'Power BI', 'PostHog'],
+    technologies: ['Python', 'SQL', 'AWS', 'Power BI'],
   },
 ];

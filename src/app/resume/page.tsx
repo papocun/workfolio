@@ -2,15 +2,14 @@
 
 import { Download, FileText, Lock } from '@keyline-icons/react';
 import PageHeading from '@/components/PageHeading';
-import { portfolioData } from '@/data/portfolioData';
+import { getAssetPath } from '@/lib/assetPath';
 import { RESUME_LOCKED } from '@/data/site';
 import { trackResumeClicked } from '@/lib/posthog';
 
-const fileId = portfolioData.socials.resumeUrl.match(/\/d\/([^/]+)/)?.[1];
-const previewUrl = `https://drive.google.com/file/d/${fileId}/preview`;
-const downloadUrl = `https://drive.google.com/uc?export=download&id=${fileId}`;
+const pdfUrl = getAssetPath('/files/Divyanshu-Tiwari-Resume.pdf');
+const previewUrl = getAssetPath('/files/resume.webp');
 
-const track = (location: string) => trackResumeClicked({ location, url: portfolioData.socials.resumeUrl });
+const track = (location: string) => trackResumeClicked({ location, url: pdfUrl });
 
 const buttonCls =
   'inline-flex min-h-11 items-center gap-2 rounded-[10px] border border-slate-200/90 dark:border-[#2F3336] bg-white dark:bg-[#16181C] px-5 text-[14px] font-medium shadow-2xs';
@@ -36,7 +35,8 @@ export default function ResumePage() {
             </button>
           ) : (
             <a
-              href={downloadUrl}
+              href={pdfUrl}
+              download
               onClick={() => track('resume_page_download')}
               className={`${buttonCls} text-slate-900 dark:text-slate-100 transition-colors hover:border-slate-900 dark:hover:border-slate-100`}
             >
@@ -48,7 +48,7 @@ export default function ResumePage() {
 
         <section
           aria-label="Resume preview"
-          className="h-[70vh] min-h-[420px] lg:h-[calc(100vh-12rem)] overflow-hidden rounded-2xl border border-slate-200/90 dark:border-[#2F3336] bg-white dark:bg-[#16181C] shadow-2xs"
+          className="h-[70vh] min-h-[420px] lg:h-[calc(100vh-12rem)] overflow-y-auto rounded-2xl border border-slate-200/90 dark:border-[#2F3336] bg-white dark:bg-[#16181C] shadow-2xs"
         >
           {RESUME_LOCKED ? (
             <div className="flex h-full flex-col items-center justify-center gap-3 text-slate-400 dark:text-[#71767B]">
@@ -56,7 +56,8 @@ export default function ResumePage() {
               <p className="text-[14px]">Preview unavailable</p>
             </div>
           ) : (
-            <iframe src={previewUrl} title="Resume of Divyanshu Tiwari" className="size-full" />
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={previewUrl} alt="Resume of Divyanshu Tiwari" className="w-full h-auto bg-white" />
           )}
         </section>
       </div>

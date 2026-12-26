@@ -5,55 +5,52 @@
 
 export interface FeaturedRepo {
   name: string;
+  /** About two lines on the project card. */
+  subtitle: string;
   description: string;
   tags: string[];
   url: string;
   liveUrl?: string;
+  /** 16:9 image in public/images/projects/; the name shows until one is set. */
+  banner?: string;
 }
 
 export const FEATURED_REPOS: FeaturedRepo[] = [
   {
     name: 'PolarOps',
+    subtitle: 'Watches cold-chain shipments for temperature breaches and delivery risks, then recommends what to do next.',
     description:
       'AI cold-chain intelligence. Ingests and validates shipment telemetry in SQL Server, detects temperature breaches and delivery risks, and uses a LangGraph agent with Gemini and Pinecone RAG to generate evidence-backed recommendations through a Next.js operations dashboard.',
     tags: ['Python', 'SQL Server', 'LangGraph', 'Gemini', 'Pinecone', 'RAG', 'FastAPI', 'Next.js', 'Docker'],
+    banner: '/images/projects/polarops.webp',
     url: 'https://github.com/papocun/PolarOps',
   },
   {
     name: 'Self_healing_data_pipeline',
+    subtitle: 'Sentiment ETL for Yelp reviews that checkpoints every batch, retries on failure and quarantines bad records.',
     description:
       'Self-healing ETL for large-scale review sentiment. Streams Yelp reviews in batches, classifies them with a local LLM, checkpoints every batch, retries with backoff and quarantines bad records.',
     tags: ['Python', 'Airflow', 'Ollama', 'FastAPI', 'Parquet', 'Next.js'],
+    banner: '/images/projects/self-healing-pipeline.webp',
     url: 'https://github.com/papocun/Self_healing_data_pipeline',
   },
   {
     name: 'Realtime_analytics_pipeline',
+    subtitle: 'Streams music events through Kafka, Airflow, Snowflake and dbt into a live analytics dashboard.',
     description:
       'End-to-end realtime music analytics. Kafka events land in a MinIO lake, Airflow loads Snowflake, and dbt builds tested Bronze, Silver and Gold layers behind a live dashboard.',
     tags: ['Kafka', 'MinIO', 'Airflow', 'Snowflake', 'dbt'],
+    banner: '/images/projects/realtime-analytics.webp',
     url: 'https://github.com/papocun/Realtime_analytics_pipeline',
     liveUrl: 'https://realtime-analytics-pipeline.vercel.app/',
   },
   {
     name: 'Inventory-supply-chain-optimization',
+    subtitle: 'Turns transaction history into reorder signals, so inventory teams know what to restock and when.',
     description:
       'Decision-support engine for inventory teams. SQL ABC/Pareto analysis, safety stock, reorder point and EOQ turn transaction history into Healthy, Warning and Critical replenishment signals in a Streamlit dashboard.',
     tags: ['Python', 'MySQL', 'Pandas', 'Plotly', 'Streamlit'],
+    banner: '/images/projects/inventory-optimization.webp',
     url: 'https://github.com/papocun/Inventory-supply-chain-optimization',
-  },
-  {
-    name: 'Customer-Segmentation-Project',
-    description:
-      'End-to-end ML customer segmentation. KMeans splits customers into High-Value and Budget personas, served through a FastAPI endpoint and Streamlit dashboard, containerized with Docker and deployed on AWS EC2.',
-    tags: ['Scikit-learn', 'FastAPI', 'Streamlit', 'MongoDB', 'Docker', 'AWS'],
-    url: 'https://github.com/papocun/Customer-Segmentation-Project',
-    liveUrl: 'http://16.171.71.103/',
-  },
-  {
-    name: 'My-Desk-Kitty',
-    description:
-      'An animated pixel-art cat that lives on your desktop. It follows the cursor, reacts to clicks and keystrokes, and runs from the system tray.',
-    tags: ['Python', 'PySide6', 'PyInput'],
-    url: 'https://github.com/papocun/My-Desk-Kitty',
   },
 ];

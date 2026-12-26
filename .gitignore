@@ -66,3 +66,4 @@ public/window.svg
 # writing posts kept in a private repo
 /src/content/private/
 /public/images/private/
+/public/files/

@@ -11,7 +11,6 @@ export interface SocialLinks {
   leetcode?: string;
   dailysql?: string;
   stratascratch?: string;
-  resumeUrl: string;
 }
 
 /** Educational qualification. */

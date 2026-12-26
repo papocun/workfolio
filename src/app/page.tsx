@@ -97,7 +97,7 @@ export default async function HomePage() {
         <EmailContactLink email={portfolioData.email} />
 
         {/* Sliding Pill Resume Action */}
-        <ResumeButton href={portfolioData.socials.resumeUrl} />      </div>
+        <ResumeButton />      </div>
 
       </div>
 

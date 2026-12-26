@@ -43,7 +43,7 @@ const profileLinks = [
   `- [GitHub](${socials.github})`,
   `- [LinkedIn](${socials.linkedin})`,
   `- [X](${socials.twitter})`,
-  ...(RESUME_LOCKED ? [] : [`- [Resume](${socials.resumeUrl})`]),
+  ...(RESUME_LOCKED ? [] : [`- [Resume](${SITE_URL}/resume/)`]),
 ].join('\n');
 
 export const LLMS_TXT_CONTENT = `# ${name}

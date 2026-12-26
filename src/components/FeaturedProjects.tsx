@@ -1,94 +1,56 @@
-'use client';
-
-import { SkillChip } from '@/components/SkillsSection';
-import { useState } from 'react';
-import { SquareArrowOutUpRight, ChevronDown } from '@keyline-icons/react';
+import { SquareArrowOutUpRight } from '@keyline-icons/react';
 import { GithubIcon } from '@/components/BrandIcons';
-
-import { listRow, sectionHeading } from '@/components/layout';
+import { sectionHeading } from '@/components/layout';
 import { FEATURED_REPOS } from '@/data/featuredProjects';
+import { getAssetPath } from '@/lib/assetPath';
 
-const linkCls =
-  'inline-flex items-center gap-1.5 py-1.5 -my-1.5 text-[13px] font-medium text-slate-800 dark:text-slate-100 hover:text-sky-500 dark:hover:text-[#1D9BF0] transition-colors';
+const pillCls =
+  'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-slate-200/90 dark:border-[#2F3336] bg-white dark:bg-[#16181C] px-3 text-[12.5px] font-medium text-slate-700 dark:text-slate-200 shadow-2xs transition-colors hover:border-[#1D9BF0]/60 hover:text-slate-950 dark:hover:text-white';
 
 export default function FeaturedProjects() {
-  const [open, setOpen] = useState<Record<string, boolean>>(
-    () => Object.fromEntries(FEATURED_REPOS.map((r) => [r.name, false]))
-  );
-
   return (
     <section className="w-full max-w-full min-w-0" aria-label="Projects">
       <h2 className={sectionHeading}>
         Projects
       </h2>
 
-      <div className="divide-y divide-slate-200/80 dark:divide-[#2F3336]/60">
-        {FEATURED_REPOS.map((repo) => {
-          const isOpen = open[repo.name];
-          const panelId = `proj-${repo.name}`;
-          return (
-            <div key={repo.name} className={listRow}>
-              <button
-                type="button"
-                aria-expanded={isOpen}
-                aria-controls={panelId}
-                onClick={() => setOpen((o) => ({ ...o, [repo.name]: !o[repo.name] }))}
-                className="block w-full text-left cursor-pointer"
-              >
-              <div className="flex w-full items-center justify-between gap-3">
-                <span className="min-w-0 truncate text-[15px] sm:text-[16px] font-bold text-slate-900 dark:text-slate-100 tracking-tight">
-                  {repo.name}
-                </span>
-                <span className="flex shrink-0 items-center gap-2.5 text-[12px] sm:text-[12.5px] font-mono text-slate-500 dark:text-[#71767B]">
-                  <ChevronDown
-                    size={16}
-                    strokeWidth={1.75}
-                    aria-hidden="true"
-                    className={`transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
-                  />
-                </span>
-              </div>
-              <p
-                className={`mt-2.5 text-[14px] sm:text-[15px] leading-[1.65] text-slate-600 dark:text-slate-300 text-pretty ${
-                  isOpen ? '' : 'line-clamp-1 lg:line-clamp-none'
-                }`}
-              >
-                {repo.description}
-              </p>
-            </button>
-
-              <div
-                id={panelId}
-                className={`grid transition-[grid-template-rows] duration-200 ease-out ${
-                  isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
-                }`}
-              >
-                <div className="overflow-hidden">
-                  <div className="pt-3">
-                    <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-                      <ul className="flex flex-wrap gap-2" aria-label="Tech">
-                        {repo.tags.map((t) => (
-                          <SkillChip key={t} name={t} />
-                        ))}
-                      </ul>
-                      <div className="flex shrink-0 items-center gap-4">
-                        {repo.liveUrl && (
-                          <a href={repo.liveUrl} target="_blank" rel="noopener noreferrer" className={linkCls}>
-                            <SquareArrowOutUpRight size={16} strokeWidth={1.75} aria-hidden="true" /> Live
-                          </a>
-                        )}
-                        <a href={repo.url} target="_blank" rel="noopener noreferrer" className={linkCls}>
-                          <GithubIcon size={16} aria-hidden="true" /> Source
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+      <ul className="flex snap-x snap-mandatory gap-5 sm:gap-8 overflow-x-auto pb-4 [scrollbar-width:thin]">
+        {FEATURED_REPOS.map((repo) => (
+          <li key={repo.name} className="w-[85%] shrink-0 snap-start md:w-[calc(50%-1rem)]">
+            {/* The frame around the banner; the title and links sit under it. */}
+            <div className="rounded-2xl border border-slate-200/90 dark:border-[#2F3336] bg-slate-100/70 dark:bg-[#16181C] p-3 sm:p-5">
+              <div className="flex aspect-video items-center justify-center overflow-hidden rounded-xl bg-white dark:bg-[#0F1114]">
+                {repo.banner ? (
+                  // Static export: next/image would ship unoptimised anyway.
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={getAssetPath(repo.banner)} alt="" loading="lazy" className="size-full object-cover" />
+                ) : (
+                  <span className="px-4 text-center text-[20px] sm:text-[24px] font-semibold tracking-[-0.04em] text-slate-900 dark:text-slate-100 break-words">
+                    {repo.name.replace(/[-_]/g, ' ')}
+                  </span>
+                )}
               </div>
             </div>
-          );
-        })}
-      </div>
+
+            <div className="mt-4 flex items-center justify-between gap-3">
+              <h3 className="min-w-0 truncate text-[15px] sm:text-[16px] font-bold tracking-tight text-slate-900 dark:text-slate-100">
+                {repo.name}
+              </h3>
+              <div className="flex shrink-0 items-center gap-2">
+                {repo.liveUrl && (
+                  <a href={repo.liveUrl} target="_blank" rel="noopener noreferrer" className={pillCls} aria-label={`${repo.name} live site`}>
+                    <SquareArrowOutUpRight size={14} strokeWidth={1.75} aria-hidden="true" /> Live
+                  </a>
+                )}
+                <a href={repo.url} target="_blank" rel="noopener noreferrer" className={pillCls} aria-label={`${repo.name} on GitHub`}>
+                  <GithubIcon size={14} aria-hidden="true" /> GitHub
+                </a>
+              </div>
+            </div>
+            <p className="mt-1.5 text-[14px] sm:text-[15px] leading-[1.6] text-slate-600 dark:text-slate-300 text-pretty">{repo.subtitle}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

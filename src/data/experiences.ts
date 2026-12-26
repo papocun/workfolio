@@ -10,8 +10,9 @@ export const EXPERIENCES: TimelineExperienceItem[] = [
     location: 'Remote',
     isCurrent: false,
     summary:
-      'Worked on a platform that helps Shopify store owners understand how their business is doing.',
+      'Turned raw Shopify orders into clear decisions: what is working, what is breaking, and what to do next.',
     narrative: [
+      'Zeitster DaaS: Built the Zeitster Decision-as-a-Service architecture, taking its KPIs from 0 to 1.',
       'Turning raw orders into useful numbers: Built a system that takes a store\'s raw data, cleans it and calculates 23 business metrics. It handles 50,000+ orders in about 14 seconds.',
       'Making it faster: Each metric used to load the same files again. Now the data is loaded once, kept in memory as 27 clean tables, and shared by every metric.',
       'Keeping data consistent: Set clear rules for what each table should look like, so every store\'s data follows the same format.',
@@ -20,20 +21,5 @@ export const EXPERIENCES: TimelineExperienceItem[] = [
       'Working with the business team: Helped turn what store owners need into clear scoring rules, including what to do when some data is missing.',
     ],
     technologies: ['AWS S3', 'Parquet', 'Medallion Architecture', 'ELT'],
-  },
-  {
-    id: 'thinking-academy',
-    company: 'The Thinking Academy',
-    role: 'Analytics Intern',
-    period: 'Feb 2026 – May 2026',
-    isCurrent: false,
-    summary:
-      'Took reporting work that people did by hand and made it run on its own.',
-    narrative: [
-      'Less manual work: Automated reports that had to be made again and again, which cut the manual effort by over 40%.',
-      'Dashboards people can read: Built 6+ Power BI dashboards, so the team could see the numbers in one place.',
-      'Cleaner data: Set up automatic steps that clean the data, put it in the right format and check it for mistakes before it reaches a report.',
-    ],
-    technologies: ['Python', 'SQL', 'AWS', 'Power BI'],
   },
 ];

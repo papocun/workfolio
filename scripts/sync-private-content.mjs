@@ -14,6 +14,12 @@ for (const [name, body] of Object.entries(stubs)) {
   if (!fs.existsSync(`${dir}/${name}`)) fs.writeFileSync(`${dir}/${name}`, body);
 }
 
+// The resume (PDF and its preview image) is served from /files/.
+fs.rmSync('public/files', { recursive: true, force: true });
+if (fs.existsSync(`${dir}/resume`)) {
+  fs.cpSync(`${dir}/resume`, 'public/files', { recursive: true });
+}
+
 fs.rmSync('public/images/private', { recursive: true, force: true });
 if (fs.existsSync(`${dir}/images`)) {
   fs.cpSync(`${dir}/images`, 'public/images/private', { recursive: true });

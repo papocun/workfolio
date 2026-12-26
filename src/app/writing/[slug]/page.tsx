@@ -8,6 +8,7 @@ import { readingMinutes } from '@/lib/writingServer';
 import { portfolioData } from '@/data/portfolioData';
 import { SITE_URL } from '@/data/site';
 import { getAssetPath } from '@/lib/assetPath';
+import Upvote from '@/components/writing/Upvote';
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -125,6 +126,8 @@ export default async function PostPage({ params }: Params) {
             <Body />
           </div>
         </article>
+
+        <Upvote slug={post.slug} />
 
         {(newer || older) && (
           <nav

@@ -1,0 +1,14 @@
+{
+  "name": "workfolio-upvotes",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:init": "wrangler d1 execute workfolio-upvotes --remote --file=schema.sql",
+    "test": "node --test test/worker.test.ts"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}

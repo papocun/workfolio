@@ -4,6 +4,7 @@ import ChessPreviewThumb from '@/components/ChessPreviewThumb';
 import ExperienceList from '@/components/about/ExperienceList';
 import { ABOUT_EXPERIENCES } from '@/data/about';
 import { SITE_URL } from '@/data/site';
+import PageHeading from '@/components/PageHeading';
 import { proseColumns, proseMeasure, sectionHeading, sectionRule } from '@/components/layout';
 
 const DESCRIPTION =
@@ -26,9 +27,9 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <main className="site-shell pt-10 sm:pt-16 pb-12 sm:pb-16">
-      <h1 className="text-[32px] min-[360px]:text-[38px] sm:text-[56px] font-semibold text-slate-900 dark:text-slate-100 leading-[1.08] tracking-[-0.06em] mb-6 sm:mb-8">
+      <PageHeading className="text-[32px] min-[360px]:text-[38px] sm:text-[56px] font-semibold text-slate-900 dark:text-slate-100 leading-[1.08] tracking-[-0.06em] mb-6 sm:mb-8">
         <span className="text-slate-400 dark:text-slate-500">$</span>whoami?
-      </h1>
+      </PageHeading>
 
       <div className={`${proseColumns} text-[16px] sm:text-[18px] leading-[1.7] text-slate-600 dark:text-slate-300 text-pretty`}>
         <p className={`${proseMeasure} xl:col-span-2`}>

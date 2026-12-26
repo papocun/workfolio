@@ -2,9 +2,10 @@ import type { Metadata } from 'next';
 import PostList from '@/components/writing/PostList';
 import { getPosts } from '@/data/writing';
 import { SITE_URL } from '@/data/site';
+import PageHeading from '@/components/PageHeading';
 import { proseMeasure, sectionRule } from '@/components/layout';
 
-const DESCRIPTION = 'Notes on what I learn: data engineering, SQL, Python and the tools I use every day.';
+const DESCRIPTION = 'Exploring data engineering, AI systems, and the principles behind building reliable software.';
 
 export const metadata: Metadata = {
   title: 'Writing',
@@ -24,11 +25,11 @@ export default function WritingPage() {
 
   return (
     <main className="site-shell pt-10 sm:pt-16 pb-12 sm:pb-16">
-      <h1 className="text-[32px] sm:text-[48px] font-semibold text-slate-900 dark:text-slate-100 leading-[1.08] tracking-[-0.05em] mb-4 lowercase">
+      <PageHeading className="text-[32px] sm:text-[48px] font-semibold text-slate-900 dark:text-slate-100 leading-[1.08] tracking-[-0.05em] mb-4 lowercase">
         writing
-      </h1>
-      <p className={`${proseMeasure} text-[16px] sm:text-[18px] leading-[1.65] text-slate-600 dark:text-slate-300 text-pretty lowercase`}>
-        notes on what i learn: data engineering, sql, python and the tools i use every day.
+      </PageHeading>
+      <p className={`${proseMeasure} text-[16px] sm:text-[18px] leading-[1.65] text-slate-600 dark:text-slate-300 text-pretty`}>
+        {DESCRIPTION}
       </p>
 
       <hr className={sectionRule} />

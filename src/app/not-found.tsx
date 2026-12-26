@@ -1,91 +1,33 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { ArrowLeft } from '@phosphor-icons/react/dist/ssr';
 
 export const metadata: Metadata = {
   title: '404 — Page Not Found | Divyanshu Tiwari',
-  description: 'The requested page could not be found. Explore available sections of Divyanshu Tiwari\'s portfolio.',
+  description: 'The requested page could not be found.',
   robots: {
     index: false,
     follow: true,
   },
 };
 
-const RECOVERY_LINKS = [
-  {
-    title: 'Homepage',
-    href: '/',
-    description: 'Introduction, bio, core focus, and contact information.',
-  },
-  {
-    title: 'Sitemap (XML)',
-    href: '/sitemap.xml',
-    description: 'Complete XML sitemap listing all canonical public pages.',
-  },
-  {
-    title: 'LLMs Reference (llms.txt)',
-    href: '/llms.txt',
-    description: 'Structured, machine-readable summary for AI agents and LLMs.',
-  },
-];
-
 export default function NotFound() {
   return (
-    <main className="site-shell pt-10 sm:pt-16 pb-12 sm:pb-16">
-      <div className="max-w-[640px]">
-        {/* 404 Badge */}
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950/40 border border-amber-200/70 dark:border-amber-800/60 text-[12.5px] font-mono text-amber-700 dark:text-amber-300 mb-4">
-          <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-          <span>HTTP 404 · Page Not Found</span>
-        </div>
-
-        {/* Heading */}
-        <h1 className="text-[28px] sm:text-[36px] font-bold text-slate-900 dark:text-slate-100 tracking-tight leading-tight mb-3 text-balance">
-          This page could not be found.
-        </h1>
-
-        <p className="text-[15px] sm:text-[16px] text-slate-600 dark:text-slate-300 leading-relaxed mb-8 text-pretty">
-          The URL does not exist or has moved. Try one of these links.
-        </p>
-
-        {/* Navigation & Recovery Links Section */}
-        <section aria-label="Available Pages & Recovery Links">
-          <h2 className="font-mono text-[12px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3 select-none">
-            Available Pages &amp; Resources
-          </h2>
-
-          <div className="space-y-2.5">
-            {RECOVERY_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="group block rounded-xl border border-slate-200/90 dark:border-[#2F3336] bg-white dark:bg-[#16181C] p-3.5 sm:p-4 shadow-xs hover:border-slate-400 dark:hover:border-slate-600 active:scale-[0.96] transition-[border-color,background-color,transform] duration-150"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-semibold text-[15px] text-slate-900 dark:text-slate-100 group-hover:text-[#1D9BF0] transition-colors">
-                    {link.title} <span className="font-mono text-[13px] text-slate-400 font-normal">({link.href})</span>
-                  </span>
-                  <span className="text-slate-400 group-hover:text-slate-900 dark:group-hover:text-slate-100 group-hover:translate-x-0.5 transition-[transform,color] duration-150 inline-flex items-center">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="14"
-                      height="14"
-                      fill="currentColor"
-                      viewBox="0 0 256 256"
-                      className="translate-y-[0.5px]"
-                      aria-hidden="true"
-                    >
-                      <path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z" />
-                    </svg>
-                  </span>
-                </div>
-                <p className="text-[14px] text-slate-500 dark:text-slate-400 mt-1 leading-normal">
-                  {link.description}
-                </p>
-              </Link>
-            ))}
-          </div>
-        </section>
-      </div>
+    <main className="site-shell flex min-h-[70vh] flex-col items-center justify-center py-16 text-center">
+      <p className="font-mono text-[13px] tracking-[0.2em] text-slate-500 dark:text-[#71767B]">404</p>
+      <h1 className="mt-4 text-[30px] sm:text-[42px] font-semibold text-slate-900 dark:text-slate-100 leading-[1.12] tracking-[-0.045em] text-balance lowercase">
+        page not found
+      </h1>
+      <p className="mt-3 text-[16px] leading-[1.65] text-slate-600 dark:text-slate-300 text-pretty">
+        This page doesn&apos;t exist or has moved.
+      </p>
+      <Link
+        href="/"
+        className="group mt-6 inline-flex min-h-11 items-center gap-1.5 px-3 text-[14px] text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
+      >
+        <ArrowLeft size={14} aria-hidden="true" className="transition-transform duration-150 group-hover:-translate-x-0.5 motion-reduce:transition-none" />
+        home
+      </Link>
     </main>
   );
 }

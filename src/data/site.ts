@@ -15,5 +15,5 @@ export const SITE_DESCRIPTION =
 export const INTRO_TEXT =
   "i'm a data engineer based in india, interested in how data moves, how systems scale, and what happens when things break. this is my little corner of the internet, where i build things, experiment with ideas and document what i learn. away from the terminal, you'll probably find me playing chess, reading books or dreaming about the mountains.";
 
-/** While true, the resume button and /resume show a lock and never link to the file. */
+/** While true, the resume button and /resume never link to or redirect to the file. */
 export const RESUME_LOCKED: boolean = true;

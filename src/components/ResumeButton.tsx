@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import { Lock } from '@phosphor-icons/react';
 import { RESUME_LOCKED } from '@/data/site';
 
 interface ResumeButtonProps {
@@ -13,22 +12,9 @@ export default function ResumeButton({
   href,
   className = '',
 }: ResumeButtonProps) {
-  if (RESUME_LOCKED) {
-    return (
-      <span
-        title="Resume is locked for now"
-        aria-label="Resume, locked for now"
-        className={`inline-flex h-8 items-center justify-center gap-1.5 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#16181C] px-3.5 text-[12.5px] font-medium text-slate-400 dark:text-slate-500 shadow-2xs select-none cursor-not-allowed ${className}`}
-      >
-        resume
-        <Lock size={12} weight="bold" aria-hidden="true" />
-      </span>
-    );
-  }
-
   return (
     <a
-      href={href}
+      href={RESUME_LOCKED ? undefined : href}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Resume"

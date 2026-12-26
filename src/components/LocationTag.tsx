@@ -2,16 +2,8 @@
 
 import React from 'react';
 import WavingFlag from '@/components/WavingFlag';
-import {
-  MapPin,
-  GithubLogo,
-  LinkedinLogo,
-  XLogo,
-  SpeakerHigh,
-  SpeakerSlash,
-  Sun,
-  Moon,
-} from '@phosphor-icons/react';
+import { MapPin, Volume, VolumeOff, Sun, Moon } from '@keyline-icons/react';
+import { GithubIcon, LinkedinIcon, XIcon } from '@/components/BrandIcons';
 import { portfolioData } from '@/data/portfolioData';
 import { trackGithubClicked, trackContactClicked } from '@/lib/posthog';
 import { useTheme } from '@/components/ThemeProvider';
@@ -80,7 +72,7 @@ export default function LocationTag({
             >
               <MapPin
                 size={16}
-                weight="bold"
+                strokeWidth={2.25}
                 className="text-slate-400 dark:text-slate-400 shrink-0"
                 aria-hidden="true"
               />
@@ -132,7 +124,7 @@ export default function LocationTag({
               aria-label="GitHub"
               className="text-slate-400 dark:text-slate-400 hover:text-slate-900 dark:hover:text-[#E7E9EA] transition-colors duration-150 inline-flex items-center justify-center p-1.5 -m-1 rounded focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1D9BF0] select-none"
             >
-              <GithubLogo size={16} weight="regular" className="shrink-0" />
+              <GithubIcon size={16} className="shrink-0" />
             </a>
           </IconTooltip>
 
@@ -154,7 +146,7 @@ export default function LocationTag({
               aria-label="LinkedIn"
               className="text-slate-400 dark:text-slate-400 hover:text-[#0A66C2] dark:hover:text-[#0A66C2] transition-colors duration-150 inline-flex items-center justify-center p-1.5 -m-1 rounded focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1D9BF0] select-none"
             >
-              <LinkedinLogo size={16} weight="regular" className="shrink-0" />
+              <LinkedinIcon size={16} className="shrink-0" />
             </a>
           </IconTooltip>
 
@@ -176,7 +168,7 @@ export default function LocationTag({
               aria-label="X"
               className="text-slate-400 dark:text-slate-400 hover:text-slate-900 dark:hover:text-[#E7E9EA] transition-colors duration-150 inline-flex items-center justify-center p-1.5 -m-1 rounded focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1D9BF0] select-none"
             >
-              <XLogo size={16} weight="regular" className="shrink-0" />
+              <XIcon size={16} className="shrink-0" />
             </a>
           </IconTooltip>
         </div>
@@ -224,9 +216,9 @@ export default function LocationTag({
                 className="inline-flex items-center justify-center shrink-0"
               >
                 {isSoundOn ? (
-                  <SpeakerHigh size={16} weight="regular" className="shrink-0" />
+                  <Volume size={16} strokeWidth={1.75} className="shrink-0" />
                 ) : (
-                  <SpeakerSlash size={16} weight="regular" className="shrink-0" />
+                  <VolumeOff size={16} strokeWidth={1.75} className="shrink-0" />
                 )}
               </motion.span>
             </AnimatePresence>
@@ -265,9 +257,9 @@ export default function LocationTag({
                 className="inline-flex items-center justify-center shrink-0"
               >
                 {isDark ? (
-                  <Sun size={16} weight="regular" className="shrink-0" />
+                  <Sun size={16} strokeWidth={1.75} className="shrink-0" />
                 ) : (
-                  <Moon size={16} weight="regular" className="shrink-0" />
+                  <Moon size={16} strokeWidth={1.75} className="shrink-0" />
                 )}
               </motion.span>
             </AnimatePresence>

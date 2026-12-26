@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { ArrowLeft } from '@phosphor-icons/react/dist/ssr';
+import { ArrowLeft } from '@keyline-icons/react';
 
 export const metadata: Metadata = {
   title: '404 — Page Not Found | Divyanshu Tiwari',
@@ -25,7 +25,7 @@ export default function NotFound() {
         href="/"
         className="group mt-6 inline-flex min-h-11 items-center gap-1.5 px-3 text-[14px] text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
       >
-        <ArrowLeft size={14} aria-hidden="true" className="transition-transform duration-150 group-hover:-translate-x-0.5 motion-reduce:transition-none" />
+        <ArrowLeft size={14} strokeWidth={1.75} aria-hidden="true" className="transition-transform duration-150 group-hover:-translate-x-0.5 motion-reduce:transition-none" />
         home
       </Link>
     </main>

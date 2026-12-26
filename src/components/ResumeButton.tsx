@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { ArrowRight } from '@keyline-icons/react';
 import { RESUME_LOCKED } from '@/data/site';
 
 interface ResumeButtonProps {
@@ -23,17 +24,7 @@ export default function ResumeButton({
       {/* Default Layer (Leaves on hover: ease-in) */}
       <span className="inline-flex items-center gap-1.5 transition-all duration-200 ease-in group-hover:-translate-y-8 group-hover:opacity-0">
         <span>resume</span>
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="12"
-          height="12"
-          fill="currentColor"
-          viewBox="0 0 256 256"
-          className="translate-y-[0.5px]"
-          aria-hidden="true"
-        >
-          <path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z" />
-        </svg>
+        <ArrowRight size={12} strokeWidth={2.25} className="translate-y-[0.5px]" aria-hidden="true" />
       </span>
 
       {/* Hover Slide-up Layer (Enters from bottom: ease-out) */}
@@ -42,16 +33,7 @@ export default function ResumeButton({
         aria-hidden="true"
       >
         <span>resume</span>
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="12"
-          height="12"
-          fill="currentColor"
-          viewBox="0 0 256 256"
-          className="translate-y-[0.5px] group-hover:translate-x-0.5 transition-transform duration-200 ease-out"
-        >
-          <path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z" />
-        </svg>
+        <ArrowRight size={12} strokeWidth={2.25} className="translate-y-[0.5px] group-hover:translate-x-0.5 transition-transform duration-200 ease-out" aria-hidden="true" />
       </div>
     </a>
   );

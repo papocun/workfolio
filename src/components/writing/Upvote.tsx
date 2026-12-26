@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { ArrowFatUp, Eye } from '@phosphor-icons/react';
+import { ArrowBigUp, Eye } from '@keyline-icons/react';
+import { ArrowBigUp as ArrowBigUpFill } from '@keyline-icons/react/fill';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/animate-ui/components/animate/tooltip';
 
@@ -147,7 +148,7 @@ export default function Upvote({ slug }: { slug: string }) {
                   animate={burst > 0 && votes.voted && !still ? { y: [0, -7, 0], scale: [1, 1.35, 1] } : undefined}
                   transition={{ duration: 0.5, ease: 'easeOut' }}
                 >
-                  <ArrowFatUp size={20} weight={votes.voted ? 'fill' : 'regular'} aria-hidden="true" />
+                  {votes.voted ? <ArrowBigUpFill size={20} aria-hidden="true" /> : <ArrowBigUp size={20} strokeWidth={1.75} aria-hidden="true" />}
                 </motion.span>
               </span>
               <span>Upvote</span>
@@ -175,7 +176,7 @@ export default function Upvote({ slug }: { slug: string }) {
         <Tooltip side="top">
           <TooltipTrigger asChild>
             <span className={`${item} ${idle} cursor-default`} tabIndex={0} role="img" aria-label={readTip}>
-              <Eye size={17} weight="bold" className="text-[#1D9BF0]" aria-hidden="true" />
+              <Eye size={17} strokeWidth={2.25} className="text-[#1D9BF0]" aria-hidden="true" />
               {compact.format(votes.reads)}
             </span>
           </TooltipTrigger>

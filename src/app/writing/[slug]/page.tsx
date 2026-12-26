@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft } from '@phosphor-icons/react/dist/ssr';
+import { ArrowLeft } from '@keyline-icons/react';
 import { formatPostDate, getPost, getPosts } from '@/data/writing';
 import { POST_LOADERS } from '@/content/writing';
 import { readingMinutes } from '@/lib/writingServer';
@@ -84,7 +84,7 @@ export default async function PostPage({ params }: Params) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
         <Link href="/writing/" className={navLinkCls}>
-          <ArrowLeft size={14} aria-hidden="true" className="transition-transform duration-150 group-hover:-translate-x-0.5" />
+          <ArrowLeft size={14} strokeWidth={1.75} aria-hidden="true" className="transition-transform duration-150 group-hover:-translate-x-0.5" />
           writing
         </Link>
 

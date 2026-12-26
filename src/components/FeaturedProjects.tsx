@@ -2,7 +2,8 @@
 
 import { SkillChip } from '@/components/SkillsSection';
 import { useState } from 'react';
-import { ArrowSquareOut, CaretDown, GithubLogo } from '@phosphor-icons/react';
+import { SquareArrowOutUpRight, ChevronDown } from '@keyline-icons/react';
+import { GithubIcon } from '@/components/BrandIcons';
 
 import { listRow, sectionHeading } from '@/components/layout';
 import { FEATURED_REPOS } from '@/data/featuredProjects';
@@ -39,9 +40,9 @@ export default function FeaturedProjects() {
                   {repo.name}
                 </span>
                 <span className="flex shrink-0 items-center gap-2.5 text-[12px] sm:text-[12.5px] font-mono text-slate-500 dark:text-[#71767B]">
-                  <CaretDown
+                  <ChevronDown
                     size={16}
-                    weight="regular"
+                    strokeWidth={1.75}
                     aria-hidden="true"
                     className={`transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
                   />
@@ -73,11 +74,11 @@ export default function FeaturedProjects() {
                       <div className="flex shrink-0 items-center gap-4">
                         {repo.liveUrl && (
                           <a href={repo.liveUrl} target="_blank" rel="noopener noreferrer" className={linkCls}>
-                            <ArrowSquareOut size={16} weight="regular" aria-hidden="true" /> Live
+                            <SquareArrowOutUpRight size={16} strokeWidth={1.75} aria-hidden="true" /> Live
                           </a>
                         )}
                         <a href={repo.url} target="_blank" rel="noopener noreferrer" className={linkCls}>
-                          <GithubLogo size={16} weight="regular" aria-hidden="true" /> Source
+                          <GithubIcon size={16} aria-hidden="true" /> Source
                         </a>
                       </div>
                     </div>

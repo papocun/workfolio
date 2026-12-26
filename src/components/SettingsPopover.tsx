@@ -2,32 +2,13 @@
 
 import React from 'react';
 import Link from 'next/link';
-import {
-  X,
-  LinkedinLogo,
-  House,
-  Moon,
-  SpeakerHigh,
-  ArrowUpRight,
-} from '@phosphor-icons/react';
+import { X, House, Moon, Volume, ArrowUpRight } from '@keyline-icons/react';
+import { LinkedinIcon, XIcon } from '@/components/BrandIcons';
 import { usePopover } from '@/components/animate-ui/components/headless/popover';
 import { useTheme } from '@/components/ThemeProvider';
 import { useSound } from '@/components/SoundProvider';
 import { portfolioData } from '@/data/portfolioData';
 import { trackContactClicked } from '@/lib/posthog';
-
-function XLogoIcon({ className = 'w-3.5 h-3.5' }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      fill="currentColor"
-      className={className}
-    >
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-    </svg>
-  );
-}
 
 interface ToggleSwitchProps {
   checked: boolean;
@@ -125,14 +106,14 @@ export function SettingsContent() {
       channel: 'twitter',
       label: 'Twitter/X',
       href: portfolioData.socials.twitter,
-      icon: <XLogoIcon className="w-3.5 h-3.5" />,
+      icon: <XIcon size={14} />,
       hover: 'group-hover:text-[#1D9BF0]',
     },
     {
       channel: 'linkedin',
       label: 'LinkedIn',
       href: portfolioData.socials.linkedin,
-      icon: <LinkedinLogo size={15} weight="regular" />,
+      icon: <LinkedinIcon size={15} />,
       hover: 'group-hover:text-[#0A66C2]',
     },
   ] as const;
@@ -150,7 +131,7 @@ export function SettingsContent() {
           aria-label="Close settings"
           className="p-1 rounded-md text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#1E2732] active:scale-[0.96] transition-[transform,colors] duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1D9BF0] cursor-pointer"
         >
-          <X size={13} weight="bold" aria-hidden="true" />
+          <X size={13} strokeWidth={2.25} aria-hidden="true" />
         </button>
       </div>
 
@@ -158,7 +139,7 @@ export function SettingsContent() {
       <section aria-label="Preferences">
         <SectionLabel>Preferences</SectionLabel>
         <PreferenceRow
-          icon={<Moon size={15} weight="regular" />}
+          icon={<Moon size={15} strokeWidth={1.75} />}
           label="Dark mode"
           checked={isDark}
           onToggle={toggleTheme}
@@ -166,7 +147,7 @@ export function SettingsContent() {
           disabled={isTransitioning}
         />
         <PreferenceRow
-          icon={<SpeakerHigh size={15} weight="regular" />}
+          icon={<Volume size={15} strokeWidth={1.75} />}
           label="Sound"
           checked={isSoundOn}
           onToggle={toggleSound}
@@ -189,7 +170,7 @@ export function SettingsContent() {
               className={LINK_ROW_CLASS}
             >
               <span className={`${LINK_ICON_CLASS} group-hover:text-[#1D9BF0]`} aria-hidden="true">
-                <House size={15} weight="regular" />
+                <House size={15} strokeWidth={1.75} />
               </span>
               <span className="flex-1 text-[13px] font-medium truncate">Homepage</span>
             </Link>
@@ -213,7 +194,7 @@ export function SettingsContent() {
                 <span className="flex-1 text-[13px] font-medium truncate">{label}</span>
                 <ArrowUpRight
                   size={12}
-                  weight="bold"
+                  strokeWidth={2.25}
                   aria-hidden="true"
                   className="shrink-0 text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300 transition-colors"
                 />

@@ -4,7 +4,7 @@ import type React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, useScroll, useSpring, useReducedMotion } from 'framer-motion';
-import { Moon, Sun, SpeakerHigh, SpeakerSlash } from '@phosphor-icons/react';
+import { Moon, Sun, Volume, VolumeOff } from '@keyline-icons/react';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/base-ui/avatar';
 import { useTheme } from '@/components/ThemeProvider';
 import { useSound } from '@/components/SoundProvider';
@@ -205,7 +205,7 @@ export default function SideRail() {
         aria-label="Toggle theme"
         className={iconBtnCls}
       >
-        {isDark ? <Sun size={16} weight="regular" /> : <Moon size={16} weight="regular" />}
+        {isDark ? <Sun size={16} strokeWidth={1.75} /> : <Moon size={16} strokeWidth={1.75} />}
       </button>
       <button
         type="button"
@@ -218,7 +218,7 @@ export default function SideRail() {
             : iconBtnIdle
         }`}
       >
-        {isSoundOn ? <SpeakerHigh size={16} weight="regular" /> : <SpeakerSlash size={16} weight="regular" />}
+        {isSoundOn ? <Volume size={16} strokeWidth={1.75} /> : <VolumeOff size={16} strokeWidth={1.75} />}
       </button>
     </nav>
   );

@@ -1,6 +1,6 @@
 import type React from 'react';
 import Link from 'next/link';
-import { ArrowLeft } from '@phosphor-icons/react/dist/ssr';
+import { ArrowLeft } from '@keyline-icons/react';
 
 /** A page title with a quiet way back to the homepage at the right edge of the column. */
 export default function PageHeading({ className, children }: { className: string; children: React.ReactNode }) {
@@ -11,7 +11,7 @@ export default function PageHeading({ className, children }: { className: string
         href="/"
         className="group inline-flex shrink-0 items-center gap-1.5 py-2 text-[13.5px] font-normal tracking-normal text-slate-400 dark:text-[#71767B] hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
       >
-        <ArrowLeft size={14} aria-hidden="true" className="transition-transform duration-150 group-hover:-translate-x-0.5" />
+        <ArrowLeft size={14} strokeWidth={1.75} aria-hidden="true" className="transition-transform duration-150 group-hover:-translate-x-0.5" />
         home
       </Link>
     </div>

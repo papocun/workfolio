@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { Eye } from '@phosphor-icons/react';
+import { Eye } from '@keyline-icons/react';
 import { subscribeToViews } from '@/lib/viewsClient';
 
 import {
@@ -26,7 +26,7 @@ export default function ViewCounter({ showTooltip = false }: ViewCounterProps) {
   const eyeIcon = (
     <Eye
       size={15}
-      weight="bold"
+      strokeWidth={2.25}
       className="text-[#1D9BF0] shrink-0"
       aria-hidden="true"
     />

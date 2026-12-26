@@ -3,7 +3,7 @@
 import { SkillChip } from '@/components/SkillsSection';
 import React, { useState } from 'react';
 import { listRow } from '@/components/layout';
-import { CaretDown, ArrowRight } from '@phosphor-icons/react';
+import { ChevronDown, ArrowRight } from '@keyline-icons/react';
 
 export interface TimelineExperienceItem {
   id: string;
@@ -60,9 +60,9 @@ export default function ExperienceTimeline({
                   </span>
                   <span className="flex shrink-0 items-center gap-2.5 text-[12px] sm:text-[12.5px] font-mono text-slate-500 dark:text-[#71767B]">
                     <span className="hidden min-[420px]:inline tabular-nums">{exp.period}</span>
-                    <CaretDown
+                    <ChevronDown
                       size={16}
-                      weight="regular"
+                      strokeWidth={1.75}
                       aria-hidden="true"
                       className={`transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`}
                     />
@@ -92,7 +92,7 @@ export default function ExperienceTimeline({
                       >
                         <ArrowRight
                           size={14}
-                          weight="regular"
+                          strokeWidth={1.75}
                           className="text-[#1D9BF0] shrink-0 mt-1"
                           aria-hidden="true"
                         />

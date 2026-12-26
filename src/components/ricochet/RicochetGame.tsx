@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Info } from '@phosphor-icons/react';
+import { Info } from '@keyline-icons/react';
 import { Popover, PopoverButton, PopoverPanel } from '@/components/animate-ui/components/headless/popover';
 import { rankedEnabled } from '@/lib/ricochet/api';
 import { GAME_MS, PREVIEW_MS, TIERS } from '@/lib/ricochet/config';
@@ -129,7 +129,7 @@ export default function RicochetGame() {
             aria-label="How to play"
             className={`inline-flex size-7 items-center justify-center rounded-full! cursor-pointer hover:text-(--c-accent) ${focusRing} ${muted}`}
           >
-            <Info size={15} aria-hidden="true" />
+            <Info size={15} strokeWidth={1.75} aria-hidden="true" />
           </PopoverButton>
           <PopoverPanel
             anchor={{ to: 'bottom-start', gap: 6 }}

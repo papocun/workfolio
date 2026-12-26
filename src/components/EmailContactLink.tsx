@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { trackEmailClicked, trackContactClicked } from '@/lib/posthog';
 import { useSound } from '@/components/SoundProvider';
-import { Copy, Check } from '@phosphor-icons/react';
+import { Copy, Check } from '@keyline-icons/react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 
 interface EmailContactLinkProps {
@@ -74,7 +74,7 @@ export default function EmailContactLink({ email, className = '' }: EmailContact
               transition={{ duration: shouldReduceMotion ? 0 : 0.14, ease: [0.16, 1, 0.3, 1] }}
               className="text-emerald-600 dark:text-emerald-400"
             >
-              <Check size={14} weight="bold" />
+              <Check size={14} strokeWidth={2.25} />
             </motion.span>
           ) : (
             <motion.span
@@ -84,7 +84,7 @@ export default function EmailContactLink({ email, className = '' }: EmailContact
               exit={shouldReduceMotion ? { opacity: 0 } : { scale: 0.85, opacity: 0 }}
               transition={{ duration: shouldReduceMotion ? 0 : 0.14, ease: [0.16, 1, 0.3, 1] }}
             >
-              <Copy size={14} weight="regular" />
+              <Copy size={14} strokeWidth={1.75} />
             </motion.span>
           )}
         </AnimatePresence>

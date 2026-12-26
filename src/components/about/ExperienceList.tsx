@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { listRow } from '@/components/layout';
-import { CaretDown, ArrowRight } from '@phosphor-icons/react';
+import { ChevronDown, ArrowRight } from '@keyline-icons/react';
 import type { TimelineExperienceItem } from '@/components/ExperienceTimeline';
 import { SkillChip } from '@/components/SkillsSection';
 
@@ -34,9 +34,9 @@ export default function ExperienceList({ experiences }: { experiences: TimelineE
                 {/* On phones the date wraps under the role and the chevron sits at the far right. */}
                 <span className="flex shrink-0 items-center justify-between gap-3 text-[12px] sm:text-[12.5px] font-mono tabular-nums text-slate-500 dark:text-[#71767B]">
                   {exp.period}
-                  <CaretDown
+                  <ChevronDown
                     size={16}
-                    weight="regular"
+                    strokeWidth={1.75}
                     aria-hidden="true"
                     className={`shrink-0 transition-transform duration-200 motion-reduce:transition-none ${isOpen ? 'rotate-180' : ''}`}
                   />
@@ -62,7 +62,7 @@ export default function ExperienceList({ experiences }: { experiences: TimelineE
                       key={d}
                       className="flex items-start gap-2.5 text-[14px] sm:text-[15px] leading-[1.65] text-slate-600 dark:text-slate-300"
                     >
-                      <ArrowRight size={14} weight="regular" aria-hidden="true" className="text-[#1D9BF0] shrink-0 mt-1" />
+                      <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" className="text-[#1D9BF0] shrink-0 mt-1" />
                       <span className="text-pretty">{d}</span>
                     </li>
                   ))}

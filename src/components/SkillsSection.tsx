@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Database, RefreshCw, Workflow, Network, ShieldCheck, Columns3, Layers, Terminal, Brain, ChartNetwork } from '@keyline-icons/react';
+import { Database, DatabaseZap, Lambda, RefreshCw, Workflow, Network, ShieldCheck, Columns3, Layers, Terminal, Brain, ChartNetwork } from '@keyline-icons/react';
 import { SKILL_GROUPS } from '@/data/skills';
 import { sectionHeading } from '@/components/layout';
 
@@ -270,6 +270,8 @@ const SKILL_ICONS: Record<string, React.ReactNode> = {
   Snowflake: <SnowflakeLogo />,
   'Amazon Redshift': <RedshiftLogo />,
   'Amazon S3': <S3Logo />,
+  'Amazon DynamoDB': <DatabaseZap size={14} className="shrink-0 text-[#527FFF]" aria-hidden="true" />,
+  'AWS Lambda': <Lambda size={14} className="shrink-0 text-[#E6801A]" aria-hidden="true" />,
   'AWS Glue': <GlueLogo />,
   'Apache Airflow': <AirflowLogo />,
   Dagster: <DagsterLogo />,

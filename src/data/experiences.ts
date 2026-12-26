@@ -20,6 +20,6 @@ export const EXPERIENCES: TimelineExperienceItem[] = [
       'Checking the numbers: Wrote tests that catch wrong data and make sure a new change doesn\'t break a metric that already worked. They run both on my machine and in the cloud.',
       'Working with the business team: Helped turn what store owners need into clear scoring rules, including what to do when some data is missing.',
     ],
-    technologies: ['AWS S3', 'Parquet', 'Medallion Architecture', 'ELT'],
+    technologies: ['AWS S3', 'AWS Lambda', 'Amazon DynamoDB', 'Parquet', 'Medallion Architecture', 'ELT'],
   },
 ];

@@ -48,16 +48,16 @@ export default function ResumePage() {
 
         <section
           aria-label="Resume preview"
-          className="h-[70vh] min-h-[420px] lg:h-[calc(100vh-12rem)] overflow-y-auto rounded-2xl border border-slate-200/90 dark:border-[#2F3336] bg-white dark:bg-[#16181C] shadow-2xs"
+          className="self-start max-h-[max(70vh,420px)] lg:max-h-[calc(100vh-12rem)] overflow-y-auto rounded-2xl border border-slate-200/90 dark:border-[#2F3336] bg-white dark:bg-[#16181C] shadow-2xs"
         >
           {RESUME_LOCKED ? (
-            <div className="flex h-full flex-col items-center justify-center gap-3 text-slate-400 dark:text-[#71767B]">
+            <div className="flex h-[420px] flex-col items-center justify-center gap-3 text-slate-400 dark:text-[#71767B]">
               <Lock size={24} strokeWidth={1.75} aria-hidden="true" />
               <p className="text-[14px]">Preview unavailable</p>
             </div>
           ) : (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={previewUrl} alt="Resume of Divyanshu Tiwari" className="w-full h-auto bg-white" />
+            <img src={previewUrl} alt="Resume of Divyanshu Tiwari" className="block w-full h-auto bg-white" />
           )}
         </section>
       </div>

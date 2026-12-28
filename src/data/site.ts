@@ -9,7 +9,7 @@ export const JOB_TITLE = 'Data Engineer';
 
 /** Meta, Open Graph and Twitter description. */
 export const SITE_DESCRIPTION =
-  'Divyanshu Tiwari is a data engineer building data pipelines, cloud infrastructure and AI-powered systems.';
+  'Divyanshu Tiwari is a data engineer building ETL/ELT data pipelines, cloud infrastructure and AI-powered systems.';
 
 /** The homepage introduction, as plain text (the page renders it with a link on "chess"). */
 export const INTRO_TEXT =

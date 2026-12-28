@@ -8,7 +8,7 @@ import PageHeading from '@/components/PageHeading';
 import { sectionHeading, sectionRule } from '@/components/layout';
 
 const DESCRIPTION =
-  'About Divyanshu Tiwari: a data engineer building reliable data pipelines, cloud infrastructure and AI-powered systems.';
+  'About Divyanshu Tiwari: a data engineer building reliable ETL/ELT data pipelines, cloud infrastructure and AI-powered systems.';
 
 export const metadata: Metadata = {
   title: 'About',

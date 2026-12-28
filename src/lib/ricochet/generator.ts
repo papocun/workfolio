@@ -145,7 +145,14 @@ export function puzzle(seed: number, index: number, tier: Tier, earlier: readonl
   return serpentine(tier.size);
 }
 
-/** A seed whose opening board is unlike the demo and the openings of the latest runs. */
+/** The board on screen before a run, which every run then opens with. One object, so the screen does not redraw it. */
+export const OPENING = puzzle(DEMO_SEED, 0, TIERS[0]);
+
+/** The board a run shows at `index`. The browser and the Worker's replay must both deal through this. */
+export const deal = (seed: number, index: number, tier: Tier, earlier: readonly Puzzle[]): Puzzle =>
+  index === 0 ? OPENING : puzzle(seed, index, tier, earlier);
+
+/** A seed unlike those of the latest runs. */
 export function freshSeed(
   recent: readonly number[],
   draw: () => number = () => crypto.getRandomValues(new Uint32Array(1))[0],

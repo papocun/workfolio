@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { test } from 'node:test';
 import { feedbackMs, GAME_MS, PREVIEW_MS, RULESET_VERSION, TIERS, tierFor } from '../../../src/lib/ricochet/config.ts';
-import { puzzle } from '../../../src/lib/ricochet/generator.ts';
+import { deal } from '../../../src/lib/ricochet/generator.ts';
 import { cleanName, handle, type Env } from '../src/index.ts';
 
 const ORIGIN = 'https://datafolio.me';
@@ -69,9 +69,9 @@ async function guest(env: Env): Promise<Required<Who>> {
 function answers(seed: number, right: boolean[], think = 400) {
   let shown = 0;
   let solved = 0;
-  const dealt: ReturnType<typeof puzzle>[] = [];
+  const dealt: ReturnType<typeof deal>[] = [];
   return right.map((good, index) => {
-    const p = puzzle(seed, index, TIERS[tierFor(solved)], dealt);
+    const p = deal(seed, index, TIERS[tierFor(solved)], dealt);
     dealt.push(p);
     const at = shown + PREVIEW_MS + think;
     const port = good ? p.exit : [0, 1, 2, 3].find((n) => n !== p.exit && n !== p.entry)!;

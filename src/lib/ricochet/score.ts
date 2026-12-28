@@ -4,7 +4,7 @@
  */
 
 import { feedbackMs, GAME_MS, PREVIEW_MS, TIERS, tierFor } from './config.ts';
-import { puzzle, type Puzzle } from './generator.ts';
+import { deal, type Puzzle } from './generator.ts';
 
 export interface Answer {
   port: number;
@@ -55,7 +55,7 @@ export function replay(seed: number, answers: readonly Answer[]): Replay {
 
   for (let index = 0; index < answers.length; index++) {
     const tier = TIERS[tierFor(solved)];
-    const current = puzzle(seed, index, tier, dealt);
+    const current = deal(seed, index, tier, dealt);
     dealt.push(current);
     const { port, at } = answers[index] ?? {};
     if (!Number.isInteger(port) || port < 0 || port >= tier.size * 4 || port === current.entry) return { ok: false, reason: 'port' };
@@ -99,7 +99,8 @@ function summarise(attempts: Attempt[], highestSize: number): Stats {
 
 /** Correct answers quicker than a person can act once the mirrors are gone mark a run as unverified. */
 export function suspicious(attempts: readonly Attempt[]): boolean {
-  const times = attempts.filter((a) => a.correct).map((a) => a.seen).sort((a, b) => a - b);
+  // The opening board is on screen before the run, so a quick answer to it is honest.
+  const times = attempts.slice(1).filter((a) => a.correct).map((a) => a.seen).sort((a, b) => a - b);
   if (times.filter((t) => t < PREVIEW_MS + 20).length >= 3) return true;
   return times.length >= 5 && times[Math.floor(times.length / 2)] < PREVIEW_MS + 150;
 }

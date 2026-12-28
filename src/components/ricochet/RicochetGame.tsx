@@ -4,16 +4,14 @@ import { useEffect, useRef, useState } from 'react';
 import { Info } from '@keyline-icons/react';
 import { Popover, PopoverButton, PopoverPanel } from '@/components/animate-ui/components/headless/popover';
 import { rankedEnabled } from '@/lib/ricochet/api';
-import { GAME_MS, PREVIEW_MS, TIERS } from '@/lib/ricochet/config';
-import { DEMO_SEED, puzzle as generate } from '@/lib/ricochet/generator';
+import { GAME_MS, PREVIEW_MS } from '@/lib/ricochet/config';
+import { OPENING } from '@/lib/ricochet/generator';
 import Board from './Board';
 import Leaderboard from './Leaderboard';
 import NameAsk from './NameAsk';
 import { focusRing, muted, primaryButton, strong, textButton } from './ui';
 import { useRicochet, type Outcome } from './useRicochet';
 
-/** The demo board at rest. A run never opens with it. */
-const DEMO = generate(DEMO_SEED, 0, TIERS[0]);
 const noop = () => {};
 
 /** Redraws on its own, so the board is not re-rendered every frame. */
@@ -179,7 +177,7 @@ export default function RicochetGame() {
       <div data-testid="area" className="relative mt-3 aspect-square rounded-[16px] border border-slate-200 p-3 dark:border-[#2F3336]">
         <div className={`size-full ${over || ranking ? 'invisible' : ''}`} inert={idle || ranking}>
           <Board
-            puzzle={idle ? DEMO : puzzle}
+            puzzle={idle ? OPENING : puzzle}
             mirrors={idle ? 'still' : phase === 'previewing' ? 'flash' : 'none'}
             round={index}
             chosen={idle ? null : last}

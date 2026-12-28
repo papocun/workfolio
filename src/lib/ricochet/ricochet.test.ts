@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { feedbackMs, GAME_MS, PREVIEW_MS, TIERS, tierFor } from './config.ts';
 import { EAST, NORTH, SOUTH, WEST, entryState, reflect, simulate, trace, type Board, type Cell, type Direction } from './engine.ts';
-import { DEMO_SEED, freshSeed, layoutKey, puzzle, random, type Puzzle } from './generator.ts';
+import { DEMO_SEED, OPENING, freshSeed, layoutKey, puzzle, random, type Puzzle } from './generator.ts';
 import { idle, reduce, type State } from './machine.ts';
 import { replay, suspicious, type Answer } from './score.ts';
 import { fromCookie, parse } from './storage.ts';
@@ -216,6 +216,15 @@ test('the clock ends every phase, a shot in flight included', () => {
   assert.equal(reduce(over, { type: 'begin', seed: 1, sessionId: null }), over);
 });
 
+test('every run opens with the board already on screen', () => {
+  for (const seed of [0, 1, 3, 4242, 2 ** 32 - 1]) {
+    assert.equal(begin(seed).puzzle, OPENING);
+    const result = replay(seed, [{ port: OPENING.exit, at: PREVIEW_MS }]);
+    assert.ok(result.ok);
+    assert.equal(result.stats.correct, 1);
+  }
+});
+
 test('a restart is told apart from the run it replaces', () => {
   const first = begin(3);
   const again = reduce(reduce(first, { type: 'request' }), { type: 'begin', seed: 3, sessionId: 's' });
@@ -235,7 +244,7 @@ test('replay rejects tampered runs', () => {
   const { answers } = play(8, [true, true, true]);
   const bad = (list: Answer[], reason: string) => assert.deepEqual(replay(8, list), { ok: false, reason });
   bad([{ port: 99, at: 900 }], 'port');
-  bad([{ port: puzzle(8, 0, TIERS[0]).entry, at: 900 }], 'port');
+  bad([{ port: OPENING.entry, at: 900 }], 'port');
   bad([{ ...answers[0], at: PREVIEW_MS - 100 }], 'too early');
   bad([answers[0], { ...answers[1], at: answers[0].at + 50 }], 'too early');
   bad([{ ...answers[0], at: GAME_MS + 1 }], 'too late');
@@ -245,7 +254,7 @@ test('replay rejects tampered runs', () => {
 
 test('instant answers are flagged, quick human ones are not', () => {
   const run = (think: number) => {
-    const result = replay(4, play(4, Array(5).fill(true), think).answers);
+    const result = replay(4, play(4, Array(6).fill(true), think).answers);
     assert.ok(result.ok);
     return suspicious(result.attempts);
   };

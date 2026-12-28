@@ -7,7 +7,7 @@ import type { Puzzle } from '@/lib/ricochet/generator';
 
 interface Props {
   puzzle: Puzzle;
-  /** flash: shown for the preview, then gone. still: the demo board at rest. */
+  /** flash: shown for the preview, then gone. still: the opening board at rest. */
   mirrors: 'flash' | 'still' | 'none';
   /** Puzzle number, so each preview animates afresh. */
   round: number;

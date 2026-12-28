@@ -4,7 +4,7 @@
  */
 
 import { GAME_MS, PREVIEW_MS, TIERS, tierFor } from './config.ts';
-import { puzzle, type Puzzle } from './generator.ts';
+import { deal, type Puzzle } from './generator.ts';
 import type { Answer } from './score.ts';
 
 /** previewing: mirrors showing. predicting: mirrors hidden, answering. feedback: the shot and its result. */
@@ -43,11 +43,11 @@ export type Event =
   | { type: 'next'; at: number }
   | { type: 'expire' };
 
-const deal = (state: State, index: number, solved: number) =>
-  puzzle(state.seed, index, TIERS[tierFor(solved)], state.dealt);
+const nextBoard = (state: State, index: number, solved: number) =>
+  deal(state.seed, index, TIERS[tierFor(solved)], state.dealt);
 
 function show(state: State, index: number, at: number): State {
-  const current = state.queued ?? deal(state, index, state.solved);
+  const current = state.queued ?? nextBoard(state, index, state.solved);
   return {
     ...state,
     phase: 'previewing',
@@ -82,7 +82,7 @@ export function reduce(state: State, event: Event): State {
         ...state,
         phase: 'feedback',
         solved,
-        queued: deal(state, state.index + 1, solved),
+        queued: nextBoard(state, state.index + 1, solved),
         answers: [...state.answers, { port: event.port, at: Math.round(event.at) }],
         last: { port: event.port, correct },
       };

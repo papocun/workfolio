@@ -203,7 +203,7 @@ async function startSession(env: Env, body: Record<string, unknown>, ip: string,
   const known = body.playerId === undefined ? null : await authenticate(env, body);
   const player = known ? undefined : await createPlayer(env, ip, now);
   const sessionId = crypto.randomUUID();
-  // Not the opening board this guest has just had.
+  // Not a seed this guest has just had.
   const { results } = await env.DB.prepare('SELECT seed FROM sessions WHERE player_id = ? ORDER BY started_at DESC LIMIT 8')
     .bind(known ?? player!.id)
     .all<{ seed: number }>();

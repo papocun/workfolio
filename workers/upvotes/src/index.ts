@@ -10,6 +10,8 @@
  *   POST /read {slug}           -> the same, after counting this reader
  */
 
+import { voterAddress } from '../../../src/lib/ipBlock.ts';
+
 // Minimal D1 types, so the Worker builds without extra packages.
 interface D1PreparedStatement {
   bind(...values: unknown[]): D1PreparedStatement;
@@ -23,6 +25,8 @@ export interface Env {
   IP_SALT: string;
   /** Comma-separated origins allowed to call the Worker. */
   ALLOWED_ORIGINS: string;
+  /** Cloudflare rate limit per address. Absent in tests. */
+  LIMITER?: { limit(options: { key: string }): Promise<{ success: boolean }> };
 }
 
 const SLUG = /^[a-z0-9-]{1,100}$/;
@@ -33,17 +37,14 @@ const MAX_READS_PER_IP = 200;
 const BOT_UA =
   /bot\b|bot\/|crawl|spider|slurp|headless|lighthouse|pagespeed|gptbot|chatgpt|oai-searchbot|claude|anthropic|perplexity|bytespider|ccbot|google-extended|googleother|bingpreview|applebot|facebookexternalhit|meta-externalagent|amazonbot|cohere|youbot|duckassist|diffbot|python|curl|wget|axios|node-fetch|undici|go-http|puppeteer|playwright|phantom|selenium/i;
 
-function voterAddress(ip: string): string {
-  if (!ip.includes(':')) return ip;
-  // Expand "::" before taking the first four groups.
-  const [head, tail] = ip.split('::');
-  const groups = head ? head.split(':') : [];
-  if (tail !== undefined) {
-    const rest = tail ? tail.split(':') : [];
-    while (groups.length + rest.length < 8) groups.push('0');
-    groups.push(...rest);
+async function readBody(request: Request): Promise<unknown> {
+  const text = await request.text();
+  if (text.length > 1000) return null;
+  try {
+    return JSON.parse(text);
+  } catch {
+    return null;
   }
-  return groups.slice(0, 4).join(':').toLowerCase();
 }
 
 async function hashIp(ip: string, salt: string): Promise<string> {
@@ -85,6 +86,9 @@ export default {
       const url = new URL(request.url);
       const ip = request.headers.get('CF-Connecting-IP');
       if (!ip || !env.IP_SALT) return json({ error: 'unavailable' }, 500);
+      if (env.LIMITER && !(await env.LIMITER.limit({ key: voterAddress(ip) })).success) {
+        return json({ error: 'too many requests' }, 429);
+      }
 
       if (url.pathname === '/stats' && request.method === 'GET') {
         const slug = url.searchParams.get('slug') ?? '';
@@ -94,7 +98,7 @@ export default {
 
       if (url.pathname === '/vote' && request.method === 'POST') {
         if (!allowed.includes(origin)) return json({ error: 'origin not allowed' }, 403);
-        const body = (await request.json().catch(() => null)) as { slug?: unknown; voted?: unknown } | null;
+        const body = (await readBody(request)) as { slug?: unknown; voted?: unknown } | null;
         const { slug, voted } = body ?? {};
         if (typeof slug !== 'string' || !SLUG.test(slug) || typeof voted !== 'boolean') {
           return json({ error: 'bad request' }, 400);
@@ -118,7 +122,7 @@ export default {
 
       if (url.pathname === '/read' && request.method === 'POST') {
         if (!allowed.includes(origin)) return json({ error: 'origin not allowed' }, 403);
-        const body = (await request.json().catch(() => null)) as { slug?: unknown } | null;
+        const body = (await readBody(request)) as { slug?: unknown } | null;
         const slug = body?.slug;
         if (typeof slug !== 'string' || !SLUG.test(slug)) return json({ error: 'bad request' }, 400);
         const reader = await hashIp(ip, env.IP_SALT);

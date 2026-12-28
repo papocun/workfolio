@@ -10,3 +10,9 @@ binding = "DB"
 database_name = "workfolio-upvotes"
 # Paste the id printed by `npx wrangler d1 create workfolio-upvotes`.
 database_id = "b1173bb7-9101-4ddc-aa7c-e4631417d13f"
+
+# Requests allowed per address each minute.
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1002"
+simple = { limit = 120, period = 60 }

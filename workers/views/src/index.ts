@@ -137,7 +137,8 @@ export default {
     try {
       if (pathname === '/hit' && request.method === 'POST') {
         // Bots and agents get the total back but are never counted.
-        if (isHumanBrowser(request, env)) await recordVisit(request, env);
+        // Without the salt the stored hashes could be reversed to addresses.
+        if (env.IP_SALT && isHumanBrowser(request, env)) await recordVisit(request, env);
         return json({ count: await totalViews(env) });
       }
       if (pathname === '/count' && request.method === 'GET') {

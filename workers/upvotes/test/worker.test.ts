@@ -107,3 +107,13 @@ test('bots, scripts and other sites are not readers', async () => {
   assert.equal((await readPost(e, 'post', '3.3.3.3', BROWSER, 'https://evil.example')).status, 403);
   assert.equal((await get(e, 'post')).body.reads, 0);
 });
+
+test('an address over its rate limit gets 429 and never reaches the database', async () => {
+  const e: Env = {
+    ...env(),
+    DB: { prepare: () => assert.fail('the database was queried') },
+    LIMITER: { limit: async () => ({ success: false }) },
+  };
+  assert.equal((await get(e, 'post')).status, 429);
+  assert.equal((await vote(e, 'post', true)).status, 429);
+});

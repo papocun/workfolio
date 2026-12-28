@@ -246,3 +246,18 @@ test('the migration upgrades an older database', () => {
   db.exec(read('migrations/001_player_names.sql'));
   db.prepare('SELECT name, name_at FROM players').all();
 });
+
+test('an address over its rate limit is refused before the database, with submits counted apart', async () => {
+  const { env, db } = database();
+  const ada = await guest(env);
+  const session = await open(env, ada);
+  env.LIMITER = { limit: async ({ key }) => ({ success: key.startsWith('submit:') }) };
+  const players = total(db, 'players');
+  for (const path of ['/best', '/sessions', '/name', '/leaderboard']) {
+    assert.equal((await call(env, path, { version })).status, 429, path);
+  }
+  assert.equal(total(db, 'players'), players);
+  const list = answers(session.seed, [true]);
+  const sent = await call(env, '/submit', { ...ada, sessionId: session.sessionId, answers: list }, T0 + list[0].at + 200);
+  assert.equal(sent.status, 200);
+});

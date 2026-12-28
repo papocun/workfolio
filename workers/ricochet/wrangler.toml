@@ -10,3 +10,9 @@ binding = "DB"
 database_name = "workfolio-ricochet"
 # Paste the id printed by `npx wrangler d1 create workfolio-ricochet`.
 database_id = "e42599b0-b22b-4850-b436-98d087a1cc24"
+
+# Requests allowed per address each minute.
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1001"
+simple = { limit = 120, period = 60 }

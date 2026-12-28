@@ -16,6 +16,7 @@
  *   /leaderboard  each guest's best, highest first
  */
 
+import { voterAddress } from '../../../src/lib/ipBlock.ts';
 import { GAME_MS, RULESET_VERSION } from '../../../src/lib/ricochet/config.ts';
 import { freshSeed } from '../../../src/lib/ricochet/generator.ts';
 import { replay, suspicious } from '../../../src/lib/ricochet/score.ts';
@@ -39,6 +40,8 @@ export interface Env {
   IP_SALT: string;
   /** Comma-separated origins allowed to call the Worker. */
   ALLOWED_ORIGINS: string;
+  /** Cloudflare rate limit per address. Absent in tests. */
+  LIMITER?: { limit(options: { key: string }): Promise<{ success: boolean }> };
 }
 
 /** Time allowed after a run ends for its submission to arrive. */
@@ -310,6 +313,12 @@ export async function handle(request: Request, env: Env, now = Date.now()): Prom
     if (request.method !== 'POST') throw new Refusal(404, 'not found');
     if (!allowed.includes(origin)) throw new Refusal(403, 'origin not allowed');
     if (!env.IP_SALT) throw new Refusal(503, 'not configured');
+    const address = voterAddress(request.headers.get('CF-Connecting-IP') ?? '');
+    if (env.LIMITER) {
+      // Submits are counted apart, so other calls cannot use up the room for a real score.
+      const { success } = await env.LIMITER.limit({ key: pathname === '/submit' ? `submit:${address}` : address });
+      if (!success) throw new Refusal(429, 'too many requests');
+    }
 
     const text = await request.text();
     if (text.length > MAX_BODY) throw new Refusal(413, 'too large');
@@ -320,7 +329,7 @@ export async function handle(request: Request, env: Env, now = Date.now()): Prom
       throw new Refusal(400, 'bad request');
     }
     if (!body || typeof body !== 'object') throw new Refusal(400, 'bad request');
-    const ip = await keyedHash(env.IP_SALT, request.headers.get('CF-Connecting-IP') ?? '');
+    const ip = await keyedHash(env.IP_SALT, address);
 
     if (pathname === '/best') return json(await best(env, body));
     if (pathname === '/sessions') return json(await startSession(env, body, ip, now));

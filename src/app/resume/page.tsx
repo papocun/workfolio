@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import { Download, FileText, Lock } from '@keyline-icons/react';
 import PageHeading from '@/components/PageHeading';
 import { getAssetPath } from '@/lib/assetPath';
@@ -9,12 +10,33 @@ import { trackResumeClicked } from '@/lib/posthog';
 const pdfUrl = getAssetPath('/files/Divyanshu-Tiwari-Resume.pdf');
 const previewUrl = getAssetPath('/files/resume.webp');
 
+const linksUrl = getAssetPath('/files/resume-links.json');
+
+/** A clickable area over the preview image, in percentages of the page. */
+interface PreviewLink {
+  href: string;
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}
+
 const track = (location: string) => trackResumeClicked({ location, url: pdfUrl });
 
 const buttonCls =
   'inline-flex min-h-11 items-center gap-2 rounded-[10px] border border-slate-200/90 dark:border-[#2F3336] bg-white dark:bg-[#16181C] px-5 text-[14px] font-medium shadow-2xs';
 
 export default function ResumePage() {
+  // The preview is a picture, so the PDF's links are laid over it.
+  const [links, setLinks] = useState<PreviewLink[]>([]);
+  useEffect(() => {
+    if (RESUME_LOCKED) return;
+    fetch(linksUrl)
+      .then((response) => (response.ok ? response.json() : []))
+      .then(setLinks)
+      .catch(() => {});
+  }, []);
+
   return (
     <main className="site-shell pt-10 sm:pt-16 pb-12 sm:pb-16">
       <div className="grid gap-8 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-12">
@@ -56,8 +78,21 @@ export default function ResumePage() {
               <p className="text-[14px]">Preview unavailable</p>
             </div>
           ) : (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={previewUrl} alt="Resume of Divyanshu Tiwari" className="block w-full h-auto bg-white" />
+            <div className="relative">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={previewUrl} alt="Resume of Divyanshu Tiwari" className="block w-full h-auto bg-white" />
+              {links.map(({ href, ...area }) => (
+                <a
+                  key={href}
+                  href={href}
+                  aria-label={href.replace(/^(mailto:|https?:\/\/)/, '')}
+                  target={href.startsWith('mailto:') ? undefined : '_blank'}
+                  rel="noopener noreferrer"
+                  className="absolute rounded-[2px] hover:bg-sky-500/15 after:absolute after:inset-x-0 after:-inset-y-1.5"
+                  style={{ left: `${area.left}%`, top: `${area.top}%`, width: `${area.width}%`, height: `${area.height}%` }}
+                />
+              ))}
+            </div>
           )}
         </section>
       </div>

@@ -24,6 +24,7 @@ export const FEATURED_REPOS: FeaturedRepo[] = [
     tags: ['Python', 'SQL Server', 'LangGraph', 'Gemini', 'Pinecone', 'RAG', 'FastAPI', 'Next.js', 'Docker'],
     banner: '/images/projects/polarops.webp',
     url: 'https://github.com/papocun/PolarOps',
+    liveUrl: 'https://polarops-beryl.vercel.app/',
   },
   {
     name: 'Self_healing_data_pipeline',

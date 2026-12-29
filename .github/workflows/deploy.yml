@@ -63,6 +63,8 @@ jobs:
           NEXT_PUBLIC_RICOCHET_API_URL: ${{ vars.RICOCHET_API_URL }}
           # URL of the upvotes Worker (workers/upvotes). Unset: no upvote button.
           NEXT_PUBLIC_UPVOTES_API_URL: ${{ vars.UPVOTES_API_URL }}
+          # PostHog project key (phc_...), public by design. Unset: no analytics.
+          NEXT_PUBLIC_POSTHOG_KEY: ${{ vars.POSTHOG_KEY }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3

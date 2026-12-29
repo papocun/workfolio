@@ -1,21 +1,20 @@
-import posthog from 'posthog-js';
+import type { PostHog } from 'posthog-js';
 
 const POSTHOG_KEY = process.env.NEXT_PUBLIC_POSTHOG_KEY;
 
 const POSTHOG_HOST =
   process.env.NEXT_PUBLIC_POSTHOG_HOST || 'https://us.i.posthog.com';
 
-let isPostHogInitialized = false;
+let client: Promise<PostHog> | undefined;
 
 /**
- * Centrally initialize PostHog once on the client side.
+ * Load and initialize PostHog once on the client side. The library is large, so
+ * it is only downloaded when a key is set.
  */
-export function initPostHog(): void {
-  if (typeof window === 'undefined') return;
+export function initPostHog(): Promise<PostHog> | undefined {
+  if (typeof window === 'undefined' || !POSTHOG_KEY) return;
 
-  if (!POSTHOG_KEY || isPostHogInitialized) return;
-
-  if (!isPostHogInitialized) {
+  client ??= import('posthog-js').then(({ default: posthog }) => {
     posthog.init(POSTHOG_KEY, {
       api_host: POSTHOG_HOST,
       defaults: '2026-05-30',
@@ -24,8 +23,9 @@ export function initPostHog(): void {
       autocapture: false,
       disable_session_recording: true,
     });
-    isPostHogInitialized = true;
-  }
+    return posthog;
+  });
+  return client;
 }
 
 /**
@@ -35,16 +35,9 @@ export function trackEvent(
   eventName: string,
   properties?: Record<string, any>
 ): void {
-  if (typeof window === 'undefined') return;
-
-  try {
-    if (!isPostHogInitialized) {
-      initPostHog();
-    }
-    posthog.capture(eventName, properties);
-  } catch (err) {
-    console.warn(`[PostHog] Failed to track event "${eventName}":`, err);
-  }
+  initPostHog()
+    ?.then((posthog) => posthog.capture(eventName, properties))
+    .catch((err) => console.warn(`[PostHog] Failed to track event "${eventName}":`, err));
 }
 
 /* =========================================================================
@@ -184,5 +177,3 @@ export function trackTwitterFollowClicked(): void {
 export function trackTwitterFollowAlertClosed(): void {
   trackEvent('twitter_follow_alert_closed');
 }
-
-export default posthog;

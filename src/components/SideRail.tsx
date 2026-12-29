@@ -104,7 +104,7 @@ function ProgressAvatar() {
         />
       </svg>
       <Avatar className="absolute inset-1 h-10! w-10! sm:h-10! sm:w-10!">
-        <AvatarImage src={getAssetPath('/images/projects/NUmercaiq.gif')} alt={name} />
+        <AvatarImage src={getAssetPath('/images/avatar.webp')} alt={name} />
         <AvatarFallback className="text-[10px] font-mono font-semibold">
           {name.split(/\s+/).map((w) => w[0]).join('')}
         </AvatarFallback>

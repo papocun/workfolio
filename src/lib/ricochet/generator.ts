@@ -39,25 +39,57 @@ const mix = (seed: number, index: number, size: number) =>
 
 const SWAP: Record<Cell, Cell> = { '': '', '/': '\\', '\\': '/' };
 
-export function layoutKey({ size, cells }: Board): string {
-  const n = size - 1;
-  // Where each of the eight symmetries takes a cell from, and whether it turns the mirrors over.
-  const views: [(r: number, c: number) => [number, number], boolean][] = [
-    [(r, c) => [r, c], false], [(r, c) => [n - c, r], true], [(r, c) => [n - r, n - c], false], [(r, c) => [c, n - r], true],
-    [(r, c) => [r, n - c], true], [(r, c) => [n - r, c], true], [(r, c) => [c, r], false], [(r, c) => [n - c, n - r], false],
-  ];
-  return views
-    .map(([from, flips]) => {
-      let text = '';
+interface View {
+  /** The index each cell is taken from, in reading order. */
+  from: number[];
+  /** Whether the symmetry turns the mirrors over. */
+  flips: boolean;
+}
+
+const viewsBySize = new Map<number, View[]>();
+
+/** Where each of the eight symmetries of a board takes its cells from. */
+function viewsOf(size: number): View[] {
+  let views = viewsBySize.get(size);
+  if (!views) {
+    const n = size - 1;
+    const symmetries: [(r: number, c: number) => [number, number], boolean][] = [
+      [(r, c) => [r, c], false], [(r, c) => [n - c, r], true], [(r, c) => [n - r, n - c], false], [(r, c) => [c, n - r], true],
+      [(r, c) => [r, n - c], true], [(r, c) => [n - r, c], true], [(r, c) => [c, r], false], [(r, c) => [n - c, n - r], false],
+    ];
+    views = symmetries.map(([source, flips]) => {
+      const from: number[] = [];
       for (let r = 0; r < size; r++)
         for (let c = 0; c < size; c++) {
-          const [row, col] = from(r, c);
-          const cell = cells[row * size + col];
-          text += (flips ? SWAP[cell] : cell) || '.';
+          const [row, col] = source(r, c);
+          from.push(row * size + col);
         }
-      return text;
-    })
-    .sort()[0];
+      return { from, flips };
+    });
+    viewsBySize.set(size, views);
+  }
+  return views;
+}
+
+/** The view of the board that sorts first. Views are compared cell by cell, so only that one is written out. */
+export function layoutKey({ size, cells }: Board): string {
+  const views = viewsOf(size);
+  const at = ({ from, flips }: View, i: number) => (flips ? SWAP[cells[from[i]]] : cells[from[i]]) || '.';
+  const total = views[0].from.length;
+  let first = views[0];
+  for (let v = 1; v < views.length; v++) {
+    const view = views[v];
+    for (let i = 0; i < total; i++) {
+      const a = at(view, i);
+      const b = at(first, i);
+      if (a === b) continue;
+      if (a < b) first = view;
+      break;
+    }
+  }
+  let text = '';
+  for (let i = 0; i < total; i++) text += at(first, i);
+  return text;
 }
 
 function shapeOf(board: Board, entry: number, { path }: Trace): string {

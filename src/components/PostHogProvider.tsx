@@ -2,7 +2,7 @@
 
 import React, { useEffect, Suspense } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
-import posthog, { initPostHog } from '@/lib/posthog';
+import { initPostHog, trackEvent } from '@/lib/posthog';
 
 function PostHogPageViewTracker(): null {
   const pathname = usePathname();
@@ -14,7 +14,7 @@ function PostHogPageViewTracker(): null {
       if (searchParams && searchParams.toString()) {
         url = `${url}?${searchParams.toString()}`;
       }
-      posthog.capture('$pageview', {
+      trackEvent('$pageview', {
         $current_url: url,
       });
     }
@@ -25,7 +25,7 @@ function PostHogPageViewTracker(): null {
 
 export function PostHogProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
-    initPostHog();
+    initPostHog()?.catch(() => {});
   }, []);
 
   return (

@@ -37,7 +37,7 @@ export default function Navbar() {
             >
               <Avatar className="h-6 w-6 sm:h-7.5 sm:w-7.5 ring-2 ring-slate-200/90 dark:ring-slate-700 group-hover/avatar:ring-[#1D9BF0]/60 dark:group-hover/avatar:ring-[#1D9BF0]/60 transition-[box-shadow,color] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] select-none cursor-pointer">
                 <AvatarImage
-                  src={getAssetPath('/images/projects/NUmercaiq.gif')}
+                  src={getAssetPath('/images/avatar.webp')}
                   alt={portfolioData.name}
                 />
                 <AvatarFallback className="text-[9px] sm:text-[10.5px] font-mono font-semibold">

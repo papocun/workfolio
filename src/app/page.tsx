@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import DelhiStrip from "@/components/DelhiStrip";
 import RicochetSlot from "@/components/ricochet/RicochetSlot";
 import { HoverPreviewLink } from "@/components/ui/hover-preview-link";
@@ -82,10 +81,9 @@ export default async function HomePage() {
       {/* Introduction */}
       <div id="about" className="hero-lead scroll-mt-24 text-slate-600 dark:text-slate-300">
         <p>
-          i work on data pipelines and infrastructure, making data reliable and easy to use.
-        </p>
-        <p className="mt-2.5">
-          on the side, i build data projects, play{" "}
+          i&rsquo;m a data engineer in delhi. i build pipelines that move data in batches and in real time, plus the
+          monitoring that tells me when one breaks. this is my little corner of the internet, where i build things,
+          debug them, and write down what i learn. away from the terminal, i&rsquo;m probably playing{" "}
           <HoverPreviewLink
             href="https://www.chess.com/member/papocun"
             title="papocun on Chess.com"
@@ -95,11 +93,7 @@ export default async function HomePage() {
           >
             chess
           </HoverPreviewLink>
-          , and write about what i learn in my{" "}
-          <Link href="/writing/" className={introLink}>
-            writing
-          </Link>{" "}
-          section.
+          , reading, watching anime or dreaming about the mountains.
         </p>
 
         {/* Location Row */}

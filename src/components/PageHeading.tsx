@@ -9,7 +9,7 @@ export default function PageHeading({ className, children }: { className: string
       <h1 className="text-inherit font-[inherit] leading-[inherit] tracking-[inherit]">{children}</h1>
       <Link
         href="/"
-        className="group inline-flex shrink-0 items-center gap-1.5 py-2 text-[13.5px] font-normal tracking-normal text-slate-400 dark:text-[#71767B] hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
+        className="group inline-flex shrink-0 items-center gap-1.5 py-2 text-[15px] font-normal tracking-normal text-slate-400 dark:text-[#71767B] hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
       >
         <ArrowLeft size={14} strokeWidth={1.75} aria-hidden="true" className="transition-transform duration-150 group-hover:-translate-x-0.5" />
         home

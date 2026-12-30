@@ -5,7 +5,7 @@ import ExperienceList from '@/components/about/ExperienceList';
 import { EXPERIENCES } from '@/data/experiences';
 import { SITE_URL } from '@/data/site';
 import PageHeading from '@/components/PageHeading';
-import { sectionHeading, sectionRule } from '@/components/layout';
+import { pageTitle, sectionHeading, sectionRule } from '@/components/layout';
 
 const DESCRIPTION =
   'About Divyanshu Tiwari: a data engineer building reliable ETL/ELT data pipelines, cloud infrastructure and AI-powered systems.';
@@ -26,12 +26,12 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <main className="site-shell pt-10 sm:pt-16 pb-12 sm:pb-16">
-      <PageHeading className="text-[32px] min-[360px]:text-[38px] sm:text-[56px] font-semibold text-slate-900 dark:text-slate-100 leading-[1.08] tracking-[-0.06em] mb-6 sm:mb-8">
+    <main className="site-shell pt-10 sm:pt-16 pb-16 sm:pb-24">
+      <PageHeading className={`${pageTitle} mb-7 sm:mb-10`}>
         <span className="text-slate-400 dark:text-slate-500">$</span>whoami?
       </PageHeading>
 
-      <div className={`max-w-[60ch] lg:max-w-[76ch] xl:max-w-none xl:columns-2 xl:gap-x-16 [&>p]:mb-4 [&>p]:break-inside-avoid text-[16px] sm:text-[18px] leading-[1.7] text-slate-600 dark:text-slate-300 text-pretty`}>
+      <div className={`max-w-[60ch] lg:max-w-[76ch] xl:max-w-none xl:columns-2 xl:gap-x-16 [&>p]:mb-4 [&>p]:break-inside-avoid text-[17px] sm:text-[18px] leading-[1.6] text-slate-600 dark:text-slate-300 text-pretty`}>
         <p>
           hi, i&rsquo;m divyanshu.
         </p>

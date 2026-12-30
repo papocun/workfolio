@@ -15,12 +15,12 @@ export default function ResumeButton({
     <Link
       href="/resume/"
       aria-label="Resume"
-      className={`group relative inline-flex h-8 items-center justify-center overflow-hidden rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#16181C] px-3.5 text-[12.5px] font-medium text-slate-800 dark:text-slate-200 transition-all duration-200 ease-[cubic-bezier(0.4,0,0.2,1)] hover:border-slate-900 dark:hover:border-slate-100 shadow-2xs select-none cursor-pointer ${className}`}
+      className={`group relative inline-flex h-11 items-center justify-center overflow-hidden rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#16181C] px-[18px] text-[15px] font-semibold text-slate-800 dark:text-slate-200 transition-all duration-200 ease-[cubic-bezier(0.4,0,0.2,1)] hover:border-slate-900 dark:hover:border-slate-100 shadow-2xs select-none cursor-pointer ${className}`}
     >
       {/* Default Layer (Leaves on hover: ease-in) */}
-      <span className="inline-flex items-center gap-1.5 transition-all duration-200 ease-in group-hover:-translate-y-8 group-hover:opacity-0">
+      <span className="inline-flex items-center gap-1.5 transition-all duration-200 ease-in group-hover:-translate-y-11 group-hover:opacity-0">
         <span>resume</span>
-        <ArrowRight size={12} strokeWidth={2.25} className="translate-y-[0.5px]" aria-hidden="true" />
+        <ArrowRight size={14} strokeWidth={2.25} className="translate-y-[0.5px]" aria-hidden="true" />
       </span>
 
       {/* Hover Slide-up Layer (Enters from bottom: ease-out) */}
@@ -29,7 +29,7 @@ export default function ResumeButton({
         aria-hidden="true"
       >
         <span>resume</span>
-        <ArrowRight size={12} strokeWidth={2.25} className="translate-y-[0.5px] group-hover:translate-x-0.5 transition-transform duration-200 ease-out" aria-hidden="true" />
+        <ArrowRight size={14} strokeWidth={2.25} className="translate-y-[0.5px] group-hover:translate-x-0.5 transition-transform duration-200 ease-out" aria-hidden="true" />
       </div>
     </Link>
   );

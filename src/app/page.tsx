@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import NameRotator from "@/components/NameRotator";
+import Link from 'next/link';
 import DelhiStrip from "@/components/DelhiStrip";
 import RicochetSlot from "@/components/ricochet/RicochetSlot";
 import { HoverPreviewLink } from "@/components/ui/hover-preview-link";
@@ -15,7 +15,7 @@ import { portfolioData } from "@/data/portfolioData";
 import { CODING_PROFILE_CONFIGS } from "@/data/codingProfiles";
 import { getActivityData, GITHUB_USERNAME } from "@/lib/activityServer";
 import { SITE_DESCRIPTION } from "@/data/site";
-import { proseMeasure, sectionHeading, sectionRule } from "@/components/layout";
+import { sectionHeading, sectionRule } from "@/components/layout";
 
 export const metadata: Metadata = {
   title: "Divyanshu Tiwari",
@@ -54,46 +54,60 @@ export const metadata: Metadata = {
   },
 };
 
+const introLink =
+  "text-slate-900 dark:text-slate-100 underline decoration-slate-300 dark:decoration-slate-600 underline-offset-4 hover:text-sky-500 dark:hover:text-[#1D9BF0] transition-colors";
+
 export default async function HomePage() {
   // Runs during `next build`, so the activity heatmaps ship inside the static HTML.
   const activity = await getActivityData();
 
   return (
-    <main className="site-shell pt-8 sm:pt-10 pb-12 sm:pb-16">
+    <main className="site-shell pt-10 sm:pt-16 pb-16 sm:pb-24">
       <div className="home-hero">
       <div className="home-intro min-w-0">
       <DelhiStrip className="mb-6" />
 
-      {/* Heading: the name rotates between English, Hindi and Japanese */}
-      <h1 className="text-[32px] min-[360px]:text-[38px] min-[375px]:text-[42px] sm:text-[64px] font-semibold text-slate-900 dark:text-slate-100 leading-[1.08] tracking-[-0.06em] mb-7 lowercase">
-        hi, i&rsquo;m{" "}
-        <NameRotator className="text-sky-500 dark:text-[#1D9BF0]" />
+      {/* Heading: three lines of one size on desktop, wrapping naturally below that */}
+      <h1 className="hero-title font-extrabold text-slate-900 dark:text-slate-100 mb-5 lowercase">
+        <span className="block">
+          hi, i&rsquo;m{" "}
+          <span className="text-sky-500 dark:text-[#1D9BF0]">divyanshu</span>.
+        </span>{" "}
+        <span className="block">
+          i build data systems and share <br className="hidden lg:inline" />
+          what i learn along the way.
+        </span>
       </h1>
 
       {/* Introduction */}
-      <div id="about" className="scroll-mt-24 space-y-6 text-[16px] sm:text-[18px] text-slate-600 dark:text-slate-300 leading-[1.65]">
-        <p className={`text-pretty ${proseMeasure}`}>
-          i&rsquo;m a data engineer in delhi. i build pipelines that move data in batches and in real time, plus the
-          monitoring that tells me when one breaks. this is my little corner of the internet, where i build things,
-          debug them, and write down what i learn. away from the terminal, i&rsquo;m probably playing{" "}
+      <div id="about" className="hero-lead scroll-mt-24 text-slate-600 dark:text-slate-300">
+        <p>
+          i work on data pipelines and infrastructure, making data reliable and easy to use.
+        </p>
+        <p className="mt-2.5">
+          on the side, i build data projects, play{" "}
           <HoverPreviewLink
             href="https://www.chess.com/member/papocun"
             title="papocun on Chess.com"
             domain="chess.com"
             image={<ChessPreviewThumb />}
-            className="font-semibold text-slate-900 dark:text-slate-100 hover:text-sky-500 dark:hover:text-[#1D9BF0] transition-colors"
+            className={introLink}
           >
             chess
           </HoverPreviewLink>
-          , reading, watching anime or dreaming about the mountains.
+          , and write about what i learn in my{" "}
+          <Link href="/writing/" className={introLink}>
+            writing
+          </Link>{" "}
+          section.
         </p>
 
         {/* Location Row */}
-        <LocationTag location="Delhi" className="pt-1.5" showTooltips={true} />
+        <LocationTag location="Delhi" className="mt-5 pt-1.5" showTooltips={true} />
       </div>
 
       {/* Action Links & Resume Button */}
-      <div className="flex flex-wrap items-center gap-3.5 sm:gap-6 pt-6 sm:pt-7 text-[14px] sm:text-[14.5px]">
+      <div className="flex flex-wrap items-center gap-3.5 sm:gap-5 pt-5 text-[14px] sm:text-[16px]">
         <EmailContactLink email={portfolioData.email} />
 
         {/* Sliding Pill Resume Action */}

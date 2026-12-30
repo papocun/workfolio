@@ -29,7 +29,7 @@ export default function ActivityTabs({
       <div
         role="tablist"
         aria-label="Activity source"
-        className="mb-6 inline-flex rounded-full border border-slate-200/80 dark:border-[#2F3336]/60 bg-slate-100/70 dark:bg-[#16181C]/60 p-0.5"
+        className="mb-7 inline-flex rounded-full border border-slate-200/80 dark:border-[#2F3336]/60 bg-slate-100/70 dark:bg-[#16181C]/60 p-0.5"
       >
         {TABS.map((t) => (
           <button
@@ -38,7 +38,7 @@ export default function ActivityTabs({
             role="tab"
             aria-selected={active === t.id}
             onClick={() => setActive(t.id)}
-            className={`cursor-pointer rounded-full px-3.5 py-1.5 text-[12.5px] font-medium transition-colors duration-150 ${
+            className={`cursor-pointer rounded-full px-4 py-2 text-[14px] font-medium transition-colors duration-150 ${
               active === t.id
                 ? 'bg-white dark:bg-slate-100 text-slate-900 shadow-xs'
                 : 'text-slate-500 dark:text-[#71767B] hover:text-slate-900 dark:hover:text-slate-100'

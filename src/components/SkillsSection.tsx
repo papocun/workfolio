@@ -297,7 +297,7 @@ const ALL_SKILLS: SkillItem[] = DATA_ENGINEERING_SKILLS.flatMap((c) => c.skills)
 
 /** Shared rectangular chip style, used by Skills, Projects and Work Experience. */
 export const SKILL_CHIP_CLASS =
-  "inline-flex items-center gap-2 px-3 py-1.5 rounded-[6px] border border-slate-200/90 dark:border-[#2F3336]/80 bg-white/80 dark:bg-[#16181C]/70 shadow-2xs text-slate-800 dark:text-slate-200 text-[13px] sm:text-[13.5px] font-medium tracking-tight hover:border-[#1D9BF0]/60 hover:bg-slate-50 dark:hover:bg-[#1E2732]/80 transition-[border-color,background-color] duration-150 cursor-default select-none group";
+  "inline-flex items-center gap-2 px-3.5 py-2 rounded-[6px] border border-slate-200/90 dark:border-[#2F3336]/80 bg-white/80 dark:bg-[#16181C]/70 shadow-2xs text-slate-800 dark:text-slate-200 text-[14px] sm:text-[15px] font-medium tracking-tight hover:border-[#1D9BF0]/60 hover:bg-slate-50 dark:hover:bg-[#1E2732]/80 transition-[border-color,background-color] duration-150 cursor-default select-none group";
 
 const SKILL_ALIASES: Record<string, string> = {
   airflow: 'apache airflow',
@@ -342,11 +342,11 @@ export default function SkillsSection({ className = '' }: SkillsSectionProps) {
         Skills
       </h2>
 
-      <ul className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+      <ul className="flex flex-wrap items-center gap-2.5">
         {ALL_SKILLS.map((skill) => (
           <li
             key={skill.name}
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[6px] border border-slate-200/90 dark:border-[#2F3336]/80 bg-white/80 dark:bg-[#16181C]/70 shadow-2xs text-slate-800 dark:text-slate-200 text-[13px] sm:text-[13.5px] font-medium tracking-tight hover:border-[#1D9BF0]/60 hover:bg-slate-50 dark:hover:bg-[#1E2732]/80 transition-[border-color,background-color] duration-150 cursor-default select-none group"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[6px] border border-slate-200/90 dark:border-[#2F3336]/80 bg-white/80 dark:bg-[#16181C]/70 shadow-2xs text-slate-800 dark:text-slate-200 text-[14px] sm:text-[15px] font-medium tracking-tight hover:border-[#1D9BF0]/60 hover:bg-slate-50 dark:hover:bg-[#1E2732]/80 transition-[border-color,background-color] duration-150 cursor-default select-none group"
           >
             <span className="shrink-0 flex items-center justify-center transition-transform duration-150 group-hover:scale-105">
               {skill.icon}

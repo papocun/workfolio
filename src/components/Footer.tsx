@@ -25,7 +25,7 @@ export default function Footer() {
   return (
     <footer className="w-full border-t border-slate-200/80 dark:border-slate-800/80 bg-[#FAF9F6] dark:bg-[#000000] ">
       <div className="site-shell">
-      <div className="py-6 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 text-[12.5px] sm:text-[13px]">
+      <div className="pt-9 pb-12 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 text-[14px]">
         <p className="whitespace-nowrap text-slate-500 dark:text-slate-400">
           &copy; {YEAR} {portfolioData.name}
         </p>

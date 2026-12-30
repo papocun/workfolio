@@ -38,16 +38,16 @@ export default function ResumePage() {
   }, []);
 
   return (
-    <main className="site-shell pt-10 sm:pt-16 pb-12 sm:pb-16">
+    <main className="site-shell pt-10 sm:pt-16 pb-16 sm:pb-24">
       <div className="grid gap-8 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-12">
         <header>
           <span className="inline-flex size-11 items-center justify-center rounded-[10px] border border-slate-200/90 dark:border-[#2F3336] bg-white dark:bg-[#16181C] text-slate-900 dark:text-slate-100 shadow-2xs">
             <FileText size={20} strokeWidth={1.75} aria-hidden="true" />
           </span>
-          <PageHeading className="mt-5 text-[28px] font-semibold leading-[1.15] tracking-[-0.045em] text-slate-900 dark:text-slate-100 lg:flex-col lg:items-start lg:gap-1">
+          <PageHeading className="mt-5 text-[clamp(40px,3.8vw,48px)] font-extrabold leading-none tracking-[-0.045em] text-slate-900 dark:text-slate-100 lg:flex-col lg:items-start lg:gap-2">
             resume
           </PageHeading>
-          <p className="mt-2 mb-6 text-[16px] leading-[1.65] text-slate-600 dark:text-slate-300 text-pretty">
+          <p className="mt-3 mb-5 text-[17px] leading-[1.55] text-slate-600 dark:text-slate-300 text-pretty">
             {RESUME_LOCKED ? 'My resume is locked for now.' : 'View and download my resume.'}
           </p>
           {RESUME_LOCKED ? (

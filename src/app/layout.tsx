@@ -163,10 +163,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      data-theme="dark"
+      className={`dark ${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
-        <meta name="theme-color" content="#FAF9F6" id="meta-theme-color" />
+        <meta name="theme-color" content="#000000" id="meta-theme-color" />
         {/* Stops mobile browsers (Samsung Internet, Chrome auto-dark) from force-darkening
             the light theme. The site's own dark theme sets color-scheme: dark on <html>. */}
         <meta name="color-scheme" content="only light" />
@@ -207,9 +208,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             __html: `
               (function() {
                 try {
-                  var saved = localStorage.getItem('datafolio-theme');
-                  // Light by default; dark only when the visitor picked it.
-                  var isLight = saved !== 'dark';
+                  var saved = localStorage.getItem('datafolio-theme-choice');
+                  // Dark by default; light only when the visitor picked it.
+                  var isLight = saved === 'light';
                   var doc = document.documentElement;
                   doc.classList.add('no-theme-transition');
                   if (isLight) {
@@ -229,10 +230,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   }
                 } catch (e) {
                   var doc = document.documentElement;
-                  doc.classList.remove('dark');
-                  doc.setAttribute('data-theme', 'light');
-                  doc.style.colorScheme = 'light';
-                  doc.style.backgroundColor = '#FAF9F6';
+                  doc.classList.add('dark');
+                  doc.setAttribute('data-theme', 'dark');
+                  doc.style.colorScheme = 'dark';
+                  doc.style.backgroundColor = '#000000';
                 }
               })();
             `,

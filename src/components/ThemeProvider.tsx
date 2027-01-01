@@ -22,9 +22,10 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-// Renamed when light became the default, so a dark choice saved under the old
-// keys ('theme', 'workfolio-theme') no longer applies.
-const STORAGE_KEY = 'datafolio-theme';
+// Renamed when dark became the default, so a choice saved under the old keys
+// ('theme', 'workfolio-theme', 'datafolio-theme') no longer applies. The head
+// script in app/layout.tsx reads the same key.
+const STORAGE_KEY = 'datafolio-theme-choice';
 
 // Theme neutral surface colors
 const DARK_SURFACE = '#000000';
@@ -70,7 +71,7 @@ function revealOrigin(): { x: number; y: number } {
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   // Start with the SSR default so hydration matches; the effect below syncs to the real DOM theme.
-  const [theme, setThemeState] = useState<Theme>('light');
+  const [theme, setThemeState] = useState<Theme>('dark');
   useEffect(() => {
     setThemeState(document.documentElement.classList.contains('dark') ? 'dark' : 'light');
   }, []);
@@ -83,7 +84,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     const handleStorage = (event: StorageEvent) => {
       if (event.key !== STORAGE_KEY) return;
 
-      const nextTheme: Theme = event.newValue === 'dark' ? 'dark' : 'light';
+      const nextTheme: Theme = event.newValue === 'light' ? 'light' : 'dark';
       setThemeState(nextTheme);
       applyThemeToDOM(nextTheme);
     };

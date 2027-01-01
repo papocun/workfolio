@@ -20,6 +20,7 @@ export const metadata: Metadata = {
   title: "Divyanshu Tiwari",
   description:
     SITE_DESCRIPTION,
+  verification: { google: "T4_gNwEMmkNoRMKk5G4RuDGLYiZDnaD3OgrVRa30sWo" },
   alternates: {
     canonical: "https://datafolio.me/",
     types: {

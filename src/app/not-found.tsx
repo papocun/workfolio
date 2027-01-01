@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { ArrowLeft } from '@keyline-icons/react';
 
 export const metadata: Metadata = {
-  title: '404 — Page Not Found | Divyanshu Tiwari',
+  title: '404 — Page Not Found',
   description: 'The requested page could not be found.',
   robots: {
     index: false,

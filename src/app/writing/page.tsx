@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import PostList from '@/components/writing/PostList';
 import { getPosts } from '@/data/writing';
-import { SITE_URL } from '@/data/site';
+import { SHARE_IMAGE, SITE_URL } from '@/data/site';
 import PageHeading from '@/components/PageHeading';
 import { leadText, pageTitle, proseMeasure, sectionRule } from '@/components/layout';
 
@@ -16,6 +16,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: `${SITE_URL}/writing/`,
     type: 'website',
+    images: [SHARE_IMAGE],
   },
   twitter: { title: 'Writing · Divyanshu Tiwari', description: DESCRIPTION },
 };

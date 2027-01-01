@@ -3,7 +3,7 @@ import { HoverPreviewLink } from '@/components/ui/hover-preview-link';
 import ChessPreviewThumb from '@/components/ChessPreviewThumb';
 import ExperienceList from '@/components/about/ExperienceList';
 import { EXPERIENCES } from '@/data/experiences';
-import { SITE_URL } from '@/data/site';
+import { SHARE_IMAGE, SITE_URL } from '@/data/site';
 import PageHeading from '@/components/PageHeading';
 import { pageTitle, sectionHeading, sectionRule } from '@/components/layout';
 
@@ -19,6 +19,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: `${SITE_URL}/about/`,
     type: 'profile',
+    images: [SHARE_IMAGE],
   },
   twitter: { title: 'About · Divyanshu Tiwari', description: DESCRIPTION },
 };

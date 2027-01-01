@@ -89,8 +89,8 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+  // No canonical here: every page without its own would inherit it and point at the homepage.
   alternates: {
-    canonical: "https://datafolio.me/",
     types: {
       "text/markdown": "https://datafolio.me/llms.txt",
     },
